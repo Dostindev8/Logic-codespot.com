@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vite *)",
+      "Bash(mkdir -p ~/.claude/skills)",
+      "Bash(unzip ~/Downloads/fullstack-elite.skill)",
+      "Bash(winget upgrade *)",
+      "Bash(npm init *)"
+    ]
+  }
+}

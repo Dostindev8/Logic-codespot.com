@@ -1,0 +1,24 @@
+# Block common attack paths — return 404 instead of leaking info
+/.env                     /index.html 404
+/.env.local               /index.html 404
+/.env.production          /index.html 404
+/.git/*                   /index.html 404
+/wp-admin/*               /index.html 404
+/wp-login.php             /index.html 404
+/wp-config.php            /index.html 404
+/xmlrpc.php               /index.html 404
+/phpmyadmin/*             /index.html 404
+/pma/*                    /index.html 404
+/admin/*                  /index.html 404
+/config.php               /index.html 404
+/web.config               /index.html 404
+/server-status            /index.html 404
+/actuator/*               /index.html 404
+/console/*                /index.html 404
+/.DS_Store                /index.html 404
+/package.json             /index.html 404
+/package-lock.json        /index.html 404
+/composer.json            /index.html 404
+
+# SPA fallback — must be last
+/*                        /index.html 200
