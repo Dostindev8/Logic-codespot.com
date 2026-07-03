@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { FACTP_URL } from '../../config/constants'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 /* ─── Typing text hook ─── */
 function useTypingText(phrases, { speed = 60, pause = 2200, deleteSpeed = 35 } = {}) {
@@ -90,10 +91,10 @@ export default function FactP() {
       id="factp"
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #060e1e 0%, #0a1628 55%, #060e1e 100%)',
         padding: 'clamp(7rem, 12vw, 10rem) 0',
       }}
     >
+      <SectionBackdrop variant="factp" />
       {/* ── Ambient glow blobs ── */}
       <div
         className="pointer-events-none absolute"

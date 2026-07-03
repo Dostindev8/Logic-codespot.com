@@ -1,9 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence, useAnimation } from 'framer-motion'
 import { WHATSAPP_HELLO, INSTAGRAM_URL } from '../../config/constants'
+import SectionBackdrop from '../ui/SectionBackdrop'
+import Starfield from '../ui/Starfield'
 
 const EASE = [0.16, 1, 0.3, 1]
 const INTERVAL = 4800
+const MOTION_FAST = 0.55
 
 const SLIDES = [
   { src: '/img/dashboard.png', alt: 'Dashboard FactP — Ingresos y Facturación', pos: 'center 22%' },
@@ -11,7 +14,7 @@ const SLIDES = [
   { src: '/image3.jpeg', alt: 'Gestión de negocio desde cualquier dispositivo', pos: 'center top' },
   { src: '/image4.jpeg', alt: 'App móvil FactP — Cotizaciones y Facturas', pos: 'center top' },
   { src: '/newFactP.jpeg', alt: 'Nueva versión FactP — Evolución constante', pos: 'center top' },
-  { src: '/VendoraRD.jpeg', alt: 'VendoraRD — Marketplace Multi-Vendedor', pos: 'center top' },
+  { src: '/Vendelette.jpeg', alt: 'Vendelette — E-commerce y tiendas en línea', pos: 'center top', href: 'https://vendelette.vercel.app/' },
   { src: '/Cobranza.jpeg', alt: 'Sistema de Cobranza — Gestión y seguimiento', pos: 'center top' },
   { src: '/Goprize.jpeg', alt: 'Goprize — Plataforma interactiva', pos: 'center top' },
   { src: '/Robin.jpeg', alt: 'Sistema Robin — Análisis y datos', pos: 'center top' },
@@ -49,9 +52,31 @@ export default function Hero() {
   const [slide, setSlide] = useState(0)
   const [progress, setProgress] = useState(0)
   const [flipping, setFlipping] = useState(false)
+  const [carouselActive, setCarouselActive] = useState(true)
   const logoControls = useAnimation()
   const rafRef = useRef(null)
   const startRef = useRef(Date.now())
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    SLIDES.slice(0, 5).forEach(({ src }) => {
+      if (!src) return
+      const img = new Image()
+      img.decoding = 'async'
+      img.src = src
+    })
+  }, [])
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => setCarouselActive(entry.isIntersecting),
+      { threshold: 0.15 },
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   const handleLogoClick = async () => {
     if (flipping) return
@@ -65,6 +90,7 @@ export default function Hero() {
   }
 
   useEffect(() => {
+    if (!carouselActive) return
     startRef.current = Date.now()
     setProgress(0)
     const tick = () => {
@@ -75,7 +101,7 @@ export default function Hero() {
     rafRef.current = requestAnimationFrame(tick)
     const t = setTimeout(() => setSlide(s => (s + 1) % SLIDES.length), INTERVAL)
     return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current) }
-  }, [slide])
+  }, [slide, carouselActive])
 
   const cur = SLIDES[slide]
 
@@ -87,16 +113,24 @@ export default function Hero() {
           overflow: hidden;
         }
         .hero-bg-gradient {
-          position: absolute; inset: 0; z-index: 0;
-          background: linear-gradient(160deg, #060e1e 0%, #0a1628 30%, #0F2044 70%, #060e1e 100%);
+          position: absolute; inset: 0; z-index: 2; pointer-events: none;
+          background: linear-gradient(
+            160deg,
+            rgba(6, 14, 30, 0.42) 0%,
+            rgba(10, 22, 40, 0.28) 30%,
+            rgba(15, 32, 68, 0.18) 70%,
+            rgba(6, 14, 30, 0.5) 100%
+          );
         }
-        /* Animated gradient mesh */
+        /* Animated gradient mesh — semi-transparent so stars shine through */
         .hero-mesh {
-          position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.55;
+          position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0.45;
           background:
             radial-gradient(ellipse 80% 50% at 20% 40%, rgba(30,64,175,0.20), transparent 60%),
             radial-gradient(ellipse 60% 40% at 80% 60%, rgba(34,197,94,0.12), transparent 50%),
             radial-gradient(ellipse 50% 50% at 50% 20%, rgba(59,130,246,0.10), transparent 55%);
+          animation: meshShift 24s ease-in-out infinite;
+          will-change: transform;
         }
         @keyframes meshShift {
           0%   { transform: scale(1) translate(0,0); }
@@ -104,11 +138,12 @@ export default function Hero() {
           100% { transform: scale(1) translate(2%,-2%); }
         }
         .hero-grid-dots {
-          position: absolute; inset: 0; pointer-events: none; z-index: 2;
-          background-image: radial-gradient(rgba(255,255,255,.032) 1px, transparent 1px);
+          position: absolute; inset: 0; pointer-events: none; z-index: 4;
+          background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
           background-size: 44px 44px;
           mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 80%);
           -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 80%);
+          opacity: 0.65;
         }
         .hero-inner {
           width: 100%; max-width: 1280px; margin: 0 auto;
@@ -189,6 +224,11 @@ export default function Hero() {
           object-fit:contain; object-position:center;
           border-radius:20px; background:#080b1a;
         }
+        .carousel-img-link {
+          position:absolute; inset:0; display:block; border-radius:20px;
+          cursor:pointer; text-decoration:none;
+        }
+        .carousel-img-link .carousel-img { position:relative; inset:auto; }
         .carousel-shine {
           position:absolute; inset:0; border-radius:20px; pointer-events:none; z-index:2;
           background: linear-gradient(135deg, rgba(255,255,255,.04) 0%, transparent 50%, rgba(255,255,255,.02) 100%);
@@ -223,11 +263,13 @@ export default function Hero() {
         }
         .bottom-fade {
           position:absolute; bottom:0; left:0; right:0; height:120px;
-          background:linear-gradient(transparent,#0a0e27); pointer-events:none; z-index:5;
+          background:linear-gradient(transparent, rgba(6,14,30,0.92)); pointer-events:none; z-index:5;
         }
       `}</style>
 
-      <section id="inicio" className="hero-section">
+      <section id="inicio" className="hero-section" ref={sectionRef}>
+        <Starfield variant="hero" />
+        <SectionBackdrop variant="hero" showGrid={false} showStars={false} orbsOnly />
         <div className="hero-bg-gradient" />
         <div className="hero-mesh" />
         <div className="hero-grid-dots" />
@@ -236,7 +278,7 @@ export default function Hero() {
           {/* LEFT — 55% */}
           <motion.div className="hero-left"
             initial={{ opacity: 0, x: -36 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .85, ease: EASE }}>
+            transition={{ duration: MOTION_FAST, ease: EASE }}>
 
             <div className="hero-eyebrow">
               <span className="eyebrow-dot" />
@@ -283,7 +325,7 @@ export default function Hero() {
           {/* RIGHT — 45% Carousel */}
           <motion.div className="hero-right"
             initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .85, delay: .15, ease: EASE }}>
+            transition={{ duration: MOTION_FAST, delay: 0.1, ease: EASE }}>
 
             <div style={{ position: 'relative', width: '100%', maxWidth: 480 }}>
               <div className="carousel-glow" />
@@ -294,7 +336,7 @@ export default function Hero() {
                     <motion.div key={slide} className="logo-slide"
                       initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 1.06 }}
-                      transition={{ duration: .7, ease: EASE }}
+                      transition={{ duration: MOTION_FAST, ease: EASE }}
                       onClick={handleLogoClick} role="link"
                       aria-label="Visitar Instagram de Logic Code Spot" tabIndex={0}
                       onKeyDown={e => e.key === 'Enter' && handleLogoClick()}>
@@ -307,14 +349,48 @@ export default function Hero() {
                         Síguenos en Instagram
                       </span>
                     </motion.div>
+                  ) : cur.href ? (
+                    <motion.a
+                      key={slide}
+                      href={cur.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="carousel-img-link"
+                      aria-label={cur.alt}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.97 }}
+                      transition={{ duration: MOTION_FAST, ease: EASE }}
+                    >
+                      <img
+                        src={cur.src}
+                        alt={cur.alt}
+                        className="carousel-img"
+                        loading={slide <= 1 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={slide === 0 ? 'high' : 'auto'}
+                        width={480}
+                        height={640}
+                        style={{ objectPosition: cur.pos }}
+                        onError={(e) => {
+                          const el = e.currentTarget
+                          if (!el.dataset.fallback && cur.src.includes('Vendelette')) {
+                            el.dataset.fallback = '1'
+                            el.src = '/VendoraRD.jpeg'
+                          }
+                        }}
+                      />
+                    </motion.a>
                   ) : (
                     <motion.img key={slide} src={cur.src} alt={cur.alt}
-                      className="carousel-img" loading={slide === 0 ? 'eager' : 'lazy'}
+                      className="carousel-img" loading={slide <= 1 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      fetchPriority={slide === 0 ? 'high' : 'auto'}
                       width={480} height={640}
                       style={{ objectPosition: cur.pos }}
                       initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.97 }}
-                      transition={{ duration: .7, ease: EASE }} />
+                      transition={{ duration: MOTION_FAST, ease: EASE }} />
                   )}
                 </AnimatePresence>
                 <div className="carousel-shine" />

@@ -3,7 +3,12 @@ import Lenis from 'lenis'
 
 export default function SmoothScrollProvider({ children }) {
   useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.08, syncTouch: false })
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const lenis = new Lenis({
+      lerp: prefersReduced ? 1 : 0.1,
+      syncTouch: false,
+      smoothWheel: !prefersReduced,
+    })
     let rafId
     const raf = (time) => { 
       lenis.raf(time)

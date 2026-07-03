@@ -1,6 +1,7 @@
 import { useState, useId } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { WHATSAPP_NUMBER } from '../../config/constants'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const SERVICE_TYPES = [
   'Sistema de Facturación Fiscal',
@@ -94,7 +95,6 @@ export default function ContactForm() {
         .cf-section {
           padding-top: clamp(100px,12vw,160px);
           padding-bottom: clamp(100px,12vw,160px);
-          background: linear-gradient(180deg,#0a0e27 0%,#0c0f2a 50%,#0a0e27 100%);
           position: relative;
           overflow: hidden;
         }
@@ -253,6 +253,7 @@ export default function ContactForm() {
       `}</style>
 
       <section id="cotizar" className="cf-section">
+        <SectionBackdrop variant="contact" />
         <div className="cf-glow-a" aria-hidden="true" />
         <div className="cf-glow-b" aria-hidden="true" />
 

@@ -3,6 +3,8 @@ import { FiFileText, FiShoppingCart, FiGlobe, FiCpu } from 'react-icons/fi'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { WHATSAPP_HELLO } from '../../config/constants'
+import SectionBackdrop from '../ui/SectionBackdrop'
+import ShootingStars from '../ui/ShootingStars'
 
 const services = [
   {
@@ -39,7 +41,29 @@ const services = [
   },
 ]
 
-const AnimatedIcon = memo(function AnimatedIcon({ size = 52, iconSize = 36 }) {
+const ServiceIcon = memo(function ServiceIcon({ Icon, gradient, size = 52 }) {
+  const iconSize = Math.round(size * 0.46)
+  return (
+    <div
+      className="svc-icon-static"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: 12,
+        background: gradient,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
+      }}
+    >
+      <Icon size={iconSize} color="#fff" strokeWidth={1.75} aria-hidden="true" />
+    </div>
+  )
+})
+
+const AnimatedIcon = memo(function AnimatedIcon({ size = 52, iconSize = 36, gradient }) {
   const [flipped, setFlipped] = useState(false);
   const toggle = (e) => { 
     e.preventDefault();
@@ -53,7 +77,7 @@ const AnimatedIcon = memo(function AnimatedIcon({ size = 52, iconSize = 36 }) {
   return (
     <div 
       className={`icon-wrapper ${flipped ? 'flipped' : ''}`} 
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, background: gradient || 'linear-gradient(135deg, #1a6ff0 0%, #00C896 100%)' }}
       onClick={toggle}
       onTouchEnd={toggle}
     >
@@ -116,19 +140,17 @@ const MeteorShower = memo(function MeteorShower({ trigger }) {
 });
 
 const DetailPanel = memo(function DetailPanel({ service }) {
-  // Removed typing effect to ensure layout stability
-
   return (
     <motion.div
       key={service.title}
-      initial={{ opacity: 0, x: 30 }}
+      initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      exit={{ opacity: 0, x: -12 }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="svc-detail-panel service-card active"
     >
       <div style={{ marginBottom: '2rem', position: 'relative', zIndex: 10 }}>
-        <AnimatedIcon size={80} iconSize={56} />
+        <AnimatedIcon size={80} iconSize={56} gradient={service.gradient} />
       </div>
       <h3 className="svc-detail-title">{service.title}</h3>
       <p className="svc-detail-desc">
@@ -153,10 +175,11 @@ const DetailPanel = memo(function DetailPanel({ service }) {
 
 /* Mobile accordion item */
 function AccordionItem({ service, isOpen, onToggle }) {
+  const { Icon } = service
   return (
     <div className={`svc-accordion-item service-card ${isOpen ? 'active' : ''}`}>
       <button onClick={onToggle} className="svc-accordion-trigger" aria-expanded={isOpen}>
-        <AnimatedIcon size={44} iconSize={24} />
+        <ServiceIcon Icon={Icon} gradient={service.gradient} size={44} />
         <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: '#fff', fontSize: '0.9375rem' }}>{service.title}</span>
         <svg style={{ width: 18, height: 18, color: 'rgba(255,255,255,0.5)', marginLeft: 'auto', flexShrink: 0,
           transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.3s' }}
@@ -190,7 +213,7 @@ function AccordionItem({ service, isOpen, onToggle }) {
 export default function Services() {
   const [headerRef, headerVisible] = useScrollAnimation()
   const [active, setActive] = useState(0)
-  const [openAccordion, setOpenAccordion] = useState(null)
+  const [openAccordion, setOpenAccordion] = useState(0)
   const [meteorTrigger, setMeteorTrigger] = useState(0)
 
   useEffect(() => {
@@ -204,7 +227,9 @@ export default function Services() {
   }, [])
 
   return (
-    <section id="servicios" className="section-spacing" style={{ background: 'linear-gradient(180deg, #060e1e 0%, #0F2044 40%, #060e1e 100%)', position: 'relative', overflow: 'hidden' }}>
+    <section id="servicios" className="section-spacing" style={{ position: 'relative', overflow: 'hidden' }}>
+      <SectionBackdrop variant="services" />
+      <ShootingStars />
       <MeteorShower trigger={meteorTrigger} />
       <style>{`
         /* --- BORDES LUMINICOS & SNAP EFFECT --- */
@@ -214,8 +239,7 @@ export default function Services() {
           background: linear-gradient(135deg, #0d1b2e 0%, #0a1628 100%);
           background-clip: padding-box;
           border: 1px solid rgba(255,255,255,0.05);
-          transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-          will-change: transform, box-shadow;
+          transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
         }
 
         .service-card::before {
@@ -329,16 +353,16 @@ export default function Services() {
         }
         
         .svc-detail-panel {
-          padding: 3rem; 
+          padding: clamp(1.5rem, 4vw, 3rem); 
           border-radius: 24px;
-          min-height: 420px;
+          min-height: min(420px, auto);
         }
         .svc-detail-panel.service-card::before {
           border-radius: 25px;
         }
         
         .svc-detail-title {
-          font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800;
+          font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, 1.75rem); font-weight: 800;
           color: #fff; margin-bottom: 1.25rem;
         }
         .svc-detail-desc {
@@ -379,7 +403,7 @@ export default function Services() {
             {services.map((s, i) => (
               <button key={s.title} onClick={() => setActive(i)}
                 className={`svc-list-btn service-card ${i === active ? 'active' : ''}`}>
-                <AnimatedIcon size={52} iconSize={28} />
+                <ServiceIcon Icon={s.Icon} gradient={s.gradient} size={52} />
                 <div>
                   <p style={{ fontWeight: 700, color: '#fff', fontSize: '1rem', marginBottom: 4 }}>{s.title}</p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>{s.features.slice(0, 2).join(' · ')}</p>

@@ -87,18 +87,38 @@ export default memo(function Navbar() {
   }
 
   return (
-    <nav role="navigation" aria-label="Navegación principal" className="fixed top-0 inset-x-0 z-50">
+    <nav role="navigation" aria-label="Navegación principal" className={`fixed top-0 inset-x-0 z-50 nav-root${scrolled ? ' nav-root--scrolled' : ''}`}>
       <style>{`
+        .nav-root {
+          transition: box-shadow 0.4s var(--ease-out-expo);
+        }
+        .nav-root--scrolled {
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        }
         .nav-glass {
           position: absolute; inset: 0; pointer-events: none;
-          transition: all 0.5s var(--ease-out-expo);
+          transition: background 0.45s var(--ease-out-expo), backdrop-filter 0.45s var(--ease-out-expo), border-color 0.45s;
+          background: rgba(6, 14, 30, 0.25);
+          backdrop-filter: blur(8px) saturate(1.1);
+          -webkit-backdrop-filter: blur(8px) saturate(1.1);
+          border-bottom: 1px solid transparent;
         }
         .nav-glass.scrolled {
-          background: rgba(6,14,30,0.88);
+          background: rgba(6,14,30,0.92);
           backdrop-filter: blur(20px) saturate(1.4);
           -webkit-backdrop-filter: blur(20px) saturate(1.4);
           border-bottom: 1px solid rgba(59,130,246,0.12);
-          box-shadow: 0 4px 32px rgba(0,0,0,0.40);
+        }
+        .nav-inner {
+          height: 4rem;
+          transition: height 0.4s var(--ease-out-expo);
+        }
+        .nav-inner--scrolled {
+          height: 3.5rem;
+        }
+        @media (min-width: 1024px) {
+          .nav-inner { height: 4.5rem; }
+          .nav-inner--scrolled { height: 4rem; }
         }
         @property --nb-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
         @keyframes nb-spin { to { --nb-angle: 360deg; } }
@@ -178,7 +198,7 @@ export default memo(function Navbar() {
 
       <div aria-hidden="true" className={`nav-glass ${scrolled ? 'scrolled' : ''}`} />
 
-      <div className="container-xl flex items-center justify-between h-16 lg:h-[72px]">
+      <div className={`container-xl flex items-center justify-between nav-inner${scrolled ? ' nav-inner--scrolled' : ''}`}>
         {/* Logo */}
         <a
           href="#inicio"

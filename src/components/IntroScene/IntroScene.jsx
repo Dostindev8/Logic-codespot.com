@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, Stars } from "@react-three/drei";
@@ -239,7 +239,18 @@ function StarsBackground() {
 
 function Comet({ position, velocity, scale }) {
   const ref = useRef();
-  
+  const rotationRef = useRef([0, 0, 0]);
+
+  useEffect(() => {
+    const direction = velocity.clone().normalize();
+    const quaternion = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      direction,
+    );
+    const euler = new THREE.Euler().setFromQuaternion(quaternion);
+    rotationRef.current = [euler.x, euler.y, euler.z];
+  }, [velocity]);
+
   useFrame(() => {
     if (ref.current) {
       ref.current.position.add(velocity);
@@ -253,12 +264,8 @@ function Comet({ position, velocity, scale }) {
     }
   });
 
-  const direction = velocity.clone().normalize();
-  const quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
-  const euler = new THREE.Euler().setFromQuaternion(quaternion);
-
   return (
-    <group ref={ref} position={position} rotation={euler} scale={scale}>
+    <group ref={ref} position={position} rotation={rotationRef.current} scale={scale}>
       <mesh>
         <sphereGeometry args={[0.2, 16, 16]} />
         <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
@@ -310,6 +317,27 @@ function SolarSystem() {
     { name: "jupiter", r: 3.5, color: "#c88b3a", orbit: 200 },
   ];
 
+  const orbitGeometries = useMemo(() => {
+    return planets.map((p) => {
+      const orbitPoints = [];
+      for (let j = 0; j <= 64; j++) {
+        const angle = (j / 64) * Math.PI * 2;
+        orbitPoints.push(
+          new THREE.Vector3(
+            Math.cos(angle) * p.orbit,
+            0,
+            Math.sin(angle) * p.orbit,
+          ),
+        );
+      }
+      return new THREE.BufferGeometry().setFromPoints(orbitPoints);
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => orbitGeometries.forEach((g) => g.dispose());
+  }, [orbitGeometries]);
+
   return (
     <group position={[-200, 0, -500]}>
       {/* Sun */}
@@ -320,27 +348,11 @@ function SolarSystem() {
         <sphereGeometry args={[18, 32, 32]} />
       </mesh>
 
-      {/* Planetary Orbits (simplified) */}
-      {planets.map((p, i) => {
-        // 64 segments instead of 128 — orbit lines are thin, difference invisible
-        const orbitPoints = [];
-        for (let j = 0; j <= 64; j++) {
-          const angle = (j / 64) * Math.PI * 2;
-          orbitPoints.push(
-            new THREE.Vector3(
-              Math.cos(angle) * p.orbit,
-              0,
-              Math.sin(angle) * p.orbit,
-            ),
-          );
-        }
-        const lineGeom = new THREE.BufferGeometry().setFromPoints(orbitPoints);
-        return (
-          <line key={i} geometry={lineGeom}>
-            <lineBasicMaterial color={0xffffff} opacity={0.08} transparent />
-          </line>
-        );
-      })}
+      {orbitGeometries.map((lineGeom, i) => (
+        <line key={planets[i].name} geometry={lineGeom}>
+          <lineBasicMaterial color={0xffffff} opacity={0.08} transparent />
+        </line>
+      ))}
     </group>
   );
 }
@@ -442,11 +454,11 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
         z: 12,
         x: 3,
         y: 1,
-        duration: 5,
+        duration: 4,
         ease: "power2.inOut",
         onUpdate: () => camera.lookAt(earthPos),
       },
-      1.5,
+      1,
     );
 
     masterTimeline.to(
@@ -454,7 +466,7 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
       {
         angle: Math.PI * 0.15,
         radius: 11,
-        duration: 6,
+        duration: 4.5,
         ease: "power1.inOut",
         onUpdate: () => {
           camera.position.x = Math.cos(orbitState.current.angle) * orbitState.current.radius;
@@ -463,10 +475,10 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
           camera.lookAt(earthPos);
         },
       },
-      6,
+      4.5,
     );
 
-    masterTimeline.call(() => onShowUI(), null, 7.5);
+    masterTimeline.call(() => onShowUI(), null, 6);
     masterTimeline.play();
 
     return () => masterTimeline.kill();
@@ -483,7 +495,7 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
           z: 5.1,
           x: 0,
           y: 0,
-          duration: 2.5,
+          duration: 2,
           ease: "power4.in",
           onUpdate: () => {
             camera.lookAt(earthPos);
@@ -511,6 +523,14 @@ export default function IntroScene({ onComplete }) {
   const fullText = "Bienvenido a Logic Code Spot";
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      sessionStorage.setItem("lcs_intro_seen", "true");
+      onComplete();
+    }
+  }, [onComplete]);
+
+  useEffect(() => {
     if (!uiVisible) return;
     let i = 0;
     const timer = setInterval(() => {
@@ -518,9 +538,9 @@ export default function IntroScene({ onComplete }) {
       i++;
       if (i > fullText.length) {
         clearInterval(timer);
-        setTimeout(() => setShowButton(true), 500);
+        setTimeout(() => setShowButton(true), 200);
       }
-    }, 60);
+    }, 45);
     return () => clearInterval(timer);
   }, [uiVisible]);
 
@@ -529,22 +549,22 @@ export default function IntroScene({ onComplete }) {
     if (!loaded) {
       interval = setInterval(() => {
         setProgress(p => {
-          if (p >= 90 && !texturesLoaded) return 90;
+          if (p >= 95 && !texturesLoaded) return 95;
           if (p >= 100) {
             clearInterval(interval);
             return 100;
           }
-          const increment = texturesLoaded ? 3 : 1.5;
+          const increment = texturesLoaded ? 8 : 2.5;
           return Math.min(100, p + increment);
         });
-      }, 50);
+      }, 40);
     }
     return () => clearInterval(interval);
   }, [texturesLoaded, loaded]);
 
   useEffect(() => {
     if (progress === 100) {
-      setTimeout(() => setLoaded(true), 600);
+      setTimeout(() => setLoaded(true), 250);
     }
   }, [progress]);
 
@@ -557,11 +577,11 @@ export default function IntroScene({ onComplete }) {
     if (executeEntryRef.current) {
       executeEntryRef.current(() => {
         setFlash(true);
-        setTimeout(() => onComplete(), 800);
+        setTimeout(() => onComplete(), 600);
       });
     } else {
       setFlash(true);
-      setTimeout(() => onComplete(), 800);
+      setTimeout(() => onComplete(), 600);
     }
   };
 
@@ -582,7 +602,7 @@ export default function IntroScene({ onComplete }) {
           backdropFilter: "blur(3px)",
           opacity: loaded ? 0 : 1,
           pointerEvents: loaded ? "none" : "auto",
-          transition: "opacity 1.5s ease-in-out",
+          transition: "opacity 0.8s ease-in-out",
         }}
       >
         <img src="/LCS.png" style={{ width: 120, opacity: 0.9 }} alt="LCS" />
@@ -623,7 +643,7 @@ export default function IntroScene({ onComplete }) {
           powerPreference: "high-performance",
           alpha: false,
         }}
-        dpr={[1, 2]}
+        dpr={[1, Math.min(window.devicePixelRatio, 1.75)]}
       >
         <ambientLight intensity={0.65} color="#f0fff4" />
         <directionalLight

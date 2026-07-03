@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { WHATSAPP_HELLO } from "../../config/constants";
+import SectionBackdrop from "../ui/SectionBackdrop";
 
 const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
   encodeURIComponent("Hola 👋 me interesa información sobre sus servicios"),
@@ -20,12 +21,13 @@ const projects = [
     tall: true,
   },
   {
-    img: "/VendoraRD.jpeg",
+    img: "/Vendelette.jpeg",
     cat: "Sistemas",
-    title: "VendoraRD - E-commerce",
+    title: "Vendelette - E-commerce",
     desc: "Tu negocio en línea en minutos. Plataforma de tiendas virtuales con integración nativa a WhatsApp y pagos seguros.",
     color: "#ef4444",
     tall: true,
+    href: "https://vendelette.vercel.app/",
   },
   {
     img: "/Cobranza.jpeg",
@@ -78,10 +80,11 @@ export default function Portfolio() {
       id="portafolio"
       className="section-spacing"
       style={{
-        background: "linear-gradient(180deg, #060e1e, #0F2044, #060e1e)",
         position: "relative",
+        overflow: "hidden",
       }}
     >
+      <SectionBackdrop variant="portfolio" />
       <style>{`
         .pf-filters {
           display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
@@ -114,20 +117,28 @@ export default function Portfolio() {
           box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(59,130,246,0.1);
         }
         .pf-img-wrap {
-          position: relative; width: 100%; height: 320px; overflow: hidden; flex-shrink: 0;
+          position: relative; width: 100%;
+          min-height: clamp(220px, 42vw, 320px);
+          height: clamp(260px, 48vw, 440px);
+          display: flex; align-items: center; justify-content: center;
+          overflow: hidden; flex-shrink: 0;
+          background: linear-gradient(180deg, #0a1028 0%, #0e1235 100%);
+          padding: 0.75rem;
         }
-        @media (min-width: 640px) {
-          .pf-card.tall .pf-img-wrap { height: 440px; }
+        .pf-card.tall .pf-img-wrap {
+          height: clamp(280px, 52vw, 440px);
         }
         .pf-img-wrap img {
-          width: 100%; height: 100%; object-fit: cover; object-position: top center;
+          width: 100%; height: 100%;
+          object-fit: contain; object-position: center;
           display: block; transition: transform 0.5s var(--ease-out-expo);
-          background: #0e1235;
+          background: transparent;
         }
-        .pf-card:hover .pf-img-wrap img { transform: scale(1.05); }
+        .pf-card:hover .pf-img-wrap img { transform: scale(1.03); }
         .pf-img-fade {
-          position: absolute; bottom: 0; left: 0; right: 0; height: 50px;
+          position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
           background: linear-gradient(transparent, #0e1235); pointer-events: none; z-index: 1;
+          opacity: 0.65;
         }
         .pf-body { padding: 2rem 2.25rem 2.5rem; position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
         .pf-cat {
@@ -207,6 +218,13 @@ export default function Portfolio() {
                     loading="lazy"
                     width={480}
                     height={300}
+                    onError={(e) => {
+                      const el = e.currentTarget
+                      if (!el.dataset.fallback && p.img.includes('Vendelette')) {
+                        el.dataset.fallback = '1'
+                        el.src = '/VendoraRD.jpeg'
+                      }
+                    }}
                   />
                   <div className="pf-img-fade" />
                 </div>
@@ -221,15 +239,45 @@ export default function Portfolio() {
                   >
                     {p.cat}
                   </span>
-                  <h3 className="pf-title">{p.title}</h3>
+                  <h3 className="pf-title">
+                    {p.href ? (
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: 'inherit', textDecoration: 'none' }}
+                      >
+                        {p.title}
+                      </a>
+                    ) : (
+                      p.title
+                    )}
+                  </h3>
                   <p className="pf-desc">{p.desc}</p>
+                  {p.href && (
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        marginTop: '1rem',
+                        fontSize: '0.8125rem',
+                        fontWeight: 600,
+                        color: p.color,
+                        textDecoration: 'none',
+                        fontFamily: 'var(--font-heading)',
+                      }}
+                    >
+                      Ver proyecto →
+                    </a>
+                  )}
                 </div>
                 <a
-                  href={WA_PORTFOLIO}
+                  href={p.href || WA_PORTFOLIO}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="pf-overlay"
-                  aria-label={`Consultar sobre ${p.title}`}
+                  aria-label={p.href ? `Visitar ${p.title}` : `Consultar sobre ${p.title}`}
                 >
                   <span className="pf-overlay-btn">
                     <svg
@@ -238,9 +286,13 @@ export default function Portfolio() {
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+                      {p.href ? (
+                        <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6h-2v6H5V5z" />
+                      ) : (
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+                      )}
                     </svg>
-                    Quiero algo similar
+                    {p.href ? 'Visitar sitio' : 'Quiero algo similar'}
                   </span>
                 </a>
               </motion.div>

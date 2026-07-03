@@ -2,6 +2,7 @@ import { useRef, useEffect, useState, memo } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { WHATSAPP_HELLO } from '../../config/constants'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const benefits = [
   { icon: '🇩🇴', title: 'Equipo 100% local', desc: 'Entendemos tu negocio, tu mercado buscando automatizar procesos.', color: '#3b82f6' },
@@ -85,7 +86,8 @@ export default function Benefits() {
   const lineFill = useTransform(smoothProgress, [0, 1], ["0%", "100%"])
 
   return (
-    <section id="beneficios" className="section-spacing" style={{ padding: 'clamp(6rem, 10vw, 9rem) 0', background: 'linear-gradient(180deg, #0a1628 0%, #060e1e 100%)', position: 'relative', overflow: 'hidden' }}>
+    <section id="beneficios" className="section-spacing" style={{ padding: 'clamp(6rem, 10vw, 9rem) 0', position: 'relative', overflow: 'hidden' }}>
+      <SectionBackdrop variant="benefits" />
       <style>{`
         .tl-wrap { position: relative; overflow-x: auto; overflow-y: visible; padding: 2rem 0; }
         /* Desktop: horizontal timeline */

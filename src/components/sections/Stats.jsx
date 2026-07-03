@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const stats = [
   { end: 5, suffix: '+', label: 'Años de experiencia', icon: '🏆', color: '#3b82f6' },
@@ -46,7 +47,8 @@ export default function Stats() {
   const [headerRef, headerVisible] = useScrollAnimation()
 
   return (
-    <section id="stats" className="relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #060e1e, #0a1628, #060e1e)', padding: 'clamp(6rem, 10vw, 8rem) 0' }}>
+    <section id="stats" className="relative overflow-hidden" style={{ padding: 'clamp(6rem, 10vw, 8rem) 0' }}>
+      <SectionBackdrop variant="stats" />
       <style>{`
         .stats-grid {
           display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;

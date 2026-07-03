@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
+import SectionBackdrop from "../ui/SectionBackdrop";
 
 const SKILLS = [
   "React",
@@ -338,7 +339,6 @@ export default function CEOSection() {
         .ceo-section {
           padding-top: clamp(100px,12vw,160px);
           padding-bottom: clamp(100px,12vw,160px);
-          background: linear-gradient(180deg,#060e1e 0%,#0a1628 100%);
           position: relative; overflow: hidden;
         }
 
@@ -459,6 +459,7 @@ export default function CEOSection() {
         className="ceo-section"
         aria-label="CEO y Fundador"
       >
+        <SectionBackdrop variant="founder" />
         <div className="ceo-orb-a" aria-hidden="true" />
         <div className="ceo-orb-b" aria-hidden="true" />
         <div className="ceo-orb-c" aria-hidden="true" />
