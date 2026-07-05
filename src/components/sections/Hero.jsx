@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useAnimation } from 'framer-motion'
 import { WHATSAPP_HELLO, INSTAGRAM_URL } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import Starfield from '../ui/Starfield'
+import HeroTypingBadge from '../ui/HeroTypingBadge'
 
 const EASE = [0.16, 1, 0.3, 1]
 const INTERVAL = 4800
@@ -167,8 +168,33 @@ export default function Hero() {
           border: 1px solid rgba(59,130,246,0.35); border-radius: 999px;
           padding: .4rem clamp(0.85rem, 3vw, 1rem); margin-bottom: 2.5rem;
           font-family: var(--font-heading);
-          max-width: 100%; white-space: normal; text-align: center;
+          max-width: min(100%, 36rem); width: fit-content;
           line-height: 1.35;
+          box-sizing: border-box;
+        }
+        .hero-eyebrow-text {
+          display: inline-flex; align-items: center;
+          min-width: 0; max-width: 100%;
+        }
+        .hero-eyebrow-typed {
+          color: #93c5fd; opacity: 1;
+          white-space: normal;
+          word-break: break-word;
+        }
+        @media (min-width: 480px) {
+          .hero-eyebrow-typed { white-space: nowrap; }
+        }
+        .hero-eyebrow-cursor {
+          display: inline-block;
+          width: 2px; height: 0.95em; margin-left: 3px; flex-shrink: 0;
+          background: #4ade80;
+          border-radius: 1px;
+          box-shadow: 0 0 6px rgba(74, 222, 128, 0.75);
+          animation: heroCursorBlink 1s step-end infinite;
+        }
+        @keyframes heroCursorBlink { 50% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-eyebrow-cursor { animation: none; opacity: 1; }
         }
         .eyebrow-dot {
           width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
@@ -286,10 +312,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_FAST, ease: EASE }}>
 
-            <div className="hero-eyebrow">
-              <span className="eyebrow-dot" />
-              Soluciones digitales a tu medida
-            </div>
+            <HeroTypingBadge />
 
             <h1 className="hero-h1">
               Ideas en <span className="grad">software</span><br />
