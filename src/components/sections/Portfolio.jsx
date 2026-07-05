@@ -21,7 +21,7 @@ const projects = [
     tall: true,
   },
   {
-    img: "/Vendelette.jpeg",
+    img: "/Vendelette2.png",
     cat: "Sistemas",
     title: "Vendelette - E-commerce",
     desc: "Tu negocio en línea en minutos. Plataforma de tiendas virtuales con integración nativa a WhatsApp y pagos seguros.",
@@ -222,7 +222,7 @@ export default function Portfolio() {
                       const el = e.currentTarget
                       if (!el.dataset.fallback && p.img.includes('Vendelette')) {
                         el.dataset.fallback = '1'
-                        el.src = '/VendoraRD.jpeg'
+                        el.src = '/VendoraRD.png'
                       }
                     }}
                   />

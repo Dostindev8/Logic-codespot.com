@@ -146,6 +146,26 @@ export default memo(function Navbar() {
           100% { transform: perspective(400px) rotateY(360deg) scale(1); }
         }
         .logo-flip-anim { animation: logo-flip 0.65s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+        .nav-brand-title {
+          font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem;
+          color: #ffffff; opacity: 1; display: block; letter-spacing: -0.01em;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        }
+        .nav-brand-sub {
+          font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+          color: #7dd3fc; opacity: 1;
+          min-width: 11ch; display: inline-block;
+        }
+        .nav-brand-sub--gradient {
+          background: linear-gradient(90deg, #93c5fd 0%, #4ade80 100%);
+          -webkit-background-clip: text; background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: #7dd3fc;
+        }
+        @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+          .nav-brand-sub--gradient { -webkit-text-fill-color: #7dd3fc; color: #7dd3fc; }
+        }
+        .nav-brand-cursor { opacity: 1; color: #4ade80; }
         .nav-link {
           position: relative; font-size: 0.875rem; font-weight: 500;
           font-family: var(--font-body); padding: 0.25rem 0;
@@ -224,13 +244,9 @@ export default memo(function Navbar() {
             />
           </div>
           <div className="hidden min-[370px]:block" style={{ lineHeight: 1.2 }}>
-            <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.9375rem', color: '#fff', display: 'block', letterSpacing: '-0.01em' }}>Logic Code Spot</span>
-            <span style={{
-              fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600,
-              background: 'linear-gradient(90deg,#3b82f6,#22c55e)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-              minWidth: '11ch', display: 'inline-block',
-            }}>
-              {welcome ? <>{wText}<span style={{ opacity: 0.7 }}>▌</span></> : 'Software Solutions'}
+            <span className="nav-brand-title">Logic Code Spot</span>
+            <span className={`nav-brand-sub${welcome ? '' : ' nav-brand-sub--gradient'}`}>
+              {welcome ? <>{wText}<span className="nav-brand-cursor">▌</span></> : 'Software Solutions'}
             </span>
           </div>
         </a>

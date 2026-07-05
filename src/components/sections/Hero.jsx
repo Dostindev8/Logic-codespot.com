@@ -14,7 +14,7 @@ const SLIDES = [
   { src: '/image3.jpeg', alt: 'Gestión de negocio desde cualquier dispositivo', pos: 'center top' },
   { src: '/image4.jpeg', alt: 'App móvil FactP — Cotizaciones y Facturas', pos: 'center top' },
   { src: '/newFactP.jpeg', alt: 'Nueva versión FactP — Evolución constante', pos: 'center top' },
-  { src: '/Vendelette.jpeg', alt: 'Vendelette — E-commerce y tiendas en línea', pos: 'center top', href: 'https://vendelette.vercel.app/' },
+  { src: '/Vendelette2.png', alt: 'Vendelette — E-commerce y tiendas en línea', pos: 'center top', href: 'https://vendelette.vercel.app/' },
   { src: '/Cobranza.jpeg', alt: 'Sistema de Cobranza — Gestión y seguimiento', pos: 'center top' },
   { src: '/Goprize.jpeg', alt: 'Goprize — Plataforma interactiva', pos: 'center top' },
   { src: '/Robin.jpeg', alt: 'Sistema Robin — Análisis y datos', pos: 'center top' },
@@ -110,7 +110,7 @@ export default function Hero() {
       <style>{`
         .hero-section {
           position: relative; min-height: 100svh; display: flex; align-items: center;
-          overflow: hidden;
+          overflow-x: clip; overflow-y: hidden;
         }
         .hero-bg-gradient {
           position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -147,22 +147,28 @@ export default function Hero() {
         }
         .hero-inner {
           width: 100%; max-width: 1280px; margin: 0 auto;
-          padding: 10rem 1.25rem 7rem;
+          padding: 10rem clamp(1.25rem, 4.5vw, 2rem) 7rem;
           display: grid; grid-template-columns: 1fr; gap: 4rem;
           align-items: center; position: relative; z-index: 10;
+          box-sizing: border-box;
         }
         @media (min-width: 1024px) {
           .hero-inner { grid-template-columns: 55fr 45fr; gap: 7rem; padding: 12rem 2rem 8rem; }
         }
-        .hero-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .hero-left {
+          display: flex; flex-direction: column; align-items: center; text-align: center;
+          width: 100%; max-width: 100%; min-width: 0;
+        }
         @media (min-width: 1024px) { .hero-left { align-items: flex-start; text-align: left; } }
         .hero-eyebrow {
           display: inline-flex; align-items: center; gap: .5rem;
-          font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-          color: #60a5fa; background: rgba(30,64,175,0.14);
-          border: 1px solid rgba(59,130,246,0.28); border-radius: 999px;
-          padding: .35rem 1rem; margin-bottom: 2.5rem;
+          font-size: clamp(0.625rem, 2.8vw, 0.75rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+          color: #93c5fd; background: rgba(30,64,175,0.18);
+          border: 1px solid rgba(59,130,246,0.35); border-radius: 999px;
+          padding: .4rem clamp(0.85rem, 3vw, 1rem); margin-bottom: 2.5rem;
           font-family: var(--font-heading);
+          max-width: 100%; white-space: normal; text-align: center;
+          line-height: 1.35;
         }
         .eyebrow-dot {
           width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
@@ -277,7 +283,7 @@ export default function Hero() {
         <div className="hero-inner">
           {/* LEFT — 55% */}
           <motion.div className="hero-left"
-            initial={{ opacity: 0, x: -36 }} animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_FAST, ease: EASE }}>
 
             <div className="hero-eyebrow">
@@ -324,7 +330,7 @@ export default function Hero() {
 
           {/* RIGHT — 45% Carousel */}
           <motion.div className="hero-right"
-            initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_FAST, delay: 0.1, ease: EASE }}>
 
             <div style={{ position: 'relative', width: '100%', maxWidth: 480 }}>
@@ -376,7 +382,7 @@ export default function Hero() {
                           const el = e.currentTarget
                           if (!el.dataset.fallback && cur.src.includes('Vendelette')) {
                             el.dataset.fallback = '1'
-                            el.src = '/VendoraRD.jpeg'
+                            el.src = '/VendoraRD.png'
                           }
                         }}
                       />
