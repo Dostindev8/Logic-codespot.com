@@ -63,22 +63,44 @@ const itemV      = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0,
      globe_y = flat_y × 0.55 + 55
 ───────────────────────────────────────────────────────────────────────── */
 
-const DR_ROUTE = `
-  M 130,125
-  C 100,100 90,95 80,85
-  C 75,80 72,75 70,70
-  C 100,80 150,90 195,105
-  C 160,130 100,150 55,150
-  C 90,140 110,130 130,125
+/* Simplified RD silhouette — equirectangular projection into viewBox 0 0 240 240 */
+const DR_LAND_PATH = `
+  M 51,67
+  C 55,58 70,54 86,56
+  C 98,57 108,60 112,62
+  C 125,66 135,72 140,77
+  C 145,80 148,81 150,82
+  C 158,88 165,92 168,95
+  C 178,102 185,110 185,117
+  C 184,124 182,128 180,129
+  C 175,127 168,125 162,124
+  C 148,122 135,122 123,122
+  C 110,123 102,125 98,126
+  C 88,130 80,133 76,134
+  C 62,138 54,141 50,143
+  C 44,138 40,135 42,132
+  C 44,125 48,115 52,107
+  C 50,95 48,78 51,67
+  Z
 `
 
-/* City nodes along the route */
+const DR_ROUTE = `
+  M 123,122
+  C 108,98 100,82 92,73
+  C 90,68 88,62 86,56
+  C 110,55 140,70 150,82
+  C 165,92 178,105 185,117
+  C 170,125 110,135 50,143
+  C 75,140 100,132 123,122
+`
+
+/* City nodes — coords from lat/lon mapped to viewBox */
 const DR_CITIES = [
-  { id: 'sd', name: 'Santo Domingo', x: 130, y: 125, delay: '0s' },
-  { id: 'st', name: 'Santiago',      x: 80,  y: 85,  delay: '0.5s' },
-  { id: 'pp', name: 'Puerto Plata',  x: 70,  y: 70,  delay: '1.0s' },
-  { id: 'pc', name: 'Punta Cana',    x: 195, y: 105, delay: '1.5s' },
-  { id: 'pd', name: 'Pedernales',    x: 55,  y: 150, delay: '2.0s' },
+  { id: 'sd', name: 'Santo Domingo', x: 123, y: 122, delay: '0s',   labelDx: 0,  labelDy: 14, anchor: 'middle' },
+  { id: 'st', name: 'Santiago',      x: 92,  y: 73,  delay: '0.5s', labelDx: 0,  labelDy: 13, anchor: 'middle' },
+  { id: 'pp', name: 'Puerto Plata',  x: 86,  y: 56,  delay: '1.0s', labelDx: -2, labelDy: -9, anchor: 'end'    },
+  { id: 'pc', name: 'Punta Cana',    x: 185, y: 117, delay: '1.5s', labelDx: 0,  labelDy: -10, anchor: 'middle' },
+  { id: 'pd', name: 'Pedernales',    x: 50,  y: 143, delay: '2.0s', labelDx: 0,  labelDy: 13, anchor: 'middle' },
 ]
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -168,10 +190,23 @@ const STYLES = `
   /* ── Footer gap override ── */
   .footer-grid { gap: clamp(1.5rem, 3vw, 2.5rem) !important; }
 
+  /* ── City labels — responsive, no overlap ── */
+  .globe-city-label {
+    font-size: clamp(5.5px, 2.1vw, 8px);
+    paint-order: stroke fill;
+    stroke: rgba(6, 14, 30, 0.85);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+
   /* ── Mobile: globe first ── */
   @media (max-width: 639px) {
     .globe-cta-cell { order: -1; }
     .globe-svg      { max-width: 200px !important; }
+    .globe-city-label { font-size: 5px; letter-spacing: 0.01em; }
+  }
+  @media (min-width: 1024px) {
+    .globe-city-label { font-size: 7.5px; }
   }
 `
 
@@ -227,6 +262,7 @@ function MapDR() {
     <div className="globe-3d-wrapper">
       <svg
         viewBox="0 0 240 240"
+        preserveAspectRatio="xMidYMid meet"
         className="globe-svg"
         aria-label="Mapa de República Dominicana — ruta de conexiones"
       >
@@ -275,17 +311,9 @@ function MapDR() {
           {[40, 80, 120, 160, 200].map(x => <line key={`lon-${x}`} x1={x} y1="10" x2={x} y2="230" />)}
         </g>
 
-        {/* ════ DOMINICAN REPUBLIC POLYGON ════ */}
-        <g fill="url(#land-fill)" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeLinejoin="round">
-          <path d="
-            M 40,80
-            L 60,68 L 80,65 L 100,68
-            L 120,70 L 140,70 L 160,70 L 170,75 L 150,80 L 140,80
-            L 160,85 L 180,90 L 205,100 L 210,105
-            L 200,115 L 180,115 L 160,120
-            L 140,125 L 120,125 L 110,130 L 90,135 L 85,145 L 70,155
-            L 60,155 L 55,140 L 70,125 L 50,110 Z
-          " />
+        {/* ════ DOMINICAN REPUBLIC SILHOUETTE ════ */}
+        <g fill="url(#land-fill)" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" style={{ shapeRendering: 'geometricPrecision' }}>
+          <path d={DR_LAND_PATH} />
         </g>
 
         {/* ════ STATIC FAINT TRAIL ════ */}
@@ -344,14 +372,14 @@ function MapDR() {
             />
             <circle cx={c.x} cy={c.y} r="2.5" fill="white" filter="url(#node-glow)" />
             <text
-              x={c.x} y={c.y - 12}
-              textAnchor="middle"
-              fill="rgba(255,255,255,0.9)"
-              fontSize="8"
+              x={c.x + (c.labelDx ?? 0)}
+              y={c.y + (c.labelDy ?? -10)}
+              textAnchor={c.anchor ?? 'middle'}
+              fill="rgba(255,255,255,0.95)"
               fontWeight="600"
               fontFamily="system-ui, -apple-system, sans-serif"
               letterSpacing="0.03em"
-              style={{ textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}
+              className="globe-city-label"
             >{c.name}</text>
           </g>
         ))}
