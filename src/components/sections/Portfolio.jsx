@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { WHATSAPP_HELLO } from "../../config/constants";
 import SectionBackdrop from "../ui/SectionBackdrop";
-import ProjectMedia from "../ui/ProjectMedia";
+import ProjectMedia, { PortfolioVideo } from "../ui/ProjectMedia";
 
 const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
   encodeURIComponent("Hola 👋 me interesa información sobre sus servicios"),
@@ -16,7 +16,6 @@ const projects = [
   {
     id: "factp",
     img: "/newFactP.jpeg",
-    videoSrc: "/Videos/FactP.mp4",
     cat: "Sistemas",
     title: "FactP - Facturación Online",
     desc: "Sistema en la nube 100% automatizado, cumple con los requisitos de la DGII. Escaneo de productos, nómina, inventario y más.",
@@ -26,7 +25,6 @@ const projects = [
   {
     id: "vendelette",
     img: "/Vendelette2.png",
-    videoSrc: "/Videos/LCS-Tienda.mp4",
     fallbackSrc: "/VendoraRD.png",
     cat: "Sistemas",
     title: "Vendelette - E-commerce",
@@ -53,6 +51,24 @@ const projects = [
     desc: "Visualiza métricas, ventas y tendencias en tiempo real con un panel elegante y funcional.",
     color: "#3b82f6",
     tall: true,
+  },
+  {
+    id: "factp-proveedores",
+    img: "/projects/nuevos/factp-proveedores-01.webp",
+    cat: "Dashboard",
+    title: "FactP — Proveedores",
+    desc: "Módulo de compras: gestión de proveedores, cuentas por pagar, importación Excel y saldos en tiempo real.",
+    color: "#22c55e",
+    tall: false,
+  },
+  {
+    id: "vaping-chiller",
+    img: "/projects/nuevos/vaping-chiller-inventario-01.webp",
+    cat: "Dashboard",
+    title: "Vaping Chiller — Inventario",
+    desc: "Panel admin de inventario: stock, precios, movimientos y filtros por marca, con experiencia dark glass.",
+    color: "#ff4d6d",
+    tall: false,
   },
   {
     id: "dgii-reportes",
@@ -120,7 +136,7 @@ const projects = [
   {
     id: "a-training-center",
     img: "/projects/nuevos/a-training-center-01.webp",
-    cat: "Web",
+    cat: "Fitness",
     title: "A Training Center",
     desc: "Sitio oficial del gimnasio: horarios, planes, servicios y contacto. Diseño dark-mode, navegación rápida y experiencia responsive.",
     color: "#3b82f6",
@@ -128,7 +144,15 @@ const projects = [
   },
 ];
 
-const CATS = ["Todos", ...new Set(projects.map((p) => p.cat))];
+const CATS = ["Todos", ...new Set(projects.map((p) => p.cat).filter((c) => c !== "Web")), "Videos"]
+
+const SHOWREELS = [
+  { id: "vid-factp", src: "/Videos/FactP.mp4", title: "FactP — Recorrido del sistema", cat: "Sistemas" },
+  { id: "vid-tienda", src: "/Videos/LCS-Tienda.mp4", title: "Vendelette — Tienda en línea", cat: "Sistemas" },
+  { id: "vid-tienda-2", src: "/Videos/Tienda2.mp4", title: "E-commerce — Flujo de venta", cat: "Sistemas" },
+  { id: "vid-oferta", src: "/Videos/OfertaLCS.mp4", title: "Logic Code Spot — Oferta de servicios", cat: "Sistemas" },
+  { id: "vid-rentcar", src: "/Videos/RentCar.mp4", title: "RentCar — Plataforma de alquiler", cat: "Sistemas" },
+]
 
 const cardMotion = {
   initial: { opacity: 0, y: 24 },
@@ -141,9 +165,15 @@ export default function Portfolio() {
   const [filter, setFilter] = useState("Todos");
   const reduceMotion = useReducedMotion();
 
+  const [videosRef, videosVisible] = useScrollAnimation();
+  const showProjects = filter !== "Videos";
+  const showVideos = filter === "Todos" || filter === "Videos";
+
   const filtered = useMemo(
     () =>
-      filter === "Todos" ? projects : projects.filter((p) => p.cat === filter),
+      filter === "Todos" || filter === "Videos"
+        ? projects
+        : projects.filter((p) => p.cat === filter),
     [filter],
   );
 
@@ -153,19 +183,34 @@ export default function Portfolio() {
       className="section-spacing"
       style={{
         position: "relative",
-        overflow: "hidden",
+        overflowX: "clip",
       }}
     >
       <SectionBackdrop variant="portfolio" />
       <style>{`
+        .pf-filters-wrap {
+          position: relative;
+          z-index: 2;
+          margin: 0 -0.5rem 2.5rem;
+          padding: 0.15rem 0.5rem 0.35rem;
+        }
+        @media (min-width: 1024px) {
+          .pf-filters-wrap { margin-bottom: 3.5rem; }
+        }
         .pf-filters {
-          display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
-          margin-bottom: 5rem;
+          display: flex; flex-wrap: nowrap; justify-content: flex-start;
+          gap: 0.6rem; overflow-x: auto; -webkit-overflow-scrolling: touch;
+          scrollbar-width: none; padding: 0.15rem 0.25rem 0.35rem;
+        }
+        .pf-filters::-webkit-scrollbar { display: none; }
+        @media (min-width: 768px) {
+          .pf-filters { flex-wrap: wrap; justify-content: center; overflow: visible; }
         }
         .pf-filter-btn {
           padding: 0.45rem 1.2rem; border-radius: 9999px; border: 1px solid var(--border-subtle);
           background: transparent; color: var(--text-secondary); font-size: 0.8125rem; font-weight: 600;
-          cursor: pointer; font-family: var(--font-heading); transition: color 0.25s, border-color 0.25s, background 0.25s;
+          flex-shrink: 0; white-space: nowrap; cursor: pointer;
+          font-family: var(--font-heading); transition: color 0.25s, border-color 0.25s, background 0.25s;
         }
         .pf-filter-btn:hover { color: var(--text-primary); border-color: var(--border-glow); }
         .pf-filter-btn.active {
@@ -209,22 +254,37 @@ export default function Portfolio() {
           position: relative; width: 100%; height: 100%;
           display: flex; align-items: center; justify-content: center;
         }
-        .pf-media img, .pf-media video {
+        .pf-media img {
           width: 100%; height: 100%;
           object-fit: contain; object-position: center;
           display: block; background: transparent;
         }
-        .pf-media video {
-          position: absolute; inset: 0;
-          opacity: 0; transition: opacity 0.5s ease;
+        .pf-videos {
+          margin-top: 0;
         }
-        .pf-media video.is-loaded { opacity: 1; }
-        .pf-preview-badge {
-          position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2;
-          font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-          color: var(--bg-void); background: var(--accent-cyan);
-          padding: 0.28rem 0.55rem; border-radius: 9999px;
-          font-family: var(--font-heading);
+        .pf-videos.with-projects {
+          margin-top: clamp(3rem, 6vw, 5rem);
+          padding-top: clamp(2rem, 4vw, 3rem);
+          border-top: 1px solid var(--border-subtle);
+        }
+        .pf-videos-grid {
+          display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+        }
+        @media (min-width: 768px) { .pf-videos-grid { grid-template-columns: repeat(2, 1fr); } }
+        .pf-video-card {
+          background: var(--bg-surface); border: 1px solid var(--border-subtle);
+          border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+        }
+        .pf-video-frame {
+          position: relative; width: 100%; aspect-ratio: 16 / 9;
+          background: var(--bg-void); display: flex; align-items: center; justify-content: center;
+        }
+        .pf-video-frame video {
+          width: 100%; height: 100%; object-fit: contain; display: block;
+        }
+        .pf-video-card h3 {
+          font-family: var(--font-heading); font-size: 1rem; font-weight: 700;
+          color: var(--text-primary); padding: 1.1rem 1.25rem 1.25rem; margin: 0;
         }
         .pf-live-badge {
           position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;
@@ -268,13 +328,12 @@ export default function Portfolio() {
         .pf-card:hover .pf-overlay-btn, .pf-card:focus-within .pf-overlay-btn { transform: translateY(0); }
         @media (prefers-reduced-motion: reduce) {
           .pf-overlay-btn, .pf-card:hover .pf-overlay-btn { transform: none; }
-          .pf-media video { display: none; }
         }
         @media (max-width: 639px) {
           .pf-body { padding: 1.35rem 1.25rem 1.6rem; }
           .pf-title { font-size: 1.0625rem; }
           .pf-desc { font-size: 0.875rem; }
-          .pf-filters { margin-bottom: 2.5rem; gap: 0.5rem; }
+          .pf-filters-wrap { margin-bottom: 1.75rem; }
         }
       `}</style>
 
@@ -289,16 +348,19 @@ export default function Portfolio() {
           </h2>
           <p className="section-desc" style={{ marginBottom: "3.5rem" }}>
             Cada proyecto refleja nuestra dedicación a la excelencia — desde
-            dashboards fiscales hasta páginas web, fintech, fitness y juegos
+            dashboards fiscales, fintech, fitness y juegos
             con identidad dominicana.
           </p>
         </div>
 
-        <div className="pf-filters">
+        <div className="pf-filters-wrap">
+        <div className="pf-filters" role="tablist" aria-label="Filtrar portafolio">
           {CATS.map((cat) => (
             <button
               key={cat}
               type="button"
+              role="tab"
+              aria-selected={filter === cat}
               onClick={() => setFilter(cat)}
               className={`pf-filter-btn ${filter === cat ? "active" : ""}`}
             >
@@ -306,7 +368,9 @@ export default function Portfolio() {
             </button>
           ))}
         </div>
+        </div>
 
+        {showProjects && (
         <div className="pf-masonry">
           <AnimatePresence mode="popLayout">
             {filtered.map((p, i) => (
@@ -322,7 +386,6 @@ export default function Portfolio() {
                 <div className="pf-img-wrap">
                   <ProjectMedia
                     poster={p.img}
-                    videoSrc={p.videoSrc}
                     alt={p.title}
                     priority={i === 0 && filter === "Todos"}
                     fallbackSrc={p.fallbackSrc}
@@ -401,6 +464,33 @@ export default function Portfolio() {
             ))}
           </AnimatePresence>
         </div>
+        )}
+
+        {showVideos && (
+          <div className={`pf-videos${showProjects ? " with-projects" : ""}`} id="portafolio-videos">
+            <div
+              ref={videosRef}
+              className={`text-center sa ${videosVisible ? "in" : ""}`}
+              style={{ marginBottom: "2rem" }}
+            >
+              <span className="section-eyebrow">VIDEOS</span>
+              <h2 className="section-title" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", marginBottom: "0.75rem" }}>
+                Recorridos en <span className="gradient-text">video</span>
+              </h2>
+              <p className="section-desc" style={{ marginBottom: 0 }}>
+                Demos reales, fuera de las cards — para que cada imagen se vea completa.
+              </p>
+            </div>
+            <div className="pf-videos-grid">
+              {SHOWREELS.map((v) => (
+                <article key={v.id} className="pf-video-card">
+                  <PortfolioVideo src={v.src} title={v.title} />
+                  <h3>{v.title}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
