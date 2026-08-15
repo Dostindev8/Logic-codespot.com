@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-08-15",
+  "note": "7 assets entregados en este lote. No hay /work/[slug] en este repo (SPA Vite). 13 archivos del lote de 20 no fueron soltados en /public/projects/nuevos/.",
+  "assets": [
+    {
+      "archivo": "cruza-rd-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 202,
+      "proyecto": "cruza-rd",
+      "seccion": "card-poster",
+      "confirmado": true
+    },
+    {
+      "archivo": "lcs-tienda-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 48,
+      "proyecto": "vendelette",
+      "seccion": "promo-poster",
+      "confirmado": true
+    },
+    {
+      "archivo": "a-training-center-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 60,
+      "proyecto": "a-training-center",
+      "seccion": "card-poster",
+      "confirmado": true
+    },
+    {
+      "archivo": "traded-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 23,
+      "proyecto": "traded",
+      "seccion": "card-poster",
+      "confirmado": true
+    },
+    {
+      "archivo": "canela-coach-dashboard-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 24,
+      "proyecto": "canela-coach",
+      "seccion": "galeria",
+      "confirmado": true
+    },
+    {
+      "archivo": "canela-coach-brand-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 7,
+      "proyecto": "canela-coach",
+      "seccion": "og-brand",
+      "confirmado": true
+    },
+    {
+      "archivo": "canela-coach-ecosystem-01.webp",
+      "tipo": "imagen",
+      "pesoKB": 67,
+      "proyecto": "canela-coach",
+      "seccion": "card-poster",
+      "confirmado": true
+    }
+  ],
+  "videosExistentes": [
+    { "archivo": "/Videos/FactP.mp4", "proyecto": "factp", "pesoMB": 2.0 },
+    { "archivo": "/Videos/LCS-Tienda.mp4", "proyecto": "vendelette", "pesoMB": 2.0 },
+    { "archivo": "/Videos/Tienda2.mp4", "proyecto": "vendelette", "pesoMB": 2.0 },
+    { "archivo": "/Videos/OfertaLCS.mp4", "proyecto": "lcs-brand", "pesoMB": 2.0 },
+    { "archivo": "/Videos/RentCar.mp4", "proyecto": "sin-asignar", "pesoMB": 2.0, "nota": "Sin poster. No se publicó como card." }
+  ]
+}

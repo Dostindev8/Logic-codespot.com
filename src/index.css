@@ -67,6 +67,21 @@
   /* ── Fonts ── */
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
+
+  /* ── Design System v2 (Portfolio+) — do not reuse in Hero ── */
+  --bg-void: #0a0b0f;
+  --bg-surface: #12141b;
+  --bg-surface-2: #1b1e29;
+  --accent-primary: #7c5cff;
+  --accent-primary-2: #a78bfa;
+  --accent-cyan: #22d3ee;
+  --accent-amber: #f5a524;
+  --text-primary: #f4f4f6;
+  --text-secondary: #9a9dae;
+  --border-subtle: #24273a;
+  --border-glow: rgba(124, 92, 255, 0.35);
+  --gradient-signature: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(124, 92, 255, 0.08) 0%, rgba(10, 11, 15, 0) 60%);
 }
 
 * {
@@ -994,7 +1009,7 @@ section:not(#inicio) {
   background: linear-gradient(180deg, #060e1e 0%, #0a1628 55%, #060e1e 100%);
 }
 .section-backdrop__base--portfolio {
-  background: linear-gradient(180deg, #060e1e, #0f2044, #060e1e);
+  background: linear-gradient(180deg, #060e1e 0%, var(--bg-void) 42%, var(--bg-surface) 100%);
 }
 .section-backdrop__base--contact {
   background: linear-gradient(180deg, #0a0e27 0%, #0c0f2a 50%, #0a0e27 100%);
@@ -1058,8 +1073,8 @@ section:not(#inicio) {
 .section-backdrop__orb--benefits.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.1); }
 .section-backdrop__orb--factp.section-backdrop__orb--a { background: rgba(59, 130, 246, 0.15); }
 .section-backdrop__orb--factp.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.09); }
-.section-backdrop__orb--portfolio.section-backdrop__orb--a { background: rgba(99, 102, 241, 0.14); }
-.section-backdrop__orb--portfolio.section-backdrop__orb--b { background: rgba(34, 197, 94, 0.08); }
+.section-backdrop__orb--portfolio.section-backdrop__orb--a { background: rgba(124, 92, 255, 0.16); }
+.section-backdrop__orb--portfolio.section-backdrop__orb--b { background: rgba(34, 211, 238, 0.08); }
 .section-backdrop__orb--contact.section-backdrop__orb--a { background: rgba(59, 130, 246, 0.12); }
 .section-backdrop__orb--contact.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.07); }
 .section-backdrop__orb--founder.section-backdrop__orb--a { background: rgba(30, 64, 175, 0.2); }
