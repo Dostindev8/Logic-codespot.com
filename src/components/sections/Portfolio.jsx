@@ -10,7 +10,8 @@ import {
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { WHATSAPP_HELLO } from "../../config/constants";
 import SectionBackdrop from "../ui/SectionBackdrop";
-import ProjectMedia, { PortfolioVideo } from "../ui/ProjectMedia";
+import ProjectMedia from "../ui/ProjectMedia";
+import VideoGrid from "../ui/VideoGrid";
 
 const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
   encodeURIComponent("Hola 👋 me interesa información sobre sus servicios"),
@@ -157,14 +158,6 @@ const CATS = [
   "Videos",
 ];
 
-const SHOWREELS = [
-  { id: "vid-factp", src: "/Videos/FactP.mp4", title: "FactP — Recorrido del sistema" },
-  { id: "vid-tienda", src: "/Videos/LCS-Tienda.mp4", title: "Vendelette — Tienda en línea" },
-  { id: "vid-tienda-2", src: "/Videos/Tienda2.mp4", title: "E-commerce — Flujo de venta" },
-  { id: "vid-oferta", src: "/Videos/OfertaLCS.mp4", title: "Logic Code Spot — Oferta de servicios" },
-  { id: "vid-rentcar", src: "/Videos/RentCar.mp4", title: "RentCar — Plataforma de alquiler" },
-];
-
 const springSoft = { type: "spring", stiffness: 280, damping: 28 };
 const easeOutExpo = [0.16, 1, 0.3, 1];
 
@@ -300,7 +293,6 @@ export default function Portfolio() {
   const [headerRef, headerVisible] = useScrollAnimation();
   const [filter, setFilter] = useState("Todos");
   const reduceMotion = useReducedMotion();
-  const [videosRef, videosVisible] = useScrollAnimation();
   const sentinelRef = useRef(null);
   const [stuck, setStuck] = useState(false);
 
@@ -432,39 +424,6 @@ export default function Portfolio() {
           display: block; background: transparent;
           transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .pf-videos { margin-top: 0; }
-        .pf-videos.with-projects {
-          margin-top: clamp(3rem, 6vw, 5rem);
-          padding-top: clamp(2rem, 4vw, 3rem);
-          border-top: 1px solid var(--border-subtle);
-        }
-        .pf-videos-grid {
-          display: grid; grid-template-columns: 1fr; gap: 1.5rem;
-        }
-        @media (min-width: 768px) { .pf-videos-grid { grid-template-columns: repeat(2, 1fr); } }
-        .pf-video-card {
-          background: var(--bg-surface); border: 1px solid var(--border-subtle);
-          border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-          transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
-        }
-        @media (hover: hover) and (pointer: fine) {
-          .pf-video-card:hover {
-            border-color: var(--border-glow);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
-            transform: translateY(-4px);
-          }
-        }
-        .pf-video-frame {
-          position: relative; width: 100%; aspect-ratio: 16 / 9;
-          background: var(--bg-void); display: flex; align-items: center; justify-content: center;
-        }
-        .pf-video-frame video {
-          width: 100%; height: 100%; object-fit: contain; display: block;
-        }
-        .pf-video-card h3 {
-          font-family: var(--font-heading); font-size: 1rem; font-weight: 700;
-          color: var(--text-primary); padding: 1.1rem 1.25rem 1.25rem; margin: 0;
-        }
         .pf-live-badge {
           position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;
           font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -510,7 +469,7 @@ export default function Portfolio() {
         }
         .pf-card:hover .pf-overlay-btn, .pf-card:focus-within .pf-overlay-btn { transform: translateY(0); }
         @media (prefers-reduced-motion: reduce) {
-          .pf-overlay-btn, .pf-card:hover .pf-overlay-btn, .pf-video-card:hover { transform: none; }
+          .pf-overlay-btn, .pf-card:hover .pf-overlay-btn { transform: none; }
         }
         @media (max-width: 639px) {
           .pf-body { padding: 1.35rem 1.25rem 1.6rem; }
@@ -578,45 +537,7 @@ export default function Portfolio() {
           </div>
         )}
 
-        {showVideos && (
-          <div className={`pf-videos${showProjects ? " with-projects" : ""}`} id="portafolio-videos">
-            <div
-              ref={videosRef}
-              className={`text-center sa ${videosVisible ? "in" : ""}`}
-              style={{ marginBottom: "2rem" }}
-            >
-              <span className="section-eyebrow">VIDEOS</span>
-              <h2
-                className="section-title"
-                style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", marginBottom: "0.75rem" }}
-              >
-                Recorridos en <span className="gradient-text">video</span>
-              </h2>
-              <p className="section-desc" style={{ marginBottom: 0 }}>
-                Demos reales, fuera de las cards — para que cada imagen se vea completa.
-              </p>
-            </div>
-            <div className="pf-videos-grid">
-              {SHOWREELS.map((v, i) => (
-                <motion.article
-                  key={v.id}
-                  className="pf-video-card"
-                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{
-                    duration: reduceMotion ? 0.01 : 0.45,
-                    delay: reduceMotion ? 0 : i * 0.07,
-                    ease: easeOutExpo,
-                  }}
-                >
-                  <PortfolioVideo src={v.src} title={v.title} />
-                  <h3>{v.title}</h3>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        )}
+        {showVideos && <VideoGrid withProjects={showProjects} />}
       </div>
     </section>
   );
