@@ -1,12 +1,11 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+﻿import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import gsap from "gsap";
-import { getIntroQuality } from "../../utils/runtime";
 import "./IntroScene.css";
 
-// ─── SHADERS Y GEOMETRIAS (Fuera del render loop para optimizar) ───
+// â”€â”€â”€ SHADERS Y GEOMETRIAS (Fuera del render loop para optimizar) â”€â”€â”€
 const starMaterial = new THREE.ShaderMaterial({
   uniforms: {
     time: { value: 0 },
@@ -231,9 +230,9 @@ const atmosphereMaterial = new THREE.ShaderMaterial({
   depthWrite: false,
 });
 
-// ─── COMPONENTES 3D ───
+// â”€â”€â”€ COMPONENTES 3D â”€â”€â”€
 
-function StarsBackground({ count }) {
+function StarsBackground() {
   const starsRef = useRef();
   useFrame(() => {
     if (starsRef.current) {
@@ -243,7 +242,7 @@ function StarsBackground({ count }) {
   });
   return (
     <group ref={starsRef}>
-      <Stars radius={300} depth={50} count={count} factor={5} saturation={0.4} fade speed={1.2} />
+      <Stars radius={300} depth={50} count={4000} factor={5} saturation={0.4} fade speed={1.2} />
     </group>
   );
 }
@@ -289,9 +288,9 @@ function Comet({ position, velocity, scale }) {
   );
 }
 
-function Comets({ count = 3 }) {
+function Comets() {
   const comets = useMemo(() => {
-    return Array.from({ length: count }).map(() => ({
+    return Array.from({ length: 6 }).map(() => ({
       position: new THREE.Vector3(
         100 + Math.random() * 100,
         (Math.random() - 0.5) * 80,
@@ -304,7 +303,7 @@ function Comets({ count = 3 }) {
       ).multiplyScalar(0.5),
       scale: Math.random() * 0.5 + 0.5
     }));
-  }, [count]);
+  }, []);
 
   return (
     <group>
@@ -373,8 +372,47 @@ function Earth({ onTexturesLoaded }) {
   const cloudsRef = useRef();
 
   useEffect(() => {
-    // Procedural earth (shader fallback) — no third-party CDN, no multi-MB GitHub textures.
     onTexturesLoaded();
+
+    const loader = new THREE.TextureLoader();
+    const urls = [
+      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg",
+      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg",
+      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png",
+      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_normal_2048.jpg",
+      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_specular_2048.jpg",
+    ];
+
+    let cancelled = false;
+    const textures = [];
+
+    urls.forEach((url, i) => {
+      loader.load(
+        url,
+        (tex) => {
+          if (cancelled) {
+            tex.dispose();
+            return;
+          }
+          textures[i] = tex;
+          if (i === 0) earthMaterial.uniforms.dayTexture.value = tex;
+          if (i === 1) earthMaterial.uniforms.nightTexture.value = tex;
+          if (i === 2 && cloudsRef.current) {
+            cloudsRef.current.material.map = tex;
+            cloudsRef.current.material.needsUpdate = true;
+          }
+          if (i === 3) earthMaterial.uniforms.normalMap.value = tex;
+          if (i === 4) earthMaterial.uniforms.specularMap.value = tex;
+        },
+        undefined,
+        () => {},
+      );
+    });
+
+    return () => {
+      cancelled = true;
+      textures.forEach((t) => t?.dispose());
+    };
   }, [onTexturesLoaded]);
 
   useFrame((state) => {
@@ -384,7 +422,7 @@ function Earth({ onTexturesLoaded }) {
 
   return (
     <group position={[0, 0, 0]}>
-      {/* 64 segments = ~50K polygons vs 200K at 128 — visually identical from normal viewing distance */}
+      {/* 64 segments = ~50K polygons vs 200K at 128 â€” visually identical from normal viewing distance */}
       <mesh
         ref={earthRef}
         material={earthMaterial}
@@ -408,7 +446,7 @@ function Earth({ onTexturesLoaded }) {
   );
 }
 
-// ─── CAMERA MANAGER ───
+// â”€â”€â”€ CAMERA MANAGER â”€â”€â”€
 function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
   const { camera } = useThree();
   const earthPos = useRef(new THREE.Vector3(0, 0, 0)).current;
@@ -480,10 +518,8 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
   return null;
 }
 
-// ─── UI Y COMPONENTE PRINCIPAL ───
+// â”€â”€â”€ UI Y COMPONENTE PRINCIPAL â”€â”€â”€
 export default function IntroScene({ onComplete }) {
-  const quality = useMemo(() => getIntroQuality(), []);
-  const lite = quality === "lite";
   const [uiVisible, setUiVisible] = useState(false);
   const [typedText, setTypedText] = useState("");
   const [showButton, setShowButton] = useState(false);
@@ -519,9 +555,9 @@ export default function IntroScene({ onComplete }) {
       i++;
       if (i > fullText.length) {
         clearInterval(timer);
-        setTimeout(() => setShowButton(true), 120);
+        setTimeout(() => setShowButton(true), 200);
       }
-    }, 36);
+    }, 45);
     return () => clearInterval(timer);
   }, [uiVisible]);
 
@@ -534,7 +570,7 @@ export default function IntroScene({ onComplete }) {
             clearInterval(interval);
             return 100;
           }
-          return Math.min(100, p + (ready ? 14 : 4));
+          return Math.min(100, p + (ready ? 10 : 3));
         });
       }, 32);
     }
@@ -543,7 +579,7 @@ export default function IntroScene({ onComplete }) {
 
   useEffect(() => {
     if (progress === 100) {
-      const t = setTimeout(() => setLoaded(true), 80);
+      const t = setTimeout(() => setLoaded(true), 180);
       return () => clearTimeout(t);
     }
   }, [progress]);
@@ -557,15 +593,15 @@ export default function IntroScene({ onComplete }) {
     if (executeEntryRef.current) {
       executeEntryRef.current(() => {
         setFlash(true);
-        setTimeout(() => onComplete(), 220);
+        setTimeout(() => onComplete(), 600);
       });
     } else {
       setFlash(true);
-      setTimeout(() => onComplete(), 180);
+      setTimeout(() => onComplete(), 600);
     }
   };
 
-  const dprCap = lite ? 1 : Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 1.35);
+  const dprCap = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 1.75);
 
   return (
     <div
@@ -581,12 +617,13 @@ export default function IntroScene({ onComplete }) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          backdropFilter: "blur(3px)",
           opacity: loaded ? 0 : 1,
           pointerEvents: loaded ? "none" : "auto",
-          transition: "opacity 0.45s ease-in-out",
+          transition: "opacity 0.8s ease-in-out",
         }}
       >
-        <img src="/LCS.png" style={{ width: 120, opacity: 0.9 }} alt="LCS" width={120} height={120} />
+        <img src="/LCS.png" style={{ width: 120, opacity: 0.9 }} alt="LCS" />
         <div
           style={{
             marginTop: "2rem",
@@ -624,8 +661,6 @@ export default function IntroScene({ onComplete }) {
           antialias: false,
           powerPreference: "high-performance",
           alpha: false,
-          stencil: false,
-          depth: true,
         }}
         dpr={[1, dprCap]}
       >
@@ -640,9 +675,9 @@ export default function IntroScene({ onComplete }) {
           intensity={0.5}
           color="#22c55e"
         />
-        <StarsBackground count={lite ? 1200 : 2200} />
-        {!lite && <SolarSystem />}
-        <Comets count={lite ? 2 : 4} />
+        <StarsBackground />
+        <SolarSystem />
+        <Comets />
 
         <Earth onTexturesLoaded={markReady} />
         {loaded && (
@@ -662,8 +697,6 @@ export default function IntroScene({ onComplete }) {
             src="/LCS.png"
             alt="Logic Code Spot"
             className="intro-logo__img"
-            width={280}
-            height={280}
           />
         </div>
         <p className="intro-typing">
@@ -673,18 +706,17 @@ export default function IntroScene({ onComplete }) {
         <p
           className={`intro-subtitle ${typedText.length >= fullText.length ? "visible" : ""}`}
         >
-          Software Solutions • Santo Domingo, RD
+          Software Solutions â€¢ Santo Domingo, RD
         </p>
         <button
-          type="button"
           className={`intro-cta ${showButton ? "intro-cta--visible" : ""}`}
           onClick={handleEnter}
         >
           <span className="intro-cta__text">Acceder al Sistema</span>
-          <span className="intro-cta__arrow">→</span>
+          <span className="intro-cta__arrow">â†’</span>
         </button>
-        <button type="button" className="intro-skip" onClick={handleEnter}>
-          Saltar intro ↓
+        <button className="intro-skip" onClick={handleEnter}>
+          Saltar intro â†“
         </button>
       </div>
 
@@ -694,7 +726,7 @@ export default function IntroScene({ onComplete }) {
           inset: 0,
           background: "black",
           opacity: flash ? 1 : 0,
-          transition: "opacity 0.35s ease",
+          transition: "opacity 0.8s ease",
           pointerEvents: "none",
           zIndex: 1000,
         }}
