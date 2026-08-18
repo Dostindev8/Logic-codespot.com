@@ -373,7 +373,7 @@ export default function FactP() {
                 }}
               >
                 <img
-                  src="/image2.jpeg"
+                  src="/image2.webp"
                   alt="FactP Sistema de Facturación"
                   style={{
                     width: '100%',
@@ -383,6 +383,13 @@ export default function FactP() {
                     display: 'block',
                   }}
                   loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallback) {
+                      e.currentTarget.dataset.fallback = '1'
+                      e.currentTarget.src = '/image2.jpeg'
+                    }
+                  }}
                 />
                 {/* Gradient overlays */}
                 <div
@@ -456,7 +463,7 @@ export default function FactP() {
                   }}
                 >
                   <img
-                    src="/image4.jpeg"
+                    src="/image4.webp"
                     alt="FactP en móvil"
                     style={{
                       width: '100%',
@@ -466,6 +473,13 @@ export default function FactP() {
                       display: 'block',
                     }}
                     loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      if (!e.currentTarget.dataset.fallback) {
+                        e.currentTarget.dataset.fallback = '1'
+                        e.currentTarget.src = '/image4.jpeg'
+                      }
+                    }}
                   />
                   <div
                     className="absolute inset-0 pointer-events-none"

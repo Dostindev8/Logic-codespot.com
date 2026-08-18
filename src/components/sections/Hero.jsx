@@ -10,16 +10,16 @@ const INTERVAL = 4800
 const MOTION_FAST = 0.55
 
 const SLIDES = [
-  { src: '/img/dashboard.png', alt: 'Dashboard FactP — Ingresos y Facturación', pos: 'center 22%' },
-  { src: '/img/hero-dashboard.png', alt: 'Dashboard Fiscal — 100% Conforme DGII', pos: 'center 28%' },
-  { src: '/image3.jpeg', alt: 'Gestión de negocio desde cualquier dispositivo', pos: 'center top' },
-  { src: '/image4.jpeg', alt: 'App móvil FactP — Cotizaciones y Facturas', pos: 'center top' },
-  { src: '/newFactP.jpeg', alt: 'Nueva versión FactP — Evolución constante', pos: 'center top' },
-  { src: '/Vendelette2.png', alt: 'Vendelette — E-commerce y tiendas en línea', pos: 'center top', href: 'https://vendelette.vercel.app/' },
-  { src: '/Cobranza.jpeg', alt: 'Sistema de Cobranza — Gestión y seguimiento', pos: 'center top' },
-  { src: '/Goprize.jpeg', alt: 'Goprize — Plataforma interactiva', pos: 'center top' },
-  { src: '/Robin.jpeg', alt: 'Sistema Robin — Análisis y datos', pos: 'center top' },
-  { src: '/Robin2.jpeg', alt: 'Sistema Robin — Innovación continua', pos: 'center top' },
+  { src: '/img/dashboard.webp', fallback: '/img/dashboard.png', alt: 'Dashboard FactP — Ingresos y Facturación', pos: 'center 22%' },
+  { src: '/img/hero-dashboard.webp', fallback: '/img/hero-dashboard.png', alt: 'Dashboard Fiscal — 100% Conforme DGII', pos: 'center 28%' },
+  { src: '/image3.webp', fallback: '/image3.jpeg', alt: 'Gestión de negocio desde cualquier dispositivo', pos: 'center top' },
+  { src: '/image4.webp', fallback: '/image4.jpeg', alt: 'App móvil FactP — Cotizaciones y Facturas', pos: 'center top' },
+  { src: '/newFactP.webp', fallback: '/newFactP.jpeg', alt: 'Nueva versión FactP — Evolución constante', pos: 'center top' },
+  { src: '/Vendelette2.webp', fallback: '/Vendelette2.png', alt: 'Vendelette — E-commerce y tiendas en línea', pos: 'center top', href: 'https://vendelette.vercel.app/' },
+  { src: '/Cobranza.webp', fallback: '/Cobranza.jpeg', alt: 'Sistema de Cobranza — Gestión y seguimiento', pos: 'center top' },
+  { src: '/Goprize.webp', fallback: '/Goprize.jpeg', alt: 'Goprize — Plataforma interactiva', pos: 'center top' },
+  { src: '/Robin.webp', fallback: '/Robin.jpeg', alt: 'Sistema Robin — Análisis y datos', pos: 'center top' },
+  { src: '/Robin2.webp', fallback: '/Robin2.jpeg', alt: 'Sistema Robin — Innovación continua', pos: 'center top' },
   { src: '/LCS.png', alt: 'Logic Code Spot — Síguenos en Instagram', pos: 'center', logo: true, href: INSTAGRAM_URL },
 ]
 
@@ -51,13 +51,13 @@ function MagneticBtn({ children, href, className, ...props }) {
 
 export default function Hero() {
   const [slide, setSlide] = useState(0)
-  const [progress, setProgress] = useState(0)
   const [flipping, setFlipping] = useState(false)
   const [carouselActive, setCarouselActive] = useState(true)
   const logoControls = useAnimation()
   const rafRef = useRef(null)
   const startRef = useRef(Date.now())
   const sectionRef = useRef(null)
+  const progressEl = useRef(null)
 
   useEffect(() => {
     SLIDES.slice(0, 5).forEach(({ src }) => {
@@ -93,10 +93,10 @@ export default function Hero() {
   useEffect(() => {
     if (!carouselActive) return
     startRef.current = Date.now()
-    setProgress(0)
+    if (progressEl.current) progressEl.current.style.width = '0%'
     const tick = () => {
       const pct = Math.min((Date.now() - startRef.current) / INTERVAL, 1)
-      setProgress(pct)
+      if (progressEl.current) progressEl.current.style.width = `${pct * 100}%`
       if (pct < 1) rafRef.current = requestAnimationFrame(tick)
     }
     rafRef.current = requestAnimationFrame(tick)
@@ -131,7 +131,6 @@ export default function Hero() {
             radial-gradient(ellipse 60% 40% at 80% 60%, rgba(34,197,94,0.12), transparent 50%),
             radial-gradient(ellipse 50% 50% at 50% 20%, rgba(59,130,246,0.10), transparent 55%);
           animation: meshShift 24s ease-in-out infinite;
-          will-change: transform;
         }
         @keyframes meshShift {
           0%   { transform: scale(1) translate(0,0); }
@@ -403,9 +402,13 @@ export default function Hero() {
                         style={{ objectPosition: cur.pos }}
                         onError={(e) => {
                           const el = e.currentTarget
+                          if (cur.fallback && el.src.indexOf(cur.fallback) === -1) {
+                            el.src = cur.fallback
+                            return
+                          }
                           if (!el.dataset.fallback && cur.src.includes('Vendelette')) {
                             el.dataset.fallback = '1'
-                            el.src = '/VendoraRD.png'
+                            el.src = '/VendoraRD.webp'
                           }
                         }}
                       />
@@ -417,6 +420,13 @@ export default function Hero() {
                       fetchPriority={slide === 0 ? 'high' : 'auto'}
                       width={480} height={640}
                       style={{ objectPosition: cur.pos }}
+                      onError={(e) => {
+                        const el = e.currentTarget
+                        if (cur.fallback && !el.dataset.fallback) {
+                          el.dataset.fallback = '1'
+                          el.src = cur.fallback
+                        }
+                      }}
                       initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.97 }}
                       transition={{ duration: MOTION_FAST, ease: EASE }} />
@@ -424,7 +434,7 @@ export default function Hero() {
                 </AnimatePresence>
                 <div className="carousel-shine" />
                 <div className="progress-wrap">
-                  <div className="progress-fill" style={{ width: `${progress * 100}%`, transition: 'width 60ms linear' }} />
+                  <div ref={progressEl} className="progress-fill" style={{ width: '0%' }} />
                 </div>
               </div>
 

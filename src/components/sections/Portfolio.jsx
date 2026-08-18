@@ -23,7 +23,8 @@ const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
 const projects = [
   {
     id: "factp",
-    img: "/newFactP.jpeg",
+    img: "/newFactP.webp",
+    fallbackSrc: "/newFactP.jpeg",
     cat: "Sistemas",
     title: "FactP - Facturación Online",
     desc: "Sistema en la nube 100% automatizado, cumple con los requisitos de la DGII. Escaneo de productos, nómina, inventario y más.",
@@ -32,8 +33,8 @@ const projects = [
   },
   {
     id: "vendelette",
-    img: "/Vendelette2.png",
-    fallbackSrc: "/VendoraRD.png",
+    img: "/Vendelette2.webp",
+    fallbackSrc: "/VendoraRD.webp",
     cat: "Sistemas",
     title: "Vendelette - E-commerce",
     desc: "Tu negocio en línea en minutos. Plataforma de tiendas virtuales con integración nativa a WhatsApp y pagos seguros.",
@@ -44,7 +45,8 @@ const projects = [
   },
   {
     id: "cobranza",
-    img: "/Cobranza.jpeg",
+    img: "/Cobranza.webp",
+    fallbackSrc: "/Cobranza.jpeg",
     cat: "Sistemas",
     title: "Cobranza App",
     desc: "Convierte la cobranza en resultados. Segmentación inteligente, seguimiento multicanal y recuperación automatizada 24/7.",
@@ -53,7 +55,8 @@ const projects = [
   },
   {
     id: "dashboard",
-    img: "/img/dashboard.png",
+    img: "/img/dashboard.webp",
+    fallbackSrc: "/img/dashboard.png",
     cat: "Dashboard",
     title: "Panel de Control Inteligente",
     desc: "Visualiza métricas, ventas y tendencias en tiempo real con un panel elegante y funcional.",
@@ -80,7 +83,8 @@ const projects = [
   },
   {
     id: "dgii-reportes",
-    img: "/image1.jpeg",
+    img: "/image1.webp",
+    fallbackSrc: "/image1.jpeg",
     cat: "Reportes DGII",
     title: "Reportes DGII Automatizados",
     desc: "Generación automática de reportes 606, 607 y 608 conforme a la DGII en segundos.",
@@ -89,7 +93,8 @@ const projects = [
   },
   {
     id: "movil",
-    img: "/image4.jpeg",
+    img: "/image4.webp",
+    fallbackSrc: "/image4.jpeg",
     cat: "Móvil",
     title: "Gestión desde Cualquier Lugar",
     desc: "Cotiza, factura y gestiona tu negocio desde tu dispositivo móvil, 24/7.",
@@ -98,7 +103,8 @@ const projects = [
   },
   {
     id: "goprize",
-    img: "/Goprize.jpeg",
+    img: "/Goprize.webp",
+    fallbackSrc: "/Goprize.jpeg",
     cat: "Sistemas",
     title: "Goprize",
     desc: "Plataforma interactiva para sorteos y engagement. Experiencias digitales hechas a medida para marcas locales.",
@@ -107,7 +113,8 @@ const projects = [
   },
   {
     id: "robin",
-    img: "/Robin.jpeg",
+    img: "/Robin.webp",
+    fallbackSrc: "/Robin.jpeg",
     cat: "Dashboard",
     title: "Robin — Análisis y datos",
     desc: "Sistema de análisis e innovación continua para tomar decisiones con información clara y en tiempo real.",

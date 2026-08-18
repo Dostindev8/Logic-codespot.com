@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useContentProtection } from './hooks/useContentProtection'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
@@ -10,6 +10,8 @@ import CEOSection from './components/sections/CTA'
 import Footer from './components/layout/Footer'
 import WhatsAppButton from './components/ui/WhatsAppButton'
 import SmoothScrollProvider from './components/providers/SmoothScrollProvider'
+import ErrorBoundary from './components/ErrorBoundary'
+import { shouldSkipIntro } from './utils/runtime'
 
 const IntroScene = lazy(() => import('./components/IntroScene/IntroScene'))
 const Portfolio = lazy(() => import('./components/sections/Portfolio'))
@@ -61,23 +63,31 @@ function IntroFallback() {
   )
 }
 
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem('lcs_intro_seen', 'true')
+  } catch {
+    /* private mode */
+  }
+}
+
 export default function App() {
   useContentProtection()
 
-  const [introComplete, setIntroComplete] = useState(
-    () => sessionStorage.getItem('lcs_intro_seen') === 'true'
-  )
+  const [introComplete, setIntroComplete] = useState(() => shouldSkipIntro())
+
+  const completeIntro = useCallback(() => {
+    markIntroSeen()
+    setIntroComplete(true)
+  }, [])
 
   if (!introComplete) {
     return (
-      <Suspense fallback={<IntroFallback />}>
-        <IntroScene
-          onComplete={() => {
-            sessionStorage.setItem('lcs_intro_seen', 'true')
-            setIntroComplete(true)
-          }}
-        />
-      </Suspense>
+      <ErrorBoundary fallback={<IntroCrash onComplete={completeIntro} />}>
+        <Suspense fallback={<IntroFallback />}>
+          <IntroScene onComplete={completeIntro} />
+        </Suspense>
+      </ErrorBoundary>
     )
   }
 
@@ -105,4 +115,11 @@ export default function App() {
       </div>
     </SmoothScrollProvider>
   )
+}
+
+function IntroCrash({ onComplete }) {
+  useEffect(() => {
+    onComplete()
+  }, [onComplete])
+  return <IntroFallback />
 }

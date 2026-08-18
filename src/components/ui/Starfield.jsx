@@ -37,7 +37,7 @@ export default memo(function Starfield({ variant = 'hero' }) {
   const glowId = useId().replace(/:/g, '')
 
   const stars = useMemo(
-    () => buildStars(isHero ? 240 : 100, isHero ? 42 : 137),
+    () => buildStars(isHero ? 140 : 72, isHero ? 42 : 137),
     [isHero],
   )
 

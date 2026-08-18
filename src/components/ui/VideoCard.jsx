@@ -81,6 +81,14 @@ export default function VideoCard({
               decoding="async"
               width={1280}
               height={720}
+              onError={(e) => {
+                const el = e.currentTarget
+                if (el.dataset.fallback) return
+                el.dataset.fallback = "1"
+                el.src = /\.webp$/i.test(poster)
+                  ? poster.replace(/\.webp$/i, /dashboard|Logiccoded|Vendelette/i.test(poster) ? ".png" : ".jpeg")
+                  : poster
+              }}
             />
             <span className="lcs-video-scrim" aria-hidden="true" />
             <span className="lcs-video-play" aria-hidden="true">

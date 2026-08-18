@@ -15,13 +15,13 @@ export default function ProjectMedia({
         width={640}
         height={400}
         onError={(e) => {
-          const el = e.currentTarget;
+          const el = e.currentTarget
           if (fallbackSrc && !el.dataset.fallback) {
-            el.dataset.fallback = "1";
-            el.src = fallbackSrc;
+            el.dataset.fallback = "1"
+            el.src = fallbackSrc
           }
         }}
       />
     </div>
-  );
+  )
 }

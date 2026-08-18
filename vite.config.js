@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => ({
     // Report compressed size adds time — skip in production pipeline
     reportCompressedSize: false,
     // Increase warning limit for Three.js chunks which are legitimately large
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {

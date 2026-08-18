@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- Prevent iOS from auto-detecting phone numbers -->
     <meta name="format-detection" content="telephone=no" />
 
@@ -37,18 +38,13 @@
     <!-- DNS prefetch for external resources -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
 
-    <!-- Preconnect for critical external resources -->
+    <!-- Preconnect for critical fonts only -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Earth textures CDN — preconnect reduces latency for intro -->
-    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
 
     <!-- Preload logo — critical above-fold asset -->
     <link rel="preload" href="/LCS.png" as="image" type="image/png" />
-    <link rel="preload" href="/img/dashboard.png" as="image" />
-    <link rel="preload" href="/img/hero-dashboard.png" as="image" />
 
     <!-- Google Fonts — display=swap prevents invisible text during load -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -102,12 +98,7 @@
           "@id": "https://logiccodespot.com/#website",
           "name": "Logic Code Spot",
           "url": "https://logiccodespot.com",
-          "publisher": { "@type": "Organization", "@id": "https://logiccodespot.com/#organization" },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://logiccodespot.com/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
+          "publisher": { "@type": "Organization", "@id": "https://logiccodespot.com/#organization" }
         }
       ]
     }
