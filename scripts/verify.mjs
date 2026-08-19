@@ -20,6 +20,9 @@ if (missing.length) {
   process.exit(1)
 }
 
+const assets = spawnSync('node', ['scripts/audit-assets.mjs'], { cwd: root, stdio: 'inherit', shell: true })
+if (assets.status !== 0) process.exit(assets.status ?? 1)
+
 const build = spawnSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit', shell: true })
 if (build.status !== 0) process.exit(build.status ?? 1)
 

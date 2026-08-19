@@ -5,8 +5,8 @@ import { WHATSAPP_HELLO } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
 
 const benefits = [
-  { icon: '🇩🇴', title: 'Equipo 100% local', desc: 'Entendemos tu negocio, tu mercado buscando automatizar procesos.', color: '#3b82f6' },
-  { icon: '⚡', title: 'Entrega rápida', desc: 'Proyectos listos en tiempo récord, sin demoras, tu negocio no puede esperar.', color: '#f97316' },
+  { icon: '🇩🇴', title: 'Equipo 100% local', desc: 'Entendemos tu negocio y tu mercado. Automatizamos procesos.', color: '#3b82f6' },
+  { icon: '⚡', title: 'Entrega rápida', desc: 'Proyectos listos en tiempo récord, sin demoras. Tu negocio no puede esperar.', color: '#f97316' },
   { icon: '🔒', title: 'Seguridad garantizada', desc: 'Tus datos y los de tus clientes siempre protegidos con encriptación de nivel empresarial.', color: '#10b981' },
   { icon: '🤝', title: 'Soporte activo 8am–5pm', desc: 'Disponibles por WhatsApp y correo de lunes a viernes, 8am a 5pm. Respondemos rápido.', color: '#3b82f6' },
   { icon: '📈', title: 'Escalable con tu negocio', desc: 'Nuestras soluciones crecen contigo, desde 1 hasta 50 usuarios sin cambiar de sistema.', color: '#0284c7' },
@@ -14,8 +14,8 @@ const benefits = [
 ]
 
 const clients = [
-  { src: '/img/client-batallando.png', alt: 'Batallando', bg: '#0a1a3a' },
-  { src: '/img/client-goprize.png', alt: 'GO PRIZE', bg: '#111111' },
+  { src: '/img/client-batallando.webp', alt: 'Batallando', bg: '#0a1a3a' },
+  { src: '/img/client-goprize.webp', alt: 'GO PRIZE', bg: '#111111' },
   { src: null, alt: 'Cliente', letter: 'LC', bg: 'linear-gradient(135deg, #3b82f6, #34d399)' },
 ]
 
@@ -24,7 +24,7 @@ const ClientAvatar = memo(function ClientAvatar({ client, size = 36 }) {
     <div style={{ width: size, height: size, borderRadius: '50%', border: '2px solid #0a0e27', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: client.bg }}>
       {client.src ? (
         <img src={client.src} alt={client.alt} width={size} height={size} loading="lazy"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           onError={(e) => { e.currentTarget.style.display = 'none'; if (e.currentTarget.nextSibling) e.currentTarget.nextSibling.style.display = 'flex' }} />
       ) : null}
       <span style={{ display: client.src ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', fontSize: '0.6rem', fontWeight: 700, color: '#fff', background: client.bg, borderRadius: '50%' }}>

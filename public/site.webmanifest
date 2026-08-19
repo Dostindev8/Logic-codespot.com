@@ -1,0 +1,18 @@
+{
+  "name": "Logic Code Spot",
+  "short_name": "LCS",
+  "description": "Sitios web, apps, ecommerce y FactP — facturación electrónica DGII.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060e1e",
+  "theme_color": "#060e1e",
+  "lang": "es-DO",
+  "icons": [
+    {
+      "src": "/LCS.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

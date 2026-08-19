@@ -10,7 +10,7 @@ const services = [
   {
     Icon: FiFileText,
     title: 'Sistemas de Facturación',
-    desc: 'Facturación electrónica conforme a la DGII, Reportes 606, 607, 608 automáticos, control total de tu negocio.',
+    desc: 'Facturación electrónica conforme a la DGII. Reportes 606, 607 y 608 automáticos. Control total de tu negocio.',
     color: '#60a5fa',
     gradient: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
     features: ['NCF Electrónico', 'Reportes DGII', 'Multi-sucursal', 'Inventario'],
@@ -18,7 +18,7 @@ const services = [
   {
     Icon: FiShoppingCart,
     title: 'Tiendas Ecommerce',
-    desc: 'Tiendas online profesionales con carrito, pagos, inventario y panel admin, vende 24/7 sin límites.',
+    desc: 'Tiendas online profesionales con carrito, pagos, inventario y panel admin. Vende 24/7 sin límites.',
     color: '#38bdf8',
     gradient: 'linear-gradient(135deg, #38bdf8, #0284c7)',
     features: ['Carrito de compras', 'Pasarela de pagos', 'Panel admin', 'SEO optimizado'],
@@ -26,7 +26,7 @@ const services = [
   {
     Icon: FiGlobe,
     title: 'Páginas Web',
-    desc: 'Sitios web premium, rápidos y optimizados para SEO, diseños que convierten visitantes en clientes.',
+    desc: 'Sitios web premium, rápidos y optimizados para SEO. Diseños que convierten visitantes en clientes.',
     color: '#34d399',
     gradient: 'linear-gradient(135deg, #10b981, #059669)',
     features: ['Diseño responsive', 'SEO avanzado', 'Velocidad optimizada', 'Analíticas'],

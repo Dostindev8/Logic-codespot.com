@@ -6,7 +6,14 @@ export default function WhatsAppButton() {
   const [tooltip, setTooltip] = useState(false)
 
   return (
-    <div className="fixed bottom-6 right-6 z-50" style={{ isolation: 'isolate' }}>
+    <div
+      className="fixed z-50"
+      style={{
+        isolation: 'isolate',
+        bottom: 'max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem))',
+        right: 'max(1.5rem, calc(env(safe-area-inset-right, 0px) + 0.75rem))',
+      }}
+    >
       <AnimatePresence>
         {tooltip && (
           <motion.div

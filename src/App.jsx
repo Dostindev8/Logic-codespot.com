@@ -12,6 +12,7 @@ import WhatsAppButton from './components/ui/WhatsAppButton'
 import SmoothScrollProvider from './components/providers/SmoothScrollProvider'
 import ErrorBoundary from './components/ErrorBoundary'
 import { shouldSkipIntro } from './utils/runtime'
+import { WHATSAPP_HELLO } from './config/constants'
 
 const IntroScene = lazy(() => import('./components/IntroScene/IntroScene'))
 const Portfolio = lazy(() => import('./components/sections/Portfolio'))
@@ -33,7 +34,7 @@ function IntroFallback() {
       aria-busy="true"
       aria-label="Cargando experiencia"
     >
-      <img src="/LCS.png" alt="" width={100} height={100} style={{ opacity: 0.85 }} />
+      <img src="/LCS.png" alt="" width={100} height={100} style={{ opacity: 0.85, objectFit: 'contain' }} />
       <div
         style={{
           marginTop: '1.5rem',
@@ -92,28 +93,55 @@ export default function App() {
   }
 
   return (
-    <SmoothScrollProvider>
-      <div className="min-h-screen overflow-x-hidden site-wrapper">
-        <a href="#main-content" className="skip-nav">Saltar al contenido</a>
-        <Navbar />
-        <main id="main-content">
-          <Hero />
-          <Stats />
-          <Services />
-          <Benefits />
-          <FactP />
-          <Suspense fallback={null}>
-            <Portfolio />
+    <ErrorBoundary fallback={<SiteCrash />}>
+      <SmoothScrollProvider>
+        <div className="min-h-screen overflow-x-hidden site-wrapper">
+          <a href="#main-content" className="skip-nav">Saltar al contenido</a>
+          <Navbar />
+          <main id="main-content">
+            <Hero />
+            <Stats />
+            <Services />
+            <Benefits />
+            <FactP />
+            <Suspense fallback={null}>
+              <Portfolio />
+              <div className="section-divider" />
+              <Testimonials />
+            </Suspense>
             <div className="section-divider" />
-            <Testimonials />
-          </Suspense>
-          <div className="section-divider" />
-          <CEOSection />
-        </main>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </SmoothScrollProvider>
+            <CEOSection />
+          </main>
+          <Footer />
+          <WhatsAppButton />
+        </div>
+      </SmoothScrollProvider>
+    </ErrorBoundary>
+  )
+}
+
+function SiteCrash() {
+  return (
+    <div
+      style={{
+        minHeight: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#060e1e',
+        padding: '2rem',
+        textAlign: 'center',
+      }}
+    >
+      <img src="/LCS.png" alt="" width={80} height={80} style={{ objectFit: 'contain', marginBottom: '1.25rem' }} />
+      <p style={{ marginBottom: '1.25rem', color: 'rgba(255,255,255,0.8)' }}>
+        Algo salió mal. Recarga la página o escríbenos por WhatsApp.
+      </p>
+      <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer" className="btn-green">
+        WhatsApp
+      </a>
+    </div>
   )
 }
 

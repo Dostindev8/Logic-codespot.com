@@ -92,11 +92,13 @@
 html {
   /* Lenis handles smooth scroll — native smooth causes double-smoothing lag */
   scroll-behavior: auto;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 @media (min-width: 1024px) {
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
   }
 }
 body {
@@ -104,8 +106,14 @@ body {
   background: var(--c-navy-deep);
   color: #fff;
   min-height: 100vh;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+a, button {
+  touch-action: manipulation;
 }
 /* Disable casual text selection sitewide; allow in form controls */
 body,
@@ -153,6 +161,7 @@ code {
 img {
   image-rendering: -webkit-optimize-contrast;
   max-width: 100%;
+  height: auto;
 }
 a {
   transition: color 0.2s ease;
@@ -173,8 +182,9 @@ a {
   text-decoration: none;
   transition: top 0.2s;
 }
-.skip-nav:focus {
-  top: 0;
+.skip-nav:focus,
+.skip-nav:focus-visible {
+  top: env(safe-area-inset-top, 0px);
 }
 
 .container-xl {

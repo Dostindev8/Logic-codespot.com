@@ -623,7 +623,7 @@ export default function IntroScene({ onComplete }) {
           transition: "opacity 0.8s ease-in-out",
         }}
       >
-        <img src="/LCS.png" style={{ width: 120, opacity: 0.9 }} alt="LCS" />
+        <img src="/LCS.png" style={{ width: 120, opacity: 0.9, objectFit: 'contain' }} alt="LCS" />
         <div
           style={{
             marginTop: "2rem",

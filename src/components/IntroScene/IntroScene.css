@@ -32,6 +32,7 @@
 .intro-logo__img {
   width: clamp(140px, 25vw, 280px);
   height: auto;
+  object-fit: contain;
   filter: drop-shadow(0 0 30px rgba(0, 200, 100, 0.5))
           drop-shadow(0 0 60px rgba(0, 100, 255, 0.3));
 }
