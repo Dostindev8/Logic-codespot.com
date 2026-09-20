@@ -113,16 +113,16 @@ export default memo(function Navbar() {
         .nav-glass {
           position: absolute; inset: 0; pointer-events: none;
           transition: background 0.45s var(--ease-out-expo), backdrop-filter 0.45s var(--ease-out-expo), border-color 0.45s;
-          background: rgba(6, 14, 30, 0.25);
-          backdrop-filter: blur(8px) saturate(1.1);
-          -webkit-backdrop-filter: blur(8px) saturate(1.1);
+          background: rgba(6, 14, 30, 0.28);
+          backdrop-filter: blur(14px) saturate(1.35);
+          -webkit-backdrop-filter: blur(14px) saturate(1.35);
           border-bottom: 1px solid transparent;
         }
         .nav-glass.scrolled {
-          background: rgba(6,14,30,0.92);
-          backdrop-filter: blur(20px) saturate(1.4);
-          -webkit-backdrop-filter: blur(20px) saturate(1.4);
-          border-bottom: 1px solid rgba(59,130,246,0.12);
+          background: rgba(6,14,30,0.94);
+          backdrop-filter: blur(24px) saturate(1.55);
+          -webkit-backdrop-filter: blur(24px) saturate(1.55);
+          border-bottom: 1px solid rgba(59,130,246,0.16);
         }
         .nav-inner {
           position: relative;
@@ -195,9 +195,14 @@ export default memo(function Navbar() {
         .nav-link:not(.active) { color: rgba(255,255,255,0.55); }
         .nav-link:not(.active):hover { color: rgba(255,255,255,0.9); }
         .nav-indicator {
-          position: absolute; bottom: -2px; left: 0; right: 0; height: 2px;
+          position: absolute; bottom: -2px; left: 0; right: 0; height: 2.5px;
           border-radius: 9999px;
           background: linear-gradient(90deg, #3b82f6, #22c55e);
+          box-shadow: 0 0 12px rgba(34,197,94,0.45);
+        }
+        .group:hover .nav-logo-img {
+          filter: drop-shadow(0 0 22px rgba(34,197,94,0.85)) drop-shadow(0 0 40px rgba(30,64,175,0.65)) contrast(1.1) saturate(1.2) brightness(1.08) !important;
+          transform: scale(1.04);
         }
 
         /* ── Mobile drawer ── */
@@ -358,8 +363,9 @@ export default memo(function Navbar() {
                 imageRendering: '-webkit-optimize-contrast',
                 filter: 'drop-shadow(0 0 16px rgba(34,197,94,0.60)) drop-shadow(0 0 32px rgba(30,64,175,0.50)) contrast(1.08) saturate(1.15) brightness(1.04)',
                 willChange: 'transform',
-                transition: 'transform 0.3s',
+                transition: 'transform 0.35s var(--ease-out-expo), filter 0.35s var(--ease-out-expo)',
               }}
+              className="nav-logo-img"
             />
           </div>
           <div className="hidden min-[370px]:block nav-brand" style={{ lineHeight: 1.2 }}>

@@ -8,9 +8,9 @@ const PHRASES = [
   'Páginas web que convierten',
 ]
 
-const TYPE_MS = 52
-const DELETE_MS = 32
-const PAUSE_MS = 2400
+const TYPE_MS = 58
+const DELETE_MS = 36
+const PAUSE_MS = 2800
 
 /**
  * Hero eyebrow pill with cycling typewriter — matches LCS cyan/green aesthetic.

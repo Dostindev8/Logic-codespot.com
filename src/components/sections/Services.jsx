@@ -269,8 +269,14 @@ export default function Services() {
           box-shadow:
             0 0 20px rgba(0, 200, 150, 0.2),
             0 0 60px rgba(26, 111, 240, 0.15),
-            0 8px 32px rgba(0, 0, 0, 0.4);
-          transform: translateY(-2px);
+            0 12px 36px rgba(0, 0, 0, 0.42);
+          transform: translateY(-4px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .service-card:hover,
+          .service-card.active {
+            transform: none;
+          }
         }
 
         @keyframes borderFlow {

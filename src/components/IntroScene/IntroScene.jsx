@@ -605,7 +605,12 @@ export default function IntroScene({ onComplete }) {
 
   return (
     <div
-      style={{ position: "fixed", inset: 0, background: "#000", zIndex: 9999 }}
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "#060e1e",
+          zIndex: 9999,
+        }}
     >
       <div
         style={{
@@ -706,17 +711,17 @@ export default function IntroScene({ onComplete }) {
         <p
           className={`intro-subtitle ${typedText.length >= fullText.length ? "visible" : ""}`}
         >
-          Software Solutions â€¢ Santo Domingo, RD
+          Software Solutions · Santo Domingo, RD
         </p>
         <button
           className={`intro-cta ${showButton ? "intro-cta--visible" : ""}`}
           onClick={handleEnter}
         >
           <span className="intro-cta__text">Acceder al Sistema</span>
-          <span className="intro-cta__arrow">â†’</span>
+          <span className="intro-cta__arrow">→</span>
         </button>
         <button className="intro-skip" onClick={handleEnter}>
-          Saltar intro â†“
+          Saltar intro ↓
         </button>
       </div>
 
@@ -724,7 +729,7 @@ export default function IntroScene({ onComplete }) {
         style={{
           position: "absolute",
           inset: 0,
-          background: "black",
+          background: "#060e1e",
           opacity: flash ? 1 : 0,
           transition: "opacity 0.8s ease",
           pointerEvents: "none",

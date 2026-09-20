@@ -24,7 +24,7 @@ function IntroFallback() {
       style={{
         position: 'fixed',
         inset: 0,
-        background: '#000',
+        background: '#060e1e',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -72,30 +72,36 @@ function markIntroSeen() {
   }
 }
 
-export default function App() {
-  useContentProtection()
+function HomeShell({ softEnter = false }) {
+  const [entered, setEntered] = useState(!softEnter)
+  const [bridgeGone, setBridgeGone] = useState(!softEnter)
 
-  const [introComplete, setIntroComplete] = useState(() => shouldSkipIntro())
-
-  const completeIntro = useCallback(() => {
-    markIntroSeen()
-    setIntroComplete(true)
-  }, [])
-
-  if (!introComplete) {
-    return (
-      <ErrorBoundary fallback={<IntroCrash onComplete={completeIntro} />}>
-        <Suspense fallback={<IntroFallback />}>
-          <IntroScene onComplete={completeIntro} />
-        </Suspense>
-      </ErrorBoundary>
-    )
-  }
+  useEffect(() => {
+    if (!softEnter) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setEntered(true)
+      setBridgeGone(true)
+      return
+    }
+    const raf = requestAnimationFrame(() => setEntered(true))
+    const t = setTimeout(() => setBridgeGone(true), 900)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(t)
+    }
+  }, [softEnter])
 
   return (
-    <ErrorBoundary fallback={<SiteCrash />}>
+    <>
+      {softEnter && !bridgeGone && (
+        <div
+          className={`intro-bridge${entered ? ' intro-bridge--out' : ''}`}
+          aria-hidden="true"
+        />
+      )}
       <SmoothScrollProvider>
-        <div className="min-h-screen overflow-x-hidden site-wrapper">
+        <div className={`min-h-screen overflow-x-hidden site-wrapper${softEnter ? ` site-enter${entered ? ' site-enter--in' : ''}` : ''}`}>
           <a href="#main-content" className="skip-nav">Saltar al contenido</a>
           <Navbar />
           <main id="main-content">
@@ -116,6 +122,35 @@ export default function App() {
           <WhatsAppButton />
         </div>
       </SmoothScrollProvider>
+    </>
+  )
+}
+
+export default function App() {
+  useContentProtection()
+
+  const [introComplete, setIntroComplete] = useState(() => shouldSkipIntro())
+  const [fromIntro, setFromIntro] = useState(false)
+
+  const completeIntro = useCallback(() => {
+    markIntroSeen()
+    setFromIntro(true)
+    setIntroComplete(true)
+  }, [])
+
+  if (!introComplete) {
+    return (
+      <ErrorBoundary fallback={<IntroCrash onComplete={completeIntro} />}>
+        <Suspense fallback={<IntroFallback />}>
+          <IntroScene onComplete={completeIntro} />
+        </Suspense>
+      </ErrorBoundary>
+    )
+  }
+
+  return (
+    <ErrorBoundary fallback={<SiteCrash />}>
+      <HomeShell softEnter={fromIntro} />
     </ErrorBoundary>
   )
 }

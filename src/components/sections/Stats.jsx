@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import SectionBackdrop from '../ui/SectionBackdrop'
 
@@ -28,11 +28,16 @@ function Counter({ end, suffix, duration = 2000 }) {
 
   useEffect(() => {
     if (!started) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setCount(end)
+      return
+    }
     const start = performance.now()
     let raf
     const tick = (now) => {
       const t = Math.min((now - start) / duration, 1)
-      const ease = 1 - Math.pow(1 - t, 3) // ease-out cubic
+      const ease = 1 - Math.pow(1 - t, 3)
       setCount(Math.round(ease * end))
       if (t < 1) raf = requestAnimationFrame(tick)
     }
@@ -47,7 +52,7 @@ export default function Stats() {
   const [headerRef, headerVisible] = useScrollAnimation()
 
   return (
-    <section id="stats" className="relative overflow-hidden" style={{ padding: 'clamp(6rem, 10vw, 8rem) 0' }}>
+    <section id="stats" className="relative overflow-hidden section-spacing">
       <SectionBackdrop variant="stats" />
       <style>{`
         .stats-grid {

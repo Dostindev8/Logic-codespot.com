@@ -4,6 +4,7 @@ import { WHATSAPP_HELLO, INSTAGRAM_URL } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import Starfield from '../ui/Starfield'
 import HeroTypingBadge from '../ui/HeroTypingBadge'
+import HeroBackgroundVideos from '../ui/HeroBackgroundVideos'
 
 const EASE = [0.16, 1, 0.3, 1]
 const INTERVAL = 4800
@@ -30,17 +31,29 @@ const TRUST = [
   { emoji: '🤝', label: 'Confidencial' },
 ]
 
-/* Magnetic hover CTA */
+/* Magnetic hover CTA — transform only (no layout props) */
 function MagneticBtn({ children, href, className, ...props }) {
   const ref = useRef(null)
+  const reducedRef = useRef(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reducedRef.current = mq.matches
+    const update = () => { reducedRef.current = mq.matches }
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
   const onMove = useCallback((e) => {
-    const el = ref.current; if (!el) return
+    const el = ref.current; if (!el || reducedRef.current) return
     const r = el.getBoundingClientRect()
     const x = (e.clientX - r.left - r.width / 2) * 0.2
     const y = (e.clientY - r.top - r.height / 2) * 0.2
-    el.style.transform = `translate(${x}px,${y}px)`
+    el.style.transform = `translate(${x}px,${y}px) scale(1.02)`
   }, [])
-  const onLeave = useCallback(() => { if (ref.current) ref.current.style.transform = '' }, [])
+  const onLeave = useCallback(() => {
+    if (ref.current) ref.current.style.transform = 'translate(0,0) scale(1)'
+  }, [])
   return (
     <a ref={ref} href={href} className={className} onMouseMove={onMove} onMouseLeave={onLeave}
       style={{ transition: 'transform 0.3s var(--ease-out-expo)', display: 'inline-flex' }} {...props}>
@@ -58,6 +71,34 @@ export default function Hero() {
   const startRef = useRef(Date.now())
   const sectionRef = useRef(null)
   const progressEl = useRef(null)
+  const floatRef = useRef(null)
+  const floatRaf = useRef(null)
+  const reducedMotionRef = useRef(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reducedMotionRef.current = mq.matches
+    const update = () => { reducedMotionRef.current = mq.matches }
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
+  const onFloatMove = useCallback((e) => {
+    if (reducedMotionRef.current || !floatRef.current) return
+    const el = floatRef.current
+    const r = el.getBoundingClientRect()
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 10
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 8
+    if (floatRaf.current) cancelAnimationFrame(floatRaf.current)
+    floatRaf.current = requestAnimationFrame(() => {
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${x * 0.12}deg)`
+    })
+  }, [])
+
+  const onFloatLeave = useCallback(() => {
+    if (!floatRef.current) return
+    floatRef.current.style.transform = 'translate3d(0,0,0) rotate(0deg)'
+  }, [])
 
   useEffect(() => {
     SLIDES.slice(0, 5).forEach(({ src }) => {
@@ -112,20 +153,25 @@ export default function Hero() {
         .hero-section {
           position: relative; min-height: 100svh; display: flex; align-items: center;
           overflow-x: clip; overflow-y: hidden;
+          background: #060e1e;
+        }
+        .hero-section .section-backdrop {
+          z-index: 3;
+          opacity: 0.42;
         }
         .hero-bg-gradient {
-          position: absolute; inset: 0; z-index: 2; pointer-events: none;
+          position: absolute; inset: 0; z-index: 4; pointer-events: none;
           background: linear-gradient(
             160deg,
-            rgba(6, 14, 30, 0.42) 0%,
-            rgba(10, 22, 40, 0.28) 30%,
-            rgba(15, 32, 68, 0.18) 70%,
-            rgba(6, 14, 30, 0.5) 100%
+            rgba(6, 14, 30, 0.55) 0%,
+            rgba(10, 22, 40, 0.32) 30%,
+            rgba(15, 32, 68, 0.22) 70%,
+            rgba(6, 14, 30, 0.62) 100%
           );
         }
-        /* Animated gradient mesh — semi-transparent so stars shine through */
+        /* Mesh texture above video — ~40% so footage stays visible */
         .hero-mesh {
-          position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0.45;
+          position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0.38;
           background:
             radial-gradient(ellipse 80% 50% at 20% 40%, rgba(30,64,175,0.20), transparent 60%),
             radial-gradient(ellipse 60% 40% at 80% 60%, rgba(34,197,94,0.12), transparent 50%),
@@ -138,12 +184,15 @@ export default function Hero() {
           100% { transform: scale(1) translate(2%,-2%); }
         }
         .hero-grid-dots {
-          position: absolute; inset: 0; pointer-events: none; z-index: 4;
+          position: absolute; inset: 0; pointer-events: none; z-index: 6;
           background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
           background-size: 44px 44px;
           mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 80%);
           -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 80%);
-          opacity: 0.65;
+          opacity: 0.4;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-mesh { animation: none; }
         }
         .hero-inner {
           width: 100%; max-width: 1280px; margin: 0 auto;
@@ -189,9 +238,13 @@ export default function Hero() {
           background: #4ade80;
           border-radius: 1px;
           box-shadow: 0 0 6px rgba(74, 222, 128, 0.75);
-          animation: heroCursorBlink 1s step-end infinite;
+          animation: heroCursorBlink 1.05s ease-in-out infinite;
         }
-        @keyframes heroCursorBlink { 50% { opacity: 0; } }
+        @keyframes heroCursorBlink {
+          0%, 45% { opacity: 1; }
+          50%, 95% { opacity: 0; }
+          100% { opacity: 1; }
+        }
         @media (prefers-reduced-motion: reduce) {
           .hero-eyebrow-cursor { animation: none; opacity: 1; }
         }
@@ -204,15 +257,17 @@ export default function Hero() {
         .hero-h1 {
           font-family: var(--font-heading);
           font-size: clamp(2.5rem, 5.5vw, 4rem); font-weight: 800;
-          line-height: 1.04; letter-spacing: -.035em; color: #fff; margin-bottom: 2.5rem;
+          line-height: 1.02; letter-spacing: -.042em; color: #fff; margin-bottom: 2.25rem;
+          text-shadow: 0 2px 24px rgba(0,0,0,0.35);
         }
         .hero-h1 .grad {
           background: linear-gradient(135deg, #60a5fa 0%, #22c55e 60%, #4ade80 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .hero-sub {
-          font-size: clamp(.95rem, 1.5vw, 1.0625rem); line-height: 1.7;
-          color: rgba(237,237,237,.80); max-width: 36rem; margin-bottom: 4rem;
+          font-size: clamp(.95rem, 1.5vw, 1.0625rem); line-height: 1.75;
+          color: rgba(237,237,237,.82); max-width: 36rem; margin-bottom: 4rem;
+          letter-spacing: -0.01em;
         }
         .cta-row { display:flex; flex-direction:column; gap:1.2rem; width:100%; margin-bottom:5rem; }
         @media (min-width:480px) { .cta-row { flex-direction:row; width:auto; } }
@@ -222,27 +277,49 @@ export default function Hero() {
           font-family: var(--font-heading);
           background: var(--grad-green); border-radius:999px; border:none; cursor:pointer; text-decoration:none;
           box-shadow: 0 8px 28px rgba(37,211,102,.35), 0 0 0 1px rgba(37,211,102,.15);
-          transition: all 0.3s var(--ease-out-expo);
+          transition: box-shadow 0.35s var(--ease-out-expo), filter 0.35s var(--ease-out-expo);
         }
-        .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(37,211,102,.5); }
+        .btn-wa:hover, .btn-wa:focus-visible {
+          box-shadow: 0 14px 44px rgba(37,211,102,.48), 0 0 0 1px rgba(37,211,102,.28);
+          filter: brightness(1.04);
+        }
         .btn-outline {
           display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
           padding:.9rem 1.75rem; font-size:.9375rem; font-weight:500; color:#fff;
           font-family: var(--font-heading);
           background:rgba(30,64,175,.10); border:1px solid rgba(59,130,246,.25);
           border-radius:999px; text-decoration:none;
-          transition: all 0.3s var(--ease-out-expo);
+          transition: box-shadow 0.35s var(--ease-out-expo), background 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo), filter 0.35s var(--ease-out-expo);
         }
-        .btn-outline:hover { background: rgba(30,64,175,.20); border-color: rgba(59,130,246,.5); transform: translateY(-2px); }
-        .trust-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.625rem; }
-        @media (min-width:1024px) { .trust-row { justify-content:flex-start; } }
+        .btn-outline:hover, .btn-outline:focus-visible {
+          background: rgba(30,64,175,.22); border-color: rgba(59,130,246,.55);
+          box-shadow: 0 10px 32px rgba(30,64,175,.28);
+          filter: brightness(1.05);
+        }
+        .trust-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.85rem; }
+        @media (min-width:1024px) { .trust-row { justify-content:flex-start; gap: .75rem 1rem; } }
         .trust-pill {
-          display:flex; align-items:center; gap:.4rem; padding:.35rem .9rem;
+          display:flex; align-items:center; gap:.4rem; padding:.4rem 1rem;
           border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
-          font-size:.75rem; font-weight:500; color:rgba(255,255,255,.72);
+          font-size:.75rem; font-weight:500; color:rgba(255,255,255,.78);
+          transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo), border-color 0.3s, background 0.3s;
+        }
+        .trust-pill:hover, .trust-pill:focus-visible {
+          transform: translateY(-2px);
+          border-color: rgba(255,255,255,.16);
+          background: rgba(255,255,255,.06);
+          box-shadow: 0 8px 22px rgba(0,0,0,.28), 0 0 16px rgba(34,197,94,.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .trust-pill:hover, .trust-pill:focus-visible { transform: none; }
         }
         /* Right visual */
         .hero-right { position:relative; display:flex; align-items:center; justify-content:center; }
+        .hero-float {
+          position: relative; width: 100%; max-width: 480px;
+          will-change: transform;
+          transition: transform 0.45s var(--ease-out-expo);
+        }
         .carousel-wrap {
           position:relative; width:100%; max-width:520px; border-radius:20px; overflow:hidden;
           background:#080b1a; border:1px solid rgba(255,255,255,.09);
@@ -299,6 +376,7 @@ export default function Hero() {
       `}</style>
 
       <section id="inicio" className="hero-section" ref={sectionRef}>
+        <HeroBackgroundVideos />
         <Starfield variant="hero" />
         <SectionBackdrop variant="hero" showGrid={false} showStars={false} orbsOnly />
         <div className="hero-bg-gradient" />
@@ -332,10 +410,7 @@ export default function Hero() {
               </MagneticBtn>
 
               <MagneticBtn href="#servicios" className="btn-outline">
-                Ver servicios
-                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
+                Ver servicios →
               </MagneticBtn>
             </div>
 
@@ -353,9 +428,11 @@ export default function Hero() {
           {/* RIGHT — 45% Carousel */}
           <motion.div className="hero-right"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_FAST, delay: 0.1, ease: EASE }}>
+            transition={{ duration: MOTION_FAST, delay: 0.1, ease: EASE }}
+            onMouseMove={onFloatMove}
+            onMouseLeave={onFloatLeave}>
 
-            <div style={{ position: 'relative', width: '100%', maxWidth: 480 }}>
+            <div className="hero-float" ref={floatRef}>
               <div className="carousel-glow" />
 
               <div className="carousel-wrap">
