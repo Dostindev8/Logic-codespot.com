@@ -5,7 +5,7 @@ import { Stars } from "@react-three/drei";
 import gsap from "gsap";
 import "./IntroScene.css";
 
-// â”€â”€â”€ SHADERS Y GEOMETRIAS (Fuera del render loop para optimizar) â”€â”€â”€
+// ─── SHADERS Y GEOMETRÍAS (Fuera del render loop para optimizar) ───
 const starMaterial = new THREE.ShaderMaterial({
   uniforms: {
     time: { value: 0 },
@@ -230,7 +230,7 @@ const atmosphereMaterial = new THREE.ShaderMaterial({
   depthWrite: false,
 });
 
-// â”€â”€â”€ COMPONENTES 3D â”€â”€â”€
+// ─── COMPONENTES 3D ───
 
 function StarsBackground() {
   const starsRef = useRef();
@@ -422,7 +422,7 @@ function Earth({ onTexturesLoaded }) {
 
   return (
     <group position={[0, 0, 0]}>
-      {/* 64 segments = ~50K polygons vs 200K at 128 â€” visually identical from normal viewing distance */}
+      {/* 64 segments = ~50K polygons vs 200K at 128 — visually identical from normal viewing distance */}
       <mesh
         ref={earthRef}
         material={earthMaterial}
@@ -446,7 +446,7 @@ function Earth({ onTexturesLoaded }) {
   );
 }
 
-// â”€â”€â”€ CAMERA MANAGER â”€â”€â”€
+// ─── CAMERA MANAGER ───
 function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
   const { camera } = useThree();
   const earthPos = useRef(new THREE.Vector3(0, 0, 0)).current;
@@ -518,7 +518,7 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
   return null;
 }
 
-// â”€â”€â”€ UI Y COMPONENTE PRINCIPAL â”€â”€â”€
+// ─── UI Y COMPONENTE PRINCIPAL ───
 export default function IntroScene({ onComplete }) {
   const [uiVisible, setUiVisible] = useState(false);
   const [typedText, setTypedText] = useState("");

@@ -155,7 +155,7 @@ export default function Benefits() {
               <span className="gradient-text">internacionales</span>
             </h2>
             <p style={{ fontSize: '1.125rem', lineHeight: 1.8, color: 'var(--text-muted)', maxWidth: '46ch', marginBottom: '3rem' }}>
-              No somos solo un proveedor — somos tu socio tecnológico, cada decisión que tomamos está orientada al crecimiento de tu negocio.
+              No somos solo un proveedor — somos tu socio tecnológico. Cada decisión que tomamos está orientada al crecimiento de tu negocio.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer" className="btn-green">

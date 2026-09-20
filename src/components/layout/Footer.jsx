@@ -27,7 +27,7 @@ function useTypewriter(text, speed = 68, startDelay = 1400) {
 /* ─────────────────────────────────────────────────────────────────────────
    STATIC DATA
 ───────────────────────────────────────────────────────────────────────── */
-const services = ['Facturación Electrónica', 'Tiendas Ecommerce', 'Páginas Web', 'Software a Medida']
+const services = ['Facturación Electrónica', 'Tiendas E-commerce', 'Páginas Web', 'Software a Medida']
 const company  = [
   { label: 'FactP',       href: '#factp'       },
   { label: 'Portafolio',  href: '#portafolio'  },

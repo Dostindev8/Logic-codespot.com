@@ -497,10 +497,10 @@ export default function CEOSection() {
               </h2>
 
               <p className="ceo-bio">
-                Hola soy Dostin, tengo 25 años, desarrollador fullstack con
+                Hola, soy Dostin, tengo 25 años, desarrollador fullstack con
                 experiencia en MERN Stack JS, C#/.NET, herramientas de
                 inteligencia artificial y productos SaaS. <br /> <br /> Fundé
-                Logic Code Spot, con la misión de transformar negocios
+                Logic Code Spot con la misión de transformar negocios
                 dominicanos con tecnología de primer nivel, accesible y
                 escalable.
               </p>

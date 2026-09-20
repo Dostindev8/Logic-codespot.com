@@ -17,7 +17,7 @@ const services = [
   },
   {
     Icon: FiShoppingCart,
-    title: 'Tiendas Ecommerce',
+    title: 'Tiendas E-commerce',
     desc: 'Tiendas online profesionales con carrito, pagos, inventario y panel admin. Vende 24/7 sin límites.',
     color: '#38bdf8',
     gradient: 'linear-gradient(135deg, #38bdf8, #0284c7)',

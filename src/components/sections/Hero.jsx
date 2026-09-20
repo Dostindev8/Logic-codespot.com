@@ -393,7 +393,7 @@ export default function Hero() {
 
             <h1 className="hero-h1">
               Ideas en <span className="grad">software</span><br />
-              que impulsa tu éxito.
+              que impulsan tu éxito.
             </h1>
 
             <p className="hero-sub">
