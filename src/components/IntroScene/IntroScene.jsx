@@ -161,22 +161,31 @@ const earthMaterial = new THREE.ShaderMaterial({
         dayRGB *= vec3(0.9, 1.1, 1.25); // Vibrant blue/green tint
       }
       
-      float twilight = smoothstep(0.0, 0.25, vDayAmount);
-      float nightGlow = smoothstep(0.0, 0.1, 1.0 - vDayAmount);
-      
       vec3 nightRGB = nightColor.rgb;
-      if (length(nightRGB) < 0.05) { nightRGB = vec3(0.0, 0.05, 0.1); }
-      
+      // Boost city-light map on the dark side
+      if (length(nightRGB) < 0.05) {
+        nightRGB = vec3(0.0, 0.04, 0.09);
+      } else {
+        nightRGB = nightRGB * vec3(1.15, 0.95, 0.7) * 1.8;
+      }
+
+      float terminator = smoothstep(-0.05, 0.35, vDayAmount);
+      float nightSide = 1.0 - smoothstep(0.0, 0.2, vDayAmount);
+
       vec3 finalColor = mix(
-        nightRGB * nightGlow * 1.5,
-        dayRGB * (0.9 + vDayAmount * 0.4), // Brighter day side
-        twilight
+        nightRGB * nightSide,
+        dayRGB * (0.85 + vDayAmount * 0.45),
+        terminator
       );
-      
+
+      // Soft orange twilight band
+      float dusk = smoothstep(0.0, 0.15, vDayAmount) * (1.0 - smoothstep(0.15, 0.4, vDayAmount));
+      finalColor += vec3(0.55, 0.22, 0.08) * dusk * 0.35;
+
       float spec = texture2D(specularMap, vUv).r;
-      float specular = pow(max(dot(reflect(-vSunDir, vNormal), vec3(0,0,1)), 0.0), 40.0);
-      finalColor += vec3(0.8, 0.98, 1.0) * spec * specular * twilight * 0.8;
-      
+      float specular = pow(max(dot(reflect(-vSunDir, vNormal), vec3(0,0,1)), 0.0), 48.0);
+      finalColor += vec3(0.75, 0.95, 1.0) * spec * specular * terminator * 0.7;
+
       gl_FragColor = vec4(finalColor, 1.0);
     }
   `,
@@ -242,7 +251,7 @@ function StarsBackground() {
   });
   return (
     <group ref={starsRef}>
-      <Stars radius={300} depth={50} count={4000} factor={5} saturation={0.4} fade speed={1.2} />
+      <Stars radius={320} depth={80} count={5500} factor={4.5} saturation={0.15} fade speed={0.6} />
     </group>
   );
 }
@@ -377,7 +386,8 @@ function Earth({ onTexturesLoaded }) {
     const loader = new THREE.TextureLoader();
     const urls = [
       "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg",
-      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg",
+      // City lights / night side — distinct from day map for realistic terminator
+      "https://raw.githubusercontent.com/turban/webgl-earth/master/images/night.jpg",
       "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png",
       "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_normal_2048.jpg",
       "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_specular_2048.jpg",

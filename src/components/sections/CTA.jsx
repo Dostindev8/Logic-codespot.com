@@ -3,6 +3,14 @@ import { motion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
 import SectionBackdrop from "../ui/SectionBackdrop";
+import BrandGlowBackground from "../ui/BrandGlowBackground";
+
+// Founder metrics — static until a live source exists
+const FOUNDER_STATS = [
+  { num: "2+", label: "Años fundando" },
+  { num: "20+", label: "Clientes activos" },
+  { num: "20K+", label: "Facturas emitidas" },
+];
 
 const SKILLS = [
   "React",
@@ -319,7 +327,7 @@ function HoloCard() {
             </div>
 
             <p className="holo-id" aria-hidden="true">
-              LCS · 2024 · FOUNDER · 001
+              LCS · 2024 · FOUNDER · RD
             </p>
           </div>
         </div>
@@ -398,11 +406,37 @@ export default function CEOSection() {
         @media (min-width:900px) {
           .ceo-inner { grid-template-columns:1fr 1fr; gap:6rem; }
         }
-        .ceo-left  { order:2; }
-        .ceo-right { order:1; display:flex; align-items:center; justify-content:center; }
+        /* Mobile: content first, card after (3DS) */
+        .ceo-left  { order:1; }
+        .ceo-right { order:2; display:flex; align-items:center; justify-content:center; }
         @media (min-width:900px) {
           .ceo-left  { order:unset; }
           .ceo-right { order:unset; }
+        }
+        .ceo-section {
+          background: #060e1e;
+        }
+        /* TODO(3DS): reemplazar por foto real del founder desk cuando esté disponible */
+        .ceo-desk-overlay {
+          position: absolute; inset: 0; pointer-events: none; z-index: 0;
+          background:
+            linear-gradient(165deg, rgba(6,14,30,0.72) 0%, rgba(6,14,30,0.58) 45%, rgba(6,14,30,0.78) 100%),
+            radial-gradient(ellipse 70% 50% at 80% 20%, rgba(79,179,232,0.12), transparent 55%),
+            radial-gradient(ellipse 50% 40% at 15% 80%, rgba(126,217,87,0.08), transparent 50%);
+        }
+        .btn-green, .btn-secondary {
+          transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16,1,0.3,1)), box-shadow 0.25s;
+        }
+        .btn-green:hover, .btn-secondary:hover {
+          transform: scale(1.02);
+        }
+        .btn-green:focus-visible, .btn-secondary:focus-visible {
+          outline: 2px solid #7ed957;
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .btn-green:hover, .btn-secondary:hover { transform: none; }
+          .ceo-orb-a, .ceo-orb-b, .ceo-orb-c, .ceo-dots, .holo-shimmer, .holo-stripe { animation: none !important; }
         }
 
         /* Typo */
@@ -460,6 +494,8 @@ export default function CEOSection() {
         aria-label="CEO y Fundador"
       >
         <SectionBackdrop variant="founder" />
+        <BrandGlowBackground variant="stats" intensity={0.28} showRing={false} showFloor />
+        <div className="ceo-desk-overlay" aria-hidden="true" />
         <div className="ceo-orb-a" aria-hidden="true" />
         <div className="ceo-orb-b" aria-hidden="true" />
         <div className="ceo-orb-c" aria-hidden="true" />
@@ -478,7 +514,7 @@ export default function CEOSection() {
             >
               <div className="ceo-tag">
                 <span className="ceo-tag-dot" aria-hidden="true" />
-                CEO &amp; Founder
+                CEO &amp; FOUNDER
               </div>
 
               <h2 className="ceo-h2">
@@ -546,11 +582,7 @@ export default function CEOSection() {
               </div>
 
               <div className="ceo-metric-row" role="list" aria-label="Métricas">
-                {[
-                  { num: "2+", label: "Años fundando" },
-                  { num: "20+", label: "Clientes activos" },
-                  { num: "20K+", label: "Facturas emitidas" },
-                ].map(({ num, label }) => (
+                {FOUNDER_STATS.map(({ num, label }) => (
                   <div key={label} className="ceo-metric" role="listitem">
                     <p className="ceo-metric-num">{num}</p>
                     <p className="ceo-metric-label">{label}</p>

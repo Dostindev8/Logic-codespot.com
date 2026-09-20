@@ -1,22 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/** Brand showreels — most cinematic pair already in /public/Videos */
+/** Brand showreels — shown one at a time, then the other */
 const DEFAULT_SOURCES = [
   { src: '/Videos/OfertaLCS.mp4', poster: '/Logiccoded.webp' },
   { src: '/Videos/FactP.mp4', poster: '/newFactP.webp' },
 ]
 
-const CROSSFADE_MS = 1500
-const CYCLE_MS = 15000
+const CROSSFADE_MS = 1600
+const HOLD_MS = 14000
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)'
 
 /**
- * Dual looping background videos with opacity crossfade.
- * Pauses off-viewport; respects prefers-reduced-motion; falls back to poster/gradient.
+ * Dual background videos: only one visible at a time, then crossfade to the next.
+ * Pauses off-viewport; respects prefers-reduced-motion; poster/gradient fallback.
  */
 export default function HeroBackgroundVideos({
   sources = DEFAULT_SOURCES,
-  cycleMs = CYCLE_MS,
+  holdMs = HOLD_MS,
   crossfadeMs = CROSSFADE_MS,
 }) {
   const rootRef = useRef(null)
@@ -34,7 +34,6 @@ export default function HeroBackgroundVideos({
     return () => mq.removeEventListener('change', update)
   }, [])
 
-  // Pause when hero leaves viewport — saves battery/CPU on long pages
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -52,25 +51,26 @@ export default function HeroBackgroundVideos({
     if (p && typeof p.catch === 'function') p.catch(() => {})
   }, [])
 
+  // Only the active clip plays; the other stays paused (saves CPU, clear sequence)
   useEffect(() => {
     const vids = videoRefs.current
     vids.forEach((v, i) => {
       if (!v || failed[i]) return
       if (reducedMotion) {
         v.pause()
-        try {
-          v.currentTime = 0
-        } catch {
-          /* ignore seek errors */
-        }
+        try { v.currentTime = 0 } catch { /* ignore */ }
         return
       }
-      if (inView) playSafe(v)
+      if (!inView) {
+        v.pause()
+        return
+      }
+      if (i === active) playSafe(v)
       else v.pause()
     })
-  }, [inView, reducedMotion, failed, playSafe])
+  }, [active, inView, reducedMotion, failed, playSafe])
 
-  // Crossfade cycle — both videos keep playing; only opacity swaps
+  // Hold active video, then swap to the other once
   useEffect(() => {
     if (reducedMotion) return
     if (failed[0] && failed[1]) return
@@ -78,11 +78,11 @@ export default function HeroBackgroundVideos({
       setActive(failed[0] ? 1 : 0)
       return
     }
-    const id = setInterval(() => {
+    const id = setTimeout(() => {
       setActive((a) => (a === 0 ? 1 : 0))
-    }, cycleMs)
-    return () => clearInterval(id)
-  }, [reducedMotion, failed, cycleMs])
+    }, holdMs)
+    return () => clearTimeout(id)
+  }, [active, reducedMotion, failed, holdMs])
 
   const onError = (index) => {
     setFailed((prev) => {
@@ -107,16 +107,14 @@ export default function HeroBackgroundVideos({
       {sources.slice(0, 2).map((item, i) => (
         <video
           key={item.src}
-          ref={(el) => {
-            videoRefs.current[i] = el
-          }}
+          ref={(el) => { videoRefs.current[i] = el }}
           className="hero-bg-videos__clip"
           src={item.src}
           poster={item.poster}
           muted
           playsInline
           loop
-          autoPlay={!reducedMotion}
+          autoPlay={!reducedMotion && i === 0}
           preload="metadata"
           disablePictureInPicture
           onError={() => onError(i)}
@@ -130,13 +128,10 @@ export default function HeroBackgroundVideos({
       {bothFailed && (
         <div
           className="hero-bg-videos__fallback"
-          style={{
-            backgroundImage: `url(${sources[0]?.poster || '/Logiccoded.webp'})`,
-          }}
+          style={{ backgroundImage: `url(${sources[0]?.poster || '/Logiccoded.webp'})` }}
         />
       )}
 
-      {/* Radial + vignette for WCAG contrast over motion */}
       <div className="hero-bg-videos__overlay" />
     </div>
   )

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { EMAIL, WHATSAPP_HELLO, INSTAGRAM_URL, LINKEDIN_URL } from '../../config/constants'
+import BrandGlowBackground from '../ui/BrandGlowBackground'
 
 /* ─────────────────────────────────────────────────────────────────────────
    TYPEWRITER HOOK
@@ -493,11 +494,12 @@ export default function Footer() {
 
   return (
     <footer className="footer aurora-bg" style={{ position: 'relative', overflow: 'hidden' }}>
+      <BrandGlowBackground variant="footer" intensity={0.42} showRing showFloor />
       <FooterMeteorShower trigger={meteorTrigger} />
       <style>{STYLES}</style>
       <div className="footer-glow" aria-hidden="true" />
 
-      <div className="container-xl">
+      <div className="container-xl" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div
           className="footer-grid"
           variants={containerV}

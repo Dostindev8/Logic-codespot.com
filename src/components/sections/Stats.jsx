@@ -1,21 +1,22 @@
 import { useState, useEffect, useRef } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
-import SectionBackdrop from '../ui/SectionBackdrop'
+import BrandGlowBackground from '../ui/BrandGlowBackground'
 
-const stats = [
-  { end: 5, suffix: '+', label: 'Años de experiencia', icon: '🏆', color: '#3b82f6' },
-  { end: 20, suffix: '+', label: 'Proyectos completados', icon: '🚀', color: '#10b981' },
-  { end: 98, suffix: '%', label: 'Clientes satisfechos', icon: '⭐', color: '#f59e0b' },
-  { end: 24, suffix: '/7', label: 'Sistemas operando', icon: '⚡', color: '#3b82f6' },
+const STATS = [
+  { end: 5, suffix: '+', label: 'Años de experiencia', icon: '🏆', color: '#4fb3e8', count: true },
+  { end: 20, suffix: '+', label: 'Proyectos completados', icon: '🚀', color: '#7ed957', count: true },
+  { end: 98, suffix: '%', label: 'Clientes satisfechos', icon: '⭐', color: '#f59e0b', count: true },
+  { end: null, display: '24/7', label: 'Sistemas operando', icon: '⚡', color: '#4fb3e8', count: false },
 ]
 
-function Counter({ end, suffix, duration = 2000 }) {
+function Counter({ end, suffix, duration = 1400 }) {
   const [count, setCount] = useState(0)
   const [started, setStarted] = useState(false)
   const ref = useRef(null)
 
   useEffect(() => {
-    const el = ref.current; if (!el) return
+    const el = ref.current
+    if (!el) return
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !started) {
         setStarted(true)
@@ -52,46 +53,55 @@ export default function Stats() {
   const [headerRef, headerVisible] = useScrollAnimation()
 
   return (
-    <section id="stats" className="relative overflow-hidden section-spacing">
-      <SectionBackdrop variant="stats" />
+    <section id="stats" className="relative overflow-hidden section-spacing impact-stats">
+      <BrandGlowBackground variant="stats" intensity={0.55} showRing showFloor />
       <style>{`
-        .stats-grid {
-          display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
-          max-width: 960px; margin: 0 auto;
+        .impact-stats { background: #060e1e; }
+        .impact-eyebrow-line {
+          display: block; width: 48px; height: 2px; margin: 0.75rem auto 0;
+          background: linear-gradient(90deg, #4fb3e8, #7ed957); border-radius: 2px;
         }
-        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+        .stats-grid {
+          display: grid; grid-template-columns: 1fr; gap: 1rem;
+          max-width: 1080px; margin: 0 auto;
+        }
+        @media (min-width: 480px) { .stats-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+        @media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
         .stat-card {
           position: relative; text-align: center;
-          padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 2vw, 2rem);
-          border-radius: 20px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.06);
-          transition: all 0.4s var(--ease-out-expo);
+          padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
+          border-radius: 18px;
+          background: rgba(8, 16, 36, 0.72);
+          border: 1px solid rgba(255,255,255,0.08);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s, border-color 0.4s;
           overflow: hidden;
         }
-        .stat-card::before {
-          content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-          border-radius: 20px 20px 0 0;
-          opacity: 0; transition: opacity 0.4s;
+        .stat-card::after {
+          content: ''; position: absolute; left: 12%; right: 12%; bottom: 0; height: 2px;
+          background: linear-gradient(90deg, transparent, var(--accent), transparent);
+          opacity: 0.55;
         }
         .stat-card:hover {
-          border-color: rgba(59,130,246,0.2);
           transform: translateY(-4px);
-          box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+          border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+          box-shadow: 0 20px 48px rgba(0,0,0,0.35), 0 0 32px color-mix(in srgb, var(--accent) 18%, transparent);
         }
-        .stat-card:hover::before { opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+          .stat-card:hover { transform: none; }
+        }
         .stat-icon {
-          font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: clamp(0.625rem, 1.5vw, 1rem);
-          display: block;
+          font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; display: block;
         }
         .stat-number {
-          font-family: var(--font-heading); font-size: clamp(2.25rem, 5vw, 3rem);
+          font-family: var(--font-heading); font-size: clamp(2.1rem, 4.5vw, 2.85rem);
           font-weight: 800; letter-spacing: -0.03em;
-          display: block; margin-bottom: clamp(0.25rem, 0.5vw, 0.5rem);
+          display: block; margin-bottom: 0.35rem;
         }
         .stat-label {
           font-size: clamp(0.6875rem, 1.2vw, 0.8125rem); font-weight: 500;
-          color: var(--text-dim);
+          color: rgba(255,255,255,0.62);
           font-family: var(--font-heading); letter-spacing: 0.02em;
         }
       `}</style>
@@ -99,22 +109,21 @@ export default function Stats() {
       <div className="container-xl relative z-10">
         <div ref={headerRef} className={`text-center mb-28 lg:mb-36 sa ${headerVisible ? 'in' : ''}`}>
           <span className="section-eyebrow">NUESTRO IMPACTO</span>
-          <h2 className="section-title">
+          <span className="impact-eyebrow-line" aria-hidden="true" />
+          <h2 className="section-title" style={{ marginTop: '1.25rem' }}>
             Números que hablan{' '}
             <span className="gradient-text">por nosotros</span>
           </h2>
         </div>
 
         <div className="stats-grid">
-          {stats.map(({ end, suffix, label, icon, color }) => (
-            <div key={label} className="stat-card" style={{ '--accent': color }}>
-              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${color}, ${color}88)`, opacity: 0, transition: 'opacity 0.4s' }}
-                className="stat-bar-top" />
-              <span className="stat-icon">{icon}</span>
-              <span className="stat-number" style={{ color }}>
-                <Counter end={end} suffix={suffix} />
+          {STATS.map((s) => (
+            <div key={s.label} className="stat-card" style={{ '--accent': s.color }}>
+              <span className="stat-icon" aria-hidden="true">{s.icon}</span>
+              <span className="stat-number" style={{ color: s.color }}>
+                {s.count ? <Counter end={s.end} suffix={s.suffix} /> : s.display}
               </span>
-              <span className="stat-label">{label}</span>
+              <span className="stat-label">{s.label}</span>
             </div>
           ))}
         </div>

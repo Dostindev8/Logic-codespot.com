@@ -1067,6 +1067,170 @@ section:not(#inicio) {
   opacity: 0.85;
 }
 
+/* ── Brand glow (navbar / footer / stats) ──────────────── */
+.brand-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--brand-glow-i, 0.35);
+}
+.brand-glow--nav {
+  opacity: calc(var(--brand-glow-i, 0.22) * 0.85);
+}
+.brand-glow__mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8%;
+  height: 72%;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(6, 14, 30, 0.4) 100%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(15, 40, 80, 0.55) 0%, transparent 70%),
+    linear-gradient(165deg, transparent 35%, rgba(10, 28, 55, 0.9) 55%, #040a18 100%);
+  clip-path: polygon(
+    0% 100%, 0% 58%, 8% 52%, 14% 62%, 22% 48%, 30% 56%, 38% 40%, 46% 52%,
+    54% 36%, 62% 48%, 70% 42%, 78% 55%, 86% 45%, 94% 58%, 100% 50%, 100% 100%
+  );
+}
+.brand-glow__mist {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(30, 80, 140, 0.12) 40%, rgba(6, 14, 30, 0.5));
+  filter: blur(20px);
+}
+.brand-glow__corner {
+  position: absolute;
+  width: min(28vw, 180px);
+  height: min(18vw, 100px);
+  border: 1.5px solid transparent;
+  border-image: linear-gradient(135deg, #4fb3e8, #7ed957) 1;
+  opacity: 0.45;
+}
+.brand-glow__corner--tl {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+  clip-path: polygon(0 0, 100% 0, 100% 12px, 12px 12px, 12px 100%, 0 100%);
+}
+.brand-glow__corner--bl {
+  bottom: 12px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+  border-image: linear-gradient(45deg, #4fb3e8, #22c55e) 1;
+  clip-path: polygon(0 0, 12px 0, 12px calc(100% - 12px), 100% calc(100% - 12px), 100% 100%, 0 100%);
+}
+.brand-glow__corner--br {
+  bottom: 12px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+  border-image: linear-gradient(-45deg, #7ed957, #4fb3e8) 1;
+  clip-path: polygon(0 calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 0, 100% 0, 100% 100%, 0 100%);
+}
+.brand-glow__ring {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  width: clamp(64px, 12vw, 120px);
+  height: clamp(64px, 12vw, 120px);
+  border-radius: 50%;
+  border: 1px solid rgba(79, 179, 232, 0.35);
+  box-shadow:
+    0 0 0 4px rgba(6, 14, 30, 0.5),
+    0 0 0 5px rgba(126, 217, 87, 0.25),
+    0 0 28px rgba(79, 179, 232, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(10, 24, 48, 0.7) 40%, transparent 70%);
+}
+.brand-glow__ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(126, 217, 87, 0.35);
+  animation: brandRingSpin 64s linear infinite;
+}
+.brand-glow__ring::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(79, 179, 232, 0.2);
+  border-top-color: transparent;
+  animation: brandRingSpin 48s linear infinite reverse;
+}
+.brand-glow__ring-logo {
+  width: 48%;
+  height: 48%;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 8px rgba(79, 179, 232, 0.45));
+}
+@keyframes brandRingSpin {
+  to { transform: rotate(360deg); }
+}
+.brand-glow__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(4, 10, 24, 0.85));
+}
+.brand-glow__dot {
+  position: absolute;
+  bottom: 18%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.brand-glow__dot--a { left: 18%; background: #4fb3e8; box-shadow: 0 0 18px 6px rgba(79, 179, 232, 0.55); }
+.brand-glow__dot--b { left: 38%; background: #7ed957; box-shadow: 0 0 18px 6px rgba(126, 217, 87, 0.5); }
+.brand-glow__dot--c { left: 58%; background: #f59e0b; box-shadow: 0 0 16px 5px rgba(245, 158, 11, 0.4); }
+.brand-glow__dot--d { left: 78%; background: #4fb3e8; box-shadow: 0 0 18px 6px rgba(79, 179, 232, 0.45); }
+.brand-glow__streaks {
+  position: absolute;
+  inset: 55% 0 20%;
+  background:
+    linear-gradient(90deg, transparent 10%, rgba(79, 179, 232, 0.15) 30%, transparent 45%),
+    linear-gradient(90deg, transparent 55%, rgba(126, 217, 87, 0.12) 70%, transparent 90%);
+  filter: blur(2px);
+  opacity: 0.7;
+}
+.brand-glow--nav .brand-glow__mountains {
+  height: 120%;
+  bottom: -40%;
+  opacity: 0.55;
+}
+.brand-glow--nav .brand-glow__ring {
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  animation: none;
+  opacity: 0.55;
+}
+.brand-glow--nav .brand-glow__ring::before,
+.brand-glow--nav .brand-glow__ring::after { display: none; }
+.brand-glow--nav .brand-glow__floor,
+.brand-glow--nav .brand-glow__streaks,
+.brand-glow--nav .brand-glow__corner { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-glow__ring::before,
+  .brand-glow__ring::after {
+    animation: none;
+  }
+}
+
+
 /* ── Section backdrop (SpaceX ambient) ───────────────── */
 .section-backdrop {
   position: absolute;

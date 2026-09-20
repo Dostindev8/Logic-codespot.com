@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FACTP_URL } from '../../config/constants'
+import BrandGlowBackground from '../ui/BrandGlowBackground'
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -111,7 +112,7 @@ export default memo(function Navbar() {
           box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
         }
         .nav-glass {
-          position: absolute; inset: 0; pointer-events: none;
+          position: absolute; inset: 0; pointer-events: none; z-index: 0;
           transition: background 0.45s var(--ease-out-expo), backdrop-filter 0.45s var(--ease-out-expo), border-color 0.45s;
           background: rgba(6, 14, 30, 0.28);
           backdrop-filter: blur(14px) saturate(1.35);
@@ -340,6 +341,7 @@ export default memo(function Navbar() {
         }
       `}</style>
 
+      <BrandGlowBackground variant="nav" intensity={0.22} showRing showFloor={false} />
       <div aria-hidden="true" className={`nav-glass ${scrolled ? 'scrolled' : ''}`} />
 
       <div className={`container-xl flex items-center justify-between nav-inner${scrolled ? ' nav-inner--scrolled' : ''}`}>
