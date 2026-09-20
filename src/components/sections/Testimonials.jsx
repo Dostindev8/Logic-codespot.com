@@ -5,7 +5,7 @@ import SectionBackdrop from '../ui/SectionBackdrop'
 
 const SERVICE_TYPES = [
   'Sistema de Facturación Fiscal',
-  'Tienda Ecommerce',
+  'Tienda E-commerce',
   'Página Web Corporativa',
   'Software a Medida / CRM / ERP',
   'Consultoría Tecnológica',
