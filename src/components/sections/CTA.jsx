@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
+import { FACILITO_CONTENT } from "../../content/facilito";
 
 const FOUNDER_STATS = [
   { num: "2+", label: "Años fundando" },
@@ -21,8 +22,8 @@ const SKILLS = [
 const PROJECTIONS = [
   {
     icon: "🚀",
-    label: "FactP SaaS",
-    desc: "Facturación fiscal inteligente para RD",
+    label: FACILITO_CONTENT.founderMention.label,
+    desc: FACILITO_CONTENT.founderMention.description,
   },
   {
     icon: "🤖",

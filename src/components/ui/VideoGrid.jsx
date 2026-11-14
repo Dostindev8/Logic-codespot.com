@@ -73,6 +73,7 @@ export default function VideoGrid({ withProjects = false }) {
           background: transparent;
           display: block;
         }
+        .lcs-video-idle-link { color: inherit; text-decoration: none; }
         .lcs-video-idle:focus-visible {
           outline: 2px solid var(--accent-cyan, #22d3ee);
           outline-offset: -2px;
@@ -109,10 +110,32 @@ export default function VideoGrid({ withProjects = false }) {
           pointer-events: none;
         }
         .lcs-video-play svg { margin-left: 2px; }
+        .lcs-video-external {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1.15rem;
+          border: 1px solid rgba(255,255,255,0.28);
+          border-radius: 9999px;
+          color: #fff;
+          background: rgba(10,11,15,0.76);
+          font: 600 0.875rem var(--font-heading);
+          white-space: nowrap;
+          pointer-events: none;
+          transition: background 0.3s, transform 0.3s var(--ease-out-expo);
+        }
         @media (hover: hover) and (pointer: fine) {
           .lcs-video-idle:hover .lcs-video-play {
             transform: translate(-50%, -50%) scale(1.08);
             box-shadow: 0 10px 32px rgba(0,0,0,0.5), 0 0 32px rgba(34,211,238,0.35);
+          }
+          .lcs-video-idle-link:hover .lcs-video-external {
+            transform: translate(-50%, -50%) scale(1.05);
+            background: rgba(10,11,15,0.92);
           }
         }
         .lcs-video-chip {
@@ -148,7 +171,8 @@ export default function VideoGrid({ withProjects = false }) {
           line-height: 1.35;
         }
         @media (prefers-reduced-motion: reduce) {
-          .lcs-video-card, .lcs-video-card:hover, .lcs-video-idle:hover .lcs-video-play {
+          .lcs-video-card, .lcs-video-card:hover, .lcs-video-idle:hover .lcs-video-play,
+          .lcs-video-idle-link:hover .lcs-video-external {
             transform: none;
             transition: none;
           }
@@ -172,10 +196,10 @@ export default function VideoGrid({ withProjects = false }) {
             marginBottom: "0.75rem",
           }}
         >
-          Recorridos en <span className="gradient-text">video</span>
+          Proyectos en <span className="gradient-text">acción</span>
         </h2>
         <p className="section-desc" style={{ marginBottom: 0 }}>
-          Demos reales, fuera de las cards — toca play cuando quieras verlos.
+          Explora Facilito en vivo y reproduce los recorridos disponibles.
         </p>
       </div>
 
@@ -185,6 +209,7 @@ export default function VideoGrid({ withProjects = false }) {
             <VideoCard
               id={v.id}
               src={v.src}
+              href={v.href}
               poster={v.poster}
               title={v.title}
               label={v.label}

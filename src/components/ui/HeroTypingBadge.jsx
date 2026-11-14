@@ -12,9 +12,6 @@ const TYPE_MS = 58
 const DELETE_MS = 36
 const PAUSE_MS = 2800
 
-/**
- * Hero eyebrow pill with cycling typewriter — matches LCS cyan/green aesthetic.
- */
 export default memo(function HeroTypingBadge() {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [text, setText] = useState('')

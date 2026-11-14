@@ -12,6 +12,7 @@ import { WHATSAPP_HELLO } from "../../config/constants";
 import SectionBackdrop from "../ui/SectionBackdrop";
 import ProjectMedia from "../ui/ProjectMedia";
 import VideoGrid from "../ui/VideoGrid";
+import { FACILITO_CONTENT } from "../../content/facilito";
 
 const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
   encodeURIComponent("Hola 👋 me interesa información sobre sus servicios"),
@@ -22,14 +23,15 @@ const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
 
 const projects = [
   {
-    id: "factp",
-    img: "/newFactP.webp",
-    fallbackSrc: "/newFactP.jpeg",
+    id: "facilito",
+    img: "/images/facilito/facilito-hero.webp",
     cat: "Sistemas",
-    title: "FactP - Facturación Online",
-    desc: "Sistema en la nube 100% automatizado, cumple con los requisitos de la DGII. Escaneo de productos, nómina, inventario y más.",
-    color: "#22d3ee",
+    title: "Facilito — Gestión para tu negocio",
+    desc: "Ventas, inventario, facturación, clientes y reportes en una plataforma para administrar tu negocio desde la web o el celular.",
+    color: "#16a875",
     tall: true,
+    href: FACILITO_CONTENT.ctas.primary.href,
+    live: true,
   },
   {
     id: "vendelette",
@@ -64,13 +66,15 @@ const projects = [
     tall: true,
   },
   {
-    id: "factp-proveedores",
-    img: "/projects/nuevos/factp-proveedores-01.webp",
+    id: "facilito-inventario",
+    img: "/images/facilito/facilito-phone.webp",
     cat: "Dashboard",
-    title: "FactP — Proveedores",
-    desc: "Módulo de compras: gestión de proveedores, cuentas por pagar, importación Excel y saldos en tiempo real.",
-    color: "#22c55e",
+    title: "Facilito — Inventario",
+    desc: "Consulta las existencias de tu negocio desde el celular y mantén los productos organizados en un solo lugar.",
+    color: "#16a875",
     tall: false,
+    href: FACILITO_CONTENT.ctas.primary.href,
+    live: true,
   },
   {
     id: "vaping-chiller",
@@ -82,14 +86,15 @@ const projects = [
     tall: false,
   },
   {
-    id: "dgii-reportes",
-    img: "/image1.webp",
-    fallbackSrc: "/image1.jpeg",
-    cat: "Reportes DGII",
-    title: "Reportes DGII Automatizados",
-    desc: "Generación automática de reportes 606, 607 y 608 conforme a la DGII en segundos.",
-    color: "#06b6d4",
+    id: "facilito-facturacion",
+    img: "/images/facilito/facilito-phone.webp",
+    cat: "Sistemas",
+    title: "Facilito — Facturación",
+    desc: "Registra facturas y cobros en orden. La facturación electrónica (e-CF) ante la DGII aparece como próximamente en el sitio de Facilito.",
+    color: "#16a875",
     tall: false,
+    href: FACILITO_CONTENT.ctas.primary.href,
+    live: true,
   },
   {
     id: "movil",

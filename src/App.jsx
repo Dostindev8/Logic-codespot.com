@@ -5,7 +5,7 @@ import Hero from './components/sections/Hero'
 import Stats from './components/sections/Stats'
 import Services from './components/sections/Services'
 import Benefits from './components/sections/Benefits'
-import FactP from './components/sections/FactP'
+import Facilito from './components/sections/Facilito'
 import CEOSection from './components/sections/CTA'
 import Footer from './components/layout/Footer'
 import WhatsAppButton from './components/ui/WhatsAppButton'
@@ -109,7 +109,7 @@ function HomeShell({ softEnter = false }) {
             <Stats />
             <Services />
             <Benefits />
-            <FactP />
+            <Facilito />
             <Suspense fallback={null}>
               <Portfolio />
               <div className="section-divider" />
@@ -119,7 +119,7 @@ function HomeShell({ softEnter = false }) {
             <CEOSection />
           </main>
           <Footer />
-          <WhatsAppButton />
+          <WhatsAppButton hideWhenTargetVisible="facilito" />
         </div>
       </SmoothScrollProvider>
     </>

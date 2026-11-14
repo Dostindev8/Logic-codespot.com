@@ -2,12 +2,13 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Idle (poster + play) → Playing (native controls).
+ * Supports a linked site preview or a video poster that switches to native controls.
  * Video src mounts only after user intent — zero autoplay audio, low CLS via 16:9.
  */
 export default function VideoCard({
   id,
   src,
+  href,
   poster,
   title,
   label,
@@ -48,6 +49,44 @@ export default function VideoCard({
     [start],
   );
 
+  const idleContent = (
+    <>
+      <img
+        src={poster}
+        alt=""
+        className="lcs-video-poster"
+        loading="lazy"
+        decoding="async"
+        width={1280}
+        height={720}
+        onError={(e) => {
+          const el = e.currentTarget
+          if (el.dataset.fallback) return
+          el.dataset.fallback = "1"
+          el.src = /\.webp$/i.test(poster)
+            ? poster.replace(/\.webp$/i, /dashboard|Logiccoded|Vendelette/i.test(poster) ? ".png" : ".jpeg")
+            : poster
+        }}
+      />
+      <span className="lcs-video-scrim" aria-hidden="true" />
+      {href ? (
+        <span className="lcs-video-external" aria-hidden="true">
+          Visitar sitio
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6h-2v6H5V5z" />
+          </svg>
+        </span>
+      ) : (
+        <span className="lcs-video-play" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72L19 12 8 5.14z" />
+          </svg>
+        </span>
+      )}
+      {label && <span className="lcs-video-chip">{label}</span>}
+    </>
+  );
+
   const tryPlay = useCallback(() => {
     videoRef.current?.play().catch(() => {});
   }, []);
@@ -65,7 +104,17 @@ export default function VideoCard({
       }}
     >
       <div className="lcs-video-frame">
-        {!playing ? (
+        {!playing && href ? (
+          <a
+            className="lcs-video-idle lcs-video-idle-link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visitar ${title} (se abre en una pestaña nueva)`}
+          >
+            {idleContent}
+          </a>
+        ) : !playing ? (
           <button
             type="button"
             className="lcs-video-idle"
@@ -73,30 +122,7 @@ export default function VideoCard({
             onKeyDown={onKeyDown}
             aria-label={`Reproducir video: ${title}`}
           >
-            <img
-              src={poster}
-              alt=""
-              className="lcs-video-poster"
-              loading="lazy"
-              decoding="async"
-              width={1280}
-              height={720}
-              onError={(e) => {
-                const el = e.currentTarget
-                if (el.dataset.fallback) return
-                el.dataset.fallback = "1"
-                el.src = /\.webp$/i.test(poster)
-                  ? poster.replace(/\.webp$/i, /dashboard|Logiccoded|Vendelette/i.test(poster) ? ".png" : ".jpeg")
-                  : poster
-              }}
-            />
-            <span className="lcs-video-scrim" aria-hidden="true" />
-            <span className="lcs-video-play" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5.14v13.72L19 12 8 5.14z" />
-              </svg>
-            </span>
-            {label && <span className="lcs-video-chip">{label}</span>}
+            {idleContent}
           </button>
         ) : (
           <video

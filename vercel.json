@@ -2,8 +2,12 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/factp", "destination": "/#facilito", "permanent": true },
+    { "source": "/factp/:path*", "destination": "/#facilito", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/((?!assets/|Videos/|img/|projects/).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|Videos/|img/|images/|projects/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

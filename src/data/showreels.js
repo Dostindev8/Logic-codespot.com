@@ -1,11 +1,13 @@
-/** Local showreels — public MP4s only (media-src 'self'). ~2MB each. */
+import { FACILITO_CONTENT } from "../content/facilito.js";
+
+/** Project previews: public MP4s or an external live-site link. */
 export const SHOWREELS = [
   {
-    id: "vid-factp",
-    src: "/Videos/FactP.mp4",
-    poster: "/newFactP.webp",
-    title: "FactP — Recorrido del sistema",
-    label: "FactP",
+    id: "site-facilito",
+    href: FACILITO_CONTENT.ctas.primary.href,
+    poster: "/images/facilito/facilito-hero.webp",
+    title: "Facilito — Visita el sitio",
+    label: "Sitio web",
   },
   {
     id: "vid-tienda",

@@ -1,9 +1,26 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { WHATSAPP_HELLO } from '../../config/constants'
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ hideWhenTargetVisible }) {
   const [tooltip, setTooltip] = useState(false)
+  const [targetVisible, setTargetVisible] = useState(false)
+
+  useEffect(() => {
+    if (!hideWhenTargetVisible || !('IntersectionObserver' in window)) return
+
+    const target = document.getElementById(hideWhenTargetVisible)
+    if (!target) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setTargetVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    )
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [hideWhenTargetVisible])
+
+  if (targetVisible) return null
 
   return (
     <div

@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback, useRef, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FACTP_URL } from '../../config/constants'
+import { FACILITO_CONTENT } from '../../content/facilito'
 import BrandGlowBackground from '../ui/BrandGlowBackground'
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
-  { label: 'FactP', href: '#factp' },
+  { label: 'Facilito', href: '#facilito' },
   { label: 'Portafolio', href: '#portafolio' },
   { label: 'Cotizar', href: '#cotizar' },
   { label: 'Fundador', href: '#contacto' },
@@ -259,7 +259,7 @@ export default memo(function Navbar() {
         }
         .mobile-panel__logo-wrap { perspective: 400px; flex-shrink: 0; }
         .mobile-panel__logo {
-          width: 44px; height: 44px; object-fit: contain; display: block;
+          width: 50px; height: 50px; object-fit: contain; display: block;
           filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.5)) drop-shadow(0 0 24px rgba(30, 64, 175, 0.4));
         }
         .mobile-panel__brand-text { line-height: 1.2; min-width: 0; }
@@ -360,7 +360,7 @@ export default memo(function Navbar() {
               onAnimationEnd={() => logoRef.current?.classList.remove('logo-flip-anim')}
               width={164} height={164}
               style={{
-                width: 'clamp(48px, 8vw, 62px)', height: 'clamp(48px, 8vw, 62px)',
+                width: 'clamp(52px, 8vw, 68px)', height: 'clamp(52px, 8vw, 68px)',
                 objectFit: 'contain',
                 imageRendering: '-webkit-optimize-contrast',
                 filter: 'drop-shadow(0 0 16px rgba(34,197,94,0.60)) drop-shadow(0 0 32px rgba(30,64,175,0.50)) contrast(1.08) saturate(1.15) brightness(1.04)',
@@ -393,7 +393,9 @@ export default memo(function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden lg:block relative shrink-0" style={{ padding: 2, borderRadius: 9999 }}>
           <span className="nb-border" aria-hidden="true" />
-          <a href={FACTP_URL} target="_blank" rel="noopener noreferrer" className="nb-inner">Facturar Ahora</a>
+          <a href={FACILITO_CONTENT.ctas.primary.href} target="_blank" rel="noopener noreferrer" className="nb-inner">
+            {FACILITO_CONTENT.ctas.primary.label}
+          </a>
         </div>
 
         {/* Hamburger */}
@@ -450,8 +452,8 @@ export default memo(function Navbar() {
                       src="/LCS.png"
                       alt=""
                       aria-hidden="true"
-                      width={88}
-                      height={88}
+                      width={100}
+                      height={100}
                       className="mobile-panel__logo"
                       onAnimationEnd={() => mobileLogoRef.current?.classList.remove('logo-flip-anim')}
                     />
@@ -497,7 +499,7 @@ export default memo(function Navbar() {
 
               <footer className="mobile-panel__footer">
                 <motion.a
-                  href={FACTP_URL}
+                  href={FACILITO_CONTENT.ctas.primary.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
@@ -507,7 +509,7 @@ export default memo(function Navbar() {
                   transition={{ delay: 0.35, duration: 0.3, ease: 'easeOut' }}
                 >
                   <span aria-hidden="true" style={{ fontSize: '1rem' }}>⚡</span>
-                  Facturar Ahora
+                  {FACILITO_CONTENT.ctas.primary.label}
                 </motion.a>
               </footer>
             </motion.div>

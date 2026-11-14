@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { EMAIL, WHATSAPP_HELLO, INSTAGRAM_URL, LINKEDIN_URL } from '../../config/constants'
+import { FACILITO_CONTENT } from '../../content/facilito'
 import BrandGlowBackground from '../ui/BrandGlowBackground'
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -30,7 +31,7 @@ function useTypewriter(text, speed = 68, startDelay = 1400) {
 ───────────────────────────────────────────────────────────────────────── */
 const services = ['Facturación Electrónica', 'Tiendas E-commerce', 'Páginas Web', 'Software a Medida']
 const company  = [
-  { label: 'FactP',       href: '#factp'       },
+  { label: FACILITO_CONTENT.name, href: '#facilito' },
   { label: 'Portafolio',  href: '#portafolio'  },
   { label: 'Cotizar',    href: '#cotizar'    },
   { label: 'Fundador',   href: '#contacto'    },
