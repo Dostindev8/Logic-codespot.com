@@ -1,7 +1,14 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { EMAIL, WHATSAPP_HELLO, INSTAGRAM_URL, LINKEDIN_URL } from '../../config/constants'
-import { FACILITO_CONTENT } from '../../content/facilito'
+import {
+  SITE,
+  EMAIL,
+  FOOTER_COPY,
+  WA,
+  SOCIALS,
+  SERVICE_SUBLINKS,
+  COMPANY_LINKS,
+} from '../../config/site'
 import BrandGlowBackground from '../ui/BrandGlowBackground'
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -26,30 +33,41 @@ function useTypewriter(text, speed = 68, startDelay = 1400) {
   return { displayed, showCursor: !finished }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   STATIC DATA
-───────────────────────────────────────────────────────────────────────── */
-const services = ['Facturación Electrónica', 'Tiendas E-commerce', 'Páginas Web', 'Software a Medida']
-const company  = [
-  { label: FACILITO_CONTENT.name, href: '#facilito' },
-  { label: 'Portafolio',  href: '#portafolio'  },
-  { label: 'Cotizar',    href: '#cotizar'    },
-  { label: 'Fundador',   href: '#contacto'    },
-]
-const socials = [
-  { label: 'Instagram', href: INSTAGRAM_URL, icon: (
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-  )},
-  { label: 'LinkedIn', href: LINKEDIN_URL, icon: (
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-  )},
-  { label: 'WhatsApp', href: WHATSAPP_HELLO, icon: (
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-  )},
-  { label: 'Email', href: `mailto:${EMAIL}`, icon: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-  )},
-]
+function SocialIcon({ id }) {
+  const common = { viewBox: '0 0 24 24', 'aria-hidden': true }
+  switch (id) {
+    case 'instagram':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+      )
+    case 'linkedin':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg>
+      )
+    case 'github':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.111.82-.261.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.754-1.335-1.754-1.087-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.807 1.304 3.492.997.108-.776.418-1.305.762-1.604-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.479 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .319.216.694.825.576C20.565 21.792 24 17.297 24 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+      )
+    case 'youtube':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M23.498 6.186a2.999 2.999 0 00-2.112-2.122C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.386.564A2.999 2.999 0 00.502 6.186 31.14 31.14 0 000 12a31.14 31.14 0 00.502 5.814 2.999 2.999 0 002.112 2.122C4.5 20.5 12 20.5 12 20.5s7.5 0 9.386-.564a2.999 2.999 0 002.112-2.122A31.14 31.14 0 0024 12a31.14 31.14 0 00-.502-5.814zM9.75 15.02V8.98L15.818 12 9.75 15.02z" />
+        </svg>
+      )
+    default:
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      )
+  }
+}
 
 /* ─────────────────────────────────────────────────────────────────────────
    FRAMER VARIANTS
@@ -191,6 +209,61 @@ const STYLES = `
 
   /* ── Footer gap override ── */
   .footer-grid { gap: clamp(1.5rem, 3vw, 2.5rem) !important; }
+
+  .footer-brand-tagline {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(34, 211, 238, 0.85);
+    margin-top: 2px;
+  }
+  .footer-svc a {
+    color: #22d3ee !important;
+  }
+  .footer-svc a:hover {
+    color: #67e8f9 !important;
+  }
+  .socials button.social-disabled {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.35);
+    cursor: not-allowed;
+    padding: 0;
+  }
+  .footer-cta-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+    transition: filter 0.25s, transform 0.25s;
+  }
+  .footer-cta-demo:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .footer-bottom-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    width: 100%;
+  }
+  .footer-bottom-split { opacity: 0.35; user-select: none; }
 
   /* ── City labels — responsive, no overlap ── */
   .globe-city-label {
@@ -465,7 +538,7 @@ function RdBadge() {
    FOOTER
 ───────────────────────────────────────────────────────────────────────── */
 export default function Footer() {
-  const year = new Date().getFullYear()
+  const year = typeof SITE.year === 'function' ? SITE.year() : new Date().getFullYear()
   const [logoAnimating, setLogoAnimating] = useState(false)
   const [welcome,  setWelcome]  = useState(false)
   const [wText,    setWText]    = useState('')
@@ -526,7 +599,8 @@ export default function Footer() {
                 }}
               />
               <div style={{ lineHeight: 1.2 }}>
-                <h2 style={{ margin: 0 }}>Logic Code Spot</h2>
+                <h2 style={{ margin: 0 }}>{SITE.name}</h2>
+                <p className="footer-brand-tagline">Software Solutions</p>
                 {welcome && (
                   <span style={{ fontSize: '0.7rem', letterSpacing: '0.1em', background: 'linear-gradient(90deg,#3b82f6,#22c55e)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 600, display: 'block' }}>
                     {wText}<span style={{ opacity: 0.7, WebkitTextFillColor: '#22c55e' }}>▌</span>
@@ -534,39 +608,71 @@ export default function Footer() {
                 )}
               </div>
             </div>
-            <p>
-              Transformamos ideas en software moderno, escalable y optimizado
-              para empresas en República Dominicana.
-            </p>
+            <p>{FOOTER_COPY.mission}</p>
             <a href={`mailto:${EMAIL}`} className="email-pill" aria-label={`Enviar email a ${EMAIL}`}>
               <span aria-hidden="true" />{EMAIL}
             </a>
             <nav className="socials" aria-label="Redes sociales">
-              {socials.map(({ href, label, icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                  {icon}
-                </a>
-              ))}
+              {SOCIALS.map(({ id, label, href }) =>
+                href ? (
+                  <a
+                    key={id}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                  >
+                    <SocialIcon id={id} />
+                  </a>
+                ) : (
+                  <button
+                    key={id}
+                    type="button"
+                    className="social-disabled"
+                    disabled
+                    aria-disabled="true"
+                    title="Por confirmar"
+                    aria-label={`${label} — por confirmar`}
+                  >
+                    <SocialIcon id={id} />
+                  </button>
+                ),
+              )}
             </nav>
-            <RdBadge />
           </motion.div>
 
           {/* ── Servicios ──────────────────────────────────────────── */}
-          <motion.div variants={itemV} className="footer-links">
+          <motion.div variants={itemV} className="footer-links footer-svc">
             <h4>Servicios</h4>
-            {services.map(s => <a key={s} href="#servicios">{s}</a>)}
+            {SERVICE_SUBLINKS.map((s) => (
+              <a key={s.label} href={s.href}>
+                {s.label}
+              </a>
+            ))}
           </motion.div>
 
           {/* ── Empresa ────────────────────────────────────────────── */}
           <motion.div variants={itemV} className="footer-links">
             <h4>Empresa</h4>
-            {company.map(c => <a key={c.label} href={c.href}>{c.label}</a>)}
+            {COMPANY_LINKS.map((c) => (
+              <a key={c.label} href={c.href}>
+                {c.label}
+              </a>
+            ))}
           </motion.div>
 
           {/* ── Globe CTA ──────────────────────────────────────────── */}
           <motion.div variants={itemV} className="footer-cta glass-card noise globe-cta-cell">
-            <h4>¿Listo para escalar?</h4>
-            <p>Agenda una demo gratuita y transforma tu negocio hoy.</p>
+            <h4>{FOOTER_COPY.ctaTitle}</h4>
+            <p>{FOOTER_COPY.ctaBody}</p>
+            <a
+              href={WA.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-cta-demo"
+            >
+              {FOOTER_COPY.ctaButton}
+            </a>
             <MapDR />
           </motion.div>
 
@@ -574,8 +680,16 @@ export default function Footer() {
 
         {/* ── Bottom ─────────────────────────────────────────────── */}
         <div className="footer-bottom">
-          <span>© {year} Logic Code Spot — Todos los derechos reservados</span>
-          <span style={{ display: 'flex', alignItems: 'center', fontStyle: 'italic', opacity: 0.72 }}>
+          <div className="footer-bottom-meta">
+            <span>🇩🇴 REPÚBLICA DOMINICANA</span>
+            <span className="footer-bottom-split" aria-hidden="true">|</span>
+            <span>Datos Seguros</span>
+            <span className="footer-bottom-split" aria-hidden="true">|</span>
+            <span>
+              © {year} {SITE.name} — Todos los derechos reservados
+            </span>
+          </div>
+          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontStyle: 'italic', opacity: 0.72 }}>
             {displayed}
             {showCursor && <span className="tw-cursor" aria-hidden="true" />}
           </span>

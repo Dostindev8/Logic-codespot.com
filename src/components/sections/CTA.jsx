@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
+import { FOUNDER } from "../../config/site";
 import { FACILITO_CONTENT } from "../../content/facilito";
 
 const FOUNDER_STATS = [
@@ -149,7 +150,7 @@ function HoloCard() {
         }
         .holo-avatar img {
           width:100%; height:100%;
-          object-fit:cover; object-position:center 12%;
+          object-fit:cover; object-position:center top;
           border-radius:50%; display:block;
           pointer-events:none;
         }
@@ -225,8 +226,12 @@ function HoloCard() {
                 <div className="holo-avatar">
                   {!photoErr ? (
                     <img
-                      src="/dostin.jpeg"
-                      alt="Dostin Santana — CEO & Founder"
+                      src={FOUNDER.photo}
+                      alt={FOUNDER.alt}
+                      width={92}
+                      height={92}
+                      loading="lazy"
+                      decoding="async"
                       onError={() => setPhotoErr(true)}
                       draggable={false}
                     />
@@ -289,7 +294,7 @@ export default function CEOSection() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center center;
+          object-position: center top;
           display: block;
         }
         .ceo-photo-scrim {
@@ -305,13 +310,19 @@ export default function CEOSection() {
           gap: 3.5rem;
           align-items: center;
         }
-        @media (min-width: 900px) {
+        @media (min-width: 1024px) {
           .ceo-inner { grid-template-columns: 1.05fr 0.95fr; gap: 4.5rem; }
         }
-        .ceo-left { order: 1; }
-        .ceo-right { order: 2; display: flex; align-items: center; justify-content: center; }
-        @media (min-width: 900px) {
-          .ceo-left, .ceo-right { order: unset; }
+        .ceo-left { order: 2; }
+        .ceo-right {
+          order: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        @media (min-width: 1024px) {
+          .ceo-left { order: 1; }
+          .ceo-right { order: 2; }
         }
         .ceo-tag {
           display: inline-flex;
@@ -425,10 +436,10 @@ export default function CEOSection() {
       <section id="contacto" className="ceo-section" aria-label="CEO y Fundador">
         <div className="ceo-photo-bg" aria-hidden="true">
           <img
-            src="/img/founder-desk.jpg"
+            src={FOUNDER.photo}
             alt=""
-            width={1920}
-            height={1080}
+            width={1200}
+            height={1500}
             loading="lazy"
             decoding="async"
           />

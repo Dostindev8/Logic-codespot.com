@@ -30,6 +30,12 @@
   --c-dark: #060e1e;
   --c-surface: #0a1628;
   --c-blue: #3b82f6;
+  --c-cyan: #22d3ee;
+  --c-cyan-glow: rgba(34, 211, 238, 0.45);
+  --z-nav: 50;
+  --z-sidebar: 60;
+  --z-fab: 45;
+  --header-h: 5rem;
   --c-orange: #f97316;
   --c-amber: #f59e0b;
 
@@ -92,13 +98,13 @@
 html {
   /* Lenis handles smooth scroll — native smooth causes double-smoothing lag */
   scroll-behavior: auto;
-  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--header-h, 5rem) + env(safe-area-inset-top, 0px));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 @media (min-width: 1024px) {
   html {
-    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-top: calc(var(--header-h, 5.5rem) + env(safe-area-inset-top, 0px));
   }
 }
 body {
