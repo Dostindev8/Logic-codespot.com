@@ -8,25 +8,18 @@ import {
   useTransform,
 } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import { WHATSAPP_HELLO } from "../../config/constants";
+import { WA } from "../../config/site";
 import SectionBackdrop from "../ui/SectionBackdrop";
 import ProjectMedia from "../ui/ProjectMedia";
 import VideoGrid from "../ui/VideoGrid";
 import { FACILITO_CONTENT } from "../../content/facilito";
-
-const WA_PORTFOLIO = WHATSAPP_HELLO.replace(
-  encodeURIComponent("Hola 👋 me interesa información sobre sus servicios"),
-  encodeURIComponent(
-    "Hola 👋 vi su portafolio y me gustaría algo similar para mi negocio.",
-  ),
-);
 
 const projects = [
   {
     id: "facilito",
     img: "/images/facilito/facilito-hero.webp",
     cat: "Sistemas",
-    title: "Facilito — Gestión para tu negocio",
+    title: "Facilito – Gestión para tu negocio",
     desc: "Ventas, inventario, facturación, clientes y reportes en una plataforma para administrar tu negocio desde la web o el celular.",
     color: "#16a875",
     tall: true,
@@ -37,8 +30,8 @@ const projects = [
     id: "vendelette",
     img: "/Vendelette2.webp",
     fallbackSrc: "/VendoraRD.webp",
-    cat: "Sistemas",
-    title: "Vendelette - E-commerce",
+    cat: "Dashboard",
+    title: "Vendelette – E-commerce",
     desc: "Tu negocio en línea en minutos. Plataforma de tiendas virtuales con integración nativa a WhatsApp y pagos seguros.",
     color: "#7c5cff",
     tall: true,
@@ -49,11 +42,13 @@ const projects = [
     id: "cobranza",
     img: "/Cobranza.webp",
     fallbackSrc: "/Cobranza.jpeg",
-    cat: "Sistemas",
+    cat: "Fintech",
     title: "Cobranza App",
     desc: "Convierte la cobranza en resultados. Segmentación inteligente, seguimiento multicanal y recuperación automatizada 24/7.",
     color: "#10b981",
     tall: true,
+    live: true,
+    noLink: true,
   },
   {
     id: "dashboard",
@@ -166,7 +161,12 @@ const projects = [
 
 const CATS = [
   "Todos",
-  ...new Set(projects.map((p) => p.cat).filter((c) => c !== "Web")),
+  "Sistemas",
+  "Dashboard",
+  "Móvil",
+  "Juegos",
+  "Fintech",
+  "Fitness",
   "Videos",
 ];
 
@@ -235,7 +235,7 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
             animate={reduceMotion ? undefined : { opacity: [1, 0.72, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           >
-            Live
+            En Vivo
           </motion.span>
         )}
         <div className="pf-img-fade" />
@@ -278,24 +278,26 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
           </a>
         )}
       </div>
-      <a
-        href={p.href || WA_PORTFOLIO}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pf-overlay"
-        aria-label={p.href ? `Visitar ${p.title}` : `Consultar sobre ${p.title}`}
-      >
-        <span className="pf-overlay-btn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            {p.href ? (
-              <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6h-2v6H5V5z" />
-            ) : (
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
-            )}
-          </svg>
-          {p.href ? "Visitar sitio" : "Quiero algo similar"}
-        </span>
-      </a>
+      {!p.noLink && (
+        <a
+          href={p.href || WA.portfolio}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pf-overlay"
+          aria-label={p.href ? `Visitar ${p.title}` : `Consultar sobre ${p.title}`}
+        >
+          <span className="pf-overlay-btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              {p.href ? (
+                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6h-2v6H5V5z" />
+              ) : (
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+              )}
+            </svg>
+            {p.href ? "Visitar sitio" : "Quiero algo similar"}
+          </span>
+        </a>
+      )}
       </motion.div>
     </motion.article>
   );
@@ -366,8 +368,10 @@ export default function Portfolio() {
         .pf-filters {
           display: flex; flex-wrap: nowrap; justify-content: flex-start;
           gap: 0.55rem; overflow-x: auto; -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x mandatory;
           scrollbar-width: none; padding: 0.15rem 0.25rem 0.35rem;
         }
+        .pf-filter-btn { scroll-snap-align: center; }
         .pf-filters::-webkit-scrollbar { display: none; }
         @media (min-width: 768px) {
           .pf-filters { flex-wrap: wrap; justify-content: center; overflow: visible; }
@@ -489,6 +493,15 @@ export default function Portfolio() {
           .pf-desc { font-size: 0.875rem; }
           .pf-filters-wrap { margin-bottom: 1.75rem; top: 3.85rem; }
         }
+        .pf-empty {
+          grid-column: 1 / -1;
+          text-align: center;
+          padding: 3rem 1.5rem;
+          border-radius: 20px;
+          border: 1px dashed var(--border-subtle);
+          color: var(--text-muted);
+          font-size: 1rem;
+        }
       `}</style>
 
       <div className="container-xl relative z-10">
@@ -516,6 +529,7 @@ export default function Portfolio() {
                 type="button"
                 role="tab"
                 aria-selected={filter === cat}
+                aria-pressed={filter === cat}
                 onClick={(e) => selectFilter(cat, e.currentTarget)}
                 className={`pf-filter-btn ${filter === cat ? "active" : ""}`}
               >
@@ -536,15 +550,21 @@ export default function Portfolio() {
         {showProjects && (
           <div className="pf-masonry">
             <AnimatePresence mode="popLayout">
-              {filtered.map((p, i) => (
-                <ProjectCard
-                  key={p.id}
-                  p={p}
-                  i={i}
-                  filter={filter}
-                  reduceMotion={reduceMotion}
-                />
-              ))}
+              {filtered.length > 0 ? (
+                filtered.map((p, i) => (
+                  <ProjectCard
+                    key={p.id}
+                    p={p}
+                    i={i}
+                    filter={filter}
+                    reduceMotion={reduceMotion}
+                  />
+                ))
+              ) : (
+                <p className="pf-empty" role="status">
+                  Pronto: más proyectos en esta categoría
+                </p>
+              )}
             </AnimatePresence>
           </div>
         )}
