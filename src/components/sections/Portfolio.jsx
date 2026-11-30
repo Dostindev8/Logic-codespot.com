@@ -13,6 +13,17 @@ import SectionBackdrop from "../ui/SectionBackdrop";
 import ProjectMedia from "../ui/ProjectMedia";
 import VideoGrid from "../ui/VideoGrid";
 import { FACILITO_CONTENT } from "../../content/facilito";
+import {
+  FiSettings,
+  FiBarChart2,
+  FiSmartphone,
+  FiCreditCard,
+  FiPlayCircle,
+  FiArrowRight,
+} from "react-icons/fi";
+import { HiSquares2X2, HiOutlineBuildingStorefront } from "react-icons/hi2";
+import { IoGameControllerOutline } from "react-icons/io5";
+import { LuDumbbell } from "react-icons/lu";
 
 const projects = [
   {
@@ -48,7 +59,6 @@ const projects = [
     color: "#10b981",
     tall: true,
     live: true,
-    noLink: true,
   },
   {
     id: "dashboard",
@@ -160,15 +170,24 @@ const projects = [
 ];
 
 const CATS = [
-  "Todos",
-  "Sistemas",
-  "Dashboard",
-  "Móvil",
-  "Juegos",
-  "Fintech",
-  "Fitness",
-  "Videos",
+  { id: "Todos", Icon: HiSquares2X2 },
+  { id: "Sistemas", Icon: FiSettings },
+  { id: "Dashboard", Icon: FiBarChart2 },
+  { id: "Móvil", Icon: FiSmartphone },
+  { id: "Juegos", Icon: IoGameControllerOutline },
+  { id: "Fintech", Icon: FiCreditCard },
+  { id: "Fitness", Icon: LuDumbbell },
+  { id: "Videos", Icon: FiPlayCircle },
 ];
+
+const CAT_STYLE = {
+  Sistemas: { color: "#22c55e", Icon: HiOutlineBuildingStorefront },
+  Dashboard: { color: "#3b82f6", Icon: FiBarChart2 },
+  Fintech: { color: "#22c55e", Icon: FiCreditCard },
+  Móvil: { color: "#38bdf8", Icon: FiSmartphone },
+  Juegos: { color: "#f43f5e", Icon: IoGameControllerOutline },
+  Fitness: { color: "#22d3ee", Icon: LuDumbbell },
+};
 
 const springSoft = { type: "spring", stiffness: 280, damping: 28 };
 const easeOutExpo = [0.16, 1, 0.3, 1];
@@ -179,8 +198,8 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 180, damping: 22, mass: 0.4 });
   const sy = useSpring(py, { stiffness: 180, damping: 22, mass: 0.4 });
-  const rotateX = useTransform(sy, [-0.5, 0.5], [7, -7]);
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-9, 9]);
+  const rotateX = useTransform(sy, [-0.5, 0.5], [3, -3]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-4, 4]);
 
   const onMove = useCallback(
     (e) => {
@@ -197,6 +216,9 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
     px.set(0);
     py.set(0);
   }, [px, py]);
+
+  const cat = CAT_STYLE[p.cat] ?? { color: p.color, Icon: FiSettings };
+  const CatIcon = cat.Icon;
 
   return (
     <motion.article
@@ -230,74 +252,39 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
           fallbackSrc={p.fallbackSrc}
         />
         {p.live && (
-          <motion.span
-            className="pf-live-badge"
-            animate={reduceMotion ? undefined : { opacity: [1, 0.72, 1] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <span className="pf-live-badge">
+            <span className="pf-live-dot" aria-hidden="true" />
             En Vivo
-          </motion.span>
+          </span>
         )}
-        <div className="pf-img-fade" />
       </div>
       <div className="pf-body">
-        <span
-          className="pf-cat"
-          style={{
-            color: p.color,
-            background: `${p.color}15`,
-            border: `1px solid ${p.color}22`,
-          }}
-        >
-          {p.cat}
-        </span>
-        <h3 className="pf-title">
-          {p.href ? (
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "inherit", textDecoration: "none" }}
-            >
-              {p.title}
-            </a>
-          ) : (
-            p.title
-          )}
-        </h3>
-        <p className="pf-desc">{p.desc}</p>
-        {p.href && (
+        <div className="pf-head">
+          <span
+            className="pf-tile"
+            aria-hidden="true"
+            style={{ "--cat": cat.color }}
+          >
+            <CatIcon size={24} />
+          </span>
+          <div className="pf-head-text">
+            <span className="pf-cat" style={{ "--cat": cat.color }}>
+              {p.cat}
+            </span>
+            <h3 className="pf-title">{p.title}</h3>
+          </div>
           <a
-            href={p.href}
+            href={p.href || WA.portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className="pf-inline-link"
-            style={{ color: p.color }}
+            className="pf-arrow"
+            aria-label={p.href ? `Visitar ${p.title}` : `Quiero algo similar a ${p.title} — WhatsApp`}
           >
-            Ver proyecto →
+            <FiArrowRight size={20} aria-hidden="true" />
           </a>
-        )}
+        </div>
+        <p className="pf-desc">{p.desc}</p>
       </div>
-      {!p.noLink && (
-        <a
-          href={p.href || WA.portfolio}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pf-overlay"
-          aria-label={p.href ? `Visitar ${p.title}` : `Consultar sobre ${p.title}`}
-        >
-          <span className="pf-overlay-btn">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              {p.href ? (
-                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6h-2v6H5V5z" />
-              ) : (
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.61l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
-              )}
-            </svg>
-            {p.href ? "Visitar sitio" : "Quiero algo similar"}
-          </span>
-        </a>
-      )}
       </motion.div>
     </motion.article>
   );
@@ -377,44 +364,51 @@ export default function Portfolio() {
           .pf-filters { flex-wrap: wrap; justify-content: center; overflow: visible; }
         }
         .pf-filter-btn {
-          position: relative; padding: 0.48rem 1.2rem; border-radius: 9999px;
-          border: 1px solid var(--border-subtle); background: transparent;
-          color: var(--text-secondary); font-size: 0.8125rem; font-weight: 600;
+          position: relative; display: inline-flex; align-items: center; gap: .5rem;
+          min-height: 44px; padding: 0 1.15rem; border-radius: 9999px;
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          background: rgba(15, 23, 42, 0.55);
+          backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+          color: rgba(226, 232, 240, 0.82); font-size: 0.84rem; font-weight: 600;
           flex-shrink: 0; white-space: nowrap; cursor: pointer;
           font-family: var(--font-heading);
-          transition: color 0.25s, border-color 0.25s;
+          transition: color 0.25s, border-color 0.25s, box-shadow .25s;
         }
-        .pf-filter-btn:hover { color: var(--text-primary); border-color: var(--border-glow); }
-        .pf-filter-btn.active { color: var(--text-primary); border-color: transparent; }
+        .pf-filter-btn:hover { color: #fff; border-color: rgba(96,165,250,0.55); }
+        .pf-filter-btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+        .pf-filter-btn.active { color: #fff; border-color: transparent; }
         .pf-filter-pill {
           position: absolute; inset: 0; border-radius: 9999px; z-index: 0;
-          background: var(--gradient-surface);
-          border: 1px solid var(--border-glow);
-          box-shadow: 0 0 22px var(--border-glow);
+          background: linear-gradient(180deg, rgba(37, 99, 235, 0.45), rgba(30, 64, 175, 0.35));
+          border: 1px solid rgba(96, 165, 250, 0.85);
+          box-shadow: 0 0 22px rgba(59, 130, 246, 0.55), inset 0 1px 0 rgba(255,255,255,0.15);
         }
-        .pf-filter-label { position: relative; z-index: 1; }
+        .pf-filter-label, .pf-filter-icon { position: relative; z-index: 1; display: inline-flex; }
         .pf-masonry {
-          display: grid; grid-template-columns: 1fr; gap: 2rem;
+          display: grid; grid-template-columns: 1fr; gap: 1.5rem;
         }
         @media (min-width: 768px) { .pf-masonry { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1280px) { .pf-masonry { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .pf-masonry { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
         .pf-card {
-          position: relative; border-radius: 20px;
+          position: relative; border-radius: 22px;
           background: transparent; border: none;
           text-decoration: none; color: inherit;
         }
         .pf-card-tilt {
-          position: relative; border-radius: 20px; overflow: hidden;
-          background: var(--bg-surface); border: 1px solid var(--border-subtle);
+          position: relative; border-radius: 22px; overflow: hidden;
+          background: linear-gradient(180deg, rgba(15, 30, 60, 0.75), rgba(8, 16, 34, 0.9));
+          border: 1px solid rgba(59, 130, 246, 0.35);
+          box-shadow: 0 0 0 1px rgba(34,211,238,0.06), 0 18px 50px rgba(0,0,0,0.45), 0 0 26px rgba(59,130,246,0.12);
           display: flex; flex-direction: column; height: 100%;
           transform-style: preserve-3d;
+          transition: border-color .3s, box-shadow .3s;
         }
         @media (hover: hover) and (pointer: fine) {
           .pf-card:hover .pf-card-tilt {
-            border-color: var(--border-glow);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px var(--border-glow);
+            border-color: rgba(34, 211, 238, 0.7);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 36px rgba(34, 211, 238, 0.28);
           }
-          .pf-card:hover .pf-media img { transform: scale(1.04); }
+          .pf-card:hover .pf-media img { transform: scale(1.03); }
         }
         @media (prefers-reduced-motion: reduce) {
           .pf-card, .pf-card-tilt { transform: none !important; }
@@ -422,14 +416,15 @@ export default function Portfolio() {
         }
         .pf-img-wrap {
           position: relative; width: 100%;
-          min-height: clamp(220px, 42vw, 320px);
-          height: clamp(260px, 48vw, 440px);
+          aspect-ratio: 16 / 11;
           display: flex; align-items: center; justify-content: center;
           overflow: hidden; flex-shrink: 0;
-          background: var(--gradient-surface), var(--bg-void);
+          background:
+            radial-gradient(70% 60% at 50% 100%, rgba(59,130,246,0.28), transparent 70%),
+            linear-gradient(180deg, rgba(6,14,30,0.9), rgba(10,24,52,0.9));
+          border-bottom: 1px solid rgba(59,130,246,0.25);
           padding: 0.75rem;
         }
-        .pf-card.tall .pf-img-wrap { height: clamp(280px, 52vw, 440px); }
         .pf-media {
           position: relative; width: 100%; height: 100%;
           display: flex; align-items: center; justify-content: center;
@@ -441,57 +436,88 @@ export default function Portfolio() {
           transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .pf-live-badge {
-          position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;
-          font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-          color: var(--accent-cyan); background: rgba(10,11,15,0.82);
-          border: 1px solid rgba(34,211,238,0.45);
-          padding: 0.28rem 0.55rem; border-radius: 9999px;
+          position: absolute; top: 0.85rem; right: 0.85rem; z-index: 2;
+          display: inline-flex; align-items: center; gap: .4rem;
+          font-size: 0.72rem; font-weight: 700;
+          color: #4ade80; background: rgba(5, 20, 14, 0.85);
+          border: 1px solid rgba(34,197,94,0.55);
+          box-shadow: 0 0 12px rgba(34,197,94,0.3);
+          padding: 0.3rem 0.7rem; border-radius: 9999px;
           font-family: var(--font-heading);
         }
-        .pf-img-fade {
-          position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
-          background: linear-gradient(transparent, var(--bg-surface)); pointer-events: none; z-index: 1;
-          opacity: 0.65;
+        .pf-live-dot {
+          width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+          box-shadow: 0 0 8px #22c55e; animation: pfPulse 2s ease-in-out infinite;
         }
-        .pf-body { padding: 2rem 2.25rem 2.5rem; position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+        @keyframes pfPulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+        @media (prefers-reduced-motion: reduce) { .pf-live-dot { animation: none; } }
+        .pf-body { padding: 1.35rem 1.4rem 1.6rem; position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: .9rem; }
+        .pf-head { display: flex; align-items: flex-start; gap: .9rem; }
+        .pf-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .45rem; }
+        .pf-tile {
+          width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+          display: flex; align-items: center; justify-content: center;
+          color: var(--cat);
+          background: color-mix(in srgb, var(--cat) 14%, transparent);
+          border: 1px solid color-mix(in srgb, var(--cat) 55%, transparent);
+          box-shadow: 0 0 16px color-mix(in srgb, var(--cat) 35%, transparent);
+        }
         .pf-cat {
-          font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
-          padding: 0.35rem 0.85rem; border-radius: 9999px; display: inline-flex; width: fit-content;
-          margin-bottom: 1.25rem; font-family: var(--font-heading);
+          font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+          padding: 0.25rem 0.65rem; border-radius: 6px; display: inline-flex; width: fit-content;
+          font-family: var(--font-heading);
+          color: var(--cat);
+          background: color-mix(in srgb, var(--cat) 16%, transparent);
+          border: 1px solid color-mix(in srgb, var(--cat) 40%, transparent);
         }
         .pf-title {
-          font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary);
-          margin-bottom: 1rem; line-height: 1.25;
+          font-family: var(--font-heading); font-size: 1.12rem; font-weight: 700; color: #fff;
+          line-height: 1.3; margin: 0;
         }
-        .pf-desc { font-size: 0.9375rem; line-height: 1.7; color: var(--text-muted); flex: 1; }
-        .pf-inline-link {
-          margin-top: 1rem; font-size: 0.8125rem; font-weight: 600;
-          text-decoration: none; font-family: var(--font-heading);
+        .pf-arrow {
+          width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          color: #e2e8f0; text-decoration: none;
+          border: 1.5px solid rgba(96, 165, 250, 0.55);
+          background: rgba(15, 23, 42, 0.6);
+          transition: border-color .25s, box-shadow .25s, color .25s, transform .25s;
         }
-        .pf-overlay {
-          position: absolute; inset: 0; background: rgba(10,11,15,0.78);
-          backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
-          opacity: 0; transition: opacity 0.3s; border-radius: 20px; z-index: 5;
+        .pf-arrow:hover, .pf-arrow:focus-visible {
+          color: #22d3ee; border-color: #22d3ee; transform: translateX(2px);
+          box-shadow: 0 0 16px rgba(34,211,238,0.45); outline: none;
         }
-        .pf-card:hover .pf-overlay, .pf-card:focus-within .pf-overlay { opacity: 1; }
-        .pf-overlay-btn {
-          display: inline-flex; align-items: center; gap: 0.5rem;
-          padding: 0.75rem 1.5rem; border-radius: 9999px;
-          background: linear-gradient(135deg, #25D366, #128C7E);
-          color: #fff; font-weight: 600; font-size: 0.8125rem; text-decoration: none;
-          font-family: var(--font-heading);
-          box-shadow: 0 8px 24px rgba(37,211,102,0.3);
-          transform: translateY(8px); transition: transform 0.3s;
-        }
-        .pf-card:hover .pf-overlay-btn, .pf-card:focus-within .pf-overlay-btn { transform: translateY(0); }
-        @media (prefers-reduced-motion: reduce) {
-          .pf-overlay-btn, .pf-card:hover .pf-overlay-btn { transform: none; }
-        }
+        .pf-desc { font-size: 0.9rem; line-height: 1.65; color: rgba(203, 213, 225, 0.82); margin: 0; }
         @media (max-width: 639px) {
-          .pf-body { padding: 1.35rem 1.25rem 1.6rem; }
-          .pf-title { font-size: 1.0625rem; }
+          .pf-body { padding: 1.15rem 1.1rem 1.35rem; }
+          .pf-title { font-size: 1.04rem; }
           .pf-desc { font-size: 0.875rem; }
           .pf-filters-wrap { margin-bottom: 1.75rem; top: 3.85rem; }
+        }
+        .pf-head-wrap { text-align: center; }
+        .pf-eyebrow {
+          display: inline-flex; padding: .4rem 1.1rem; border-radius: 999px;
+          font-family: var(--font-heading); font-size: .75rem; font-weight: 800; letter-spacing: .14em;
+          color: #e0f2fe; background: rgba(14, 30, 64, 0.7);
+          border: 1px solid rgba(34, 211, 238, 0.7);
+          box-shadow: 0 0 16px rgba(34, 211, 238, 0.4), inset 0 0 10px rgba(34,211,238,0.15);
+          margin-bottom: 1.25rem;
+        }
+        .pf-h2 {
+          font-family: var(--font-heading); font-weight: 800; color: #fff;
+          font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 1.1rem;
+        }
+        .pf-h2-accent {
+          position: relative; display: inline-block; color: #22c55e;
+          text-shadow: 0 0 22px rgba(34,197,94,0.45);
+        }
+        .pf-h2-accent::after {
+          content: ""; position: absolute; left: 4%; right: 4%; bottom: -0.12em; height: 3px; border-radius: 3px;
+          background: linear-gradient(90deg, transparent, #22c55e 20%, #4ade80 80%, transparent);
+          box-shadow: 0 0 12px rgba(34,197,94,0.8);
+        }
+        .pf-lead {
+          max-width: 40rem; margin: 0 auto 2.5rem; color: rgba(226,232,240,0.82);
+          font-size: clamp(.95rem, 1.6vw, 1.06rem); line-height: 1.65;
         }
         .pf-empty {
           grid-column: 1 / -1;
@@ -507,13 +533,13 @@ export default function Portfolio() {
       <div className="container-xl relative z-10">
         <div
           ref={headerRef}
-          className={`text-center sa ${headerVisible ? "in" : ""}`}
+          className={`pf-head-wrap sa ${headerVisible ? "in" : ""}`}
         >
-          <span className="section-eyebrow">PORTAFOLIO</span>
-          <h2 className="section-title">
-            Lo que hemos <span className="gradient-text">construido</span>
+          <span className="pf-eyebrow">PORTAFOLIO</span>
+          <h2 className="pf-h2">
+            Lo que hemos <span className="pf-h2-accent">construido</span>
           </h2>
-          <p className="section-desc" style={{ marginBottom: "3.5rem" }}>
+          <p className="pf-lead">
             Cada proyecto refleja nuestra dedicación a la excelencia — desde
             dashboards fiscales, fintech, fitness y juegos
             con identidad dominicana.
@@ -523,25 +549,25 @@ export default function Portfolio() {
         <div ref={sentinelRef} className="pf-filters-sentinel" aria-hidden="true" />
         <div className={`pf-filters-wrap${stuck ? " is-stuck" : ""}`}>
           <div className="pf-filters" role="tablist" aria-label="Filtrar portafolio">
-            {CATS.map((cat) => (
+            {CATS.map(({ id, Icon }) => (
               <button
-                key={cat}
+                key={id}
                 type="button"
                 role="tab"
-                aria-selected={filter === cat}
-                aria-pressed={filter === cat}
-                onClick={(e) => selectFilter(cat, e.currentTarget)}
-                className={`pf-filter-btn ${filter === cat ? "active" : ""}`}
+                aria-selected={filter === id}
+                onClick={(e) => selectFilter(id, e.currentTarget)}
+                className={`pf-filter-btn ${filter === id ? "active" : ""}`}
               >
-                {filter === cat && !reduceMotion && (
+                {filter === id && !reduceMotion && (
                   <motion.span
                     layoutId="pf-cat-pill"
                     className="pf-filter-pill"
                     transition={springSoft}
                   />
                 )}
-                {filter === cat && reduceMotion && <span className="pf-filter-pill" />}
-                <span className="pf-filter-label">{cat}</span>
+                {filter === id && reduceMotion && <span className="pf-filter-pill" />}
+                <span className="pf-filter-icon" aria-hidden="true"><Icon size={16} /></span>
+                <span className="pf-filter-label">{id}</span>
               </button>
             ))}
           </div>

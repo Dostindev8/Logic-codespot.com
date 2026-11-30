@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { FiChevronRight, FiMail, FiTrendingUp, FiShield } from 'react-icons/fi'
 import {
   SITE,
   EMAIL,
@@ -10,28 +11,6 @@ import {
   COMPANY_LINKS,
 } from '../../config/site'
 import BrandGlowBackground from '../ui/BrandGlowBackground'
-
-/* ─────────────────────────────────────────────────────────────────────────
-   TYPEWRITER HOOK
-───────────────────────────────────────────────────────────────────────── */
-function useTypewriter(text, speed = 68, startDelay = 1400) {
-  const [displayed, setDisplayed] = useState('')
-  const [finished, setFinished]   = useState(false)
-
-  useEffect(() => {
-    let i = 0, intervalId
-    const timeoutId = setTimeout(() => {
-      intervalId = setInterval(() => {
-        i += 1
-        setDisplayed(text.slice(0, i))
-        if (i >= text.length) { clearInterval(intervalId); setTimeout(() => setFinished(true), 3000) }
-      }, speed)
-    }, startDelay)
-    return () => { clearTimeout(timeoutId); clearInterval(intervalId) }
-  }, [text, speed, startDelay])
-
-  return { displayed, showCursor: !finished }
-}
 
 function SocialIcon({ id }) {
   const common = { viewBox: '0 0 24 24', 'aria-hidden': true }
@@ -69,483 +48,236 @@ function SocialIcon({ id }) {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   FRAMER VARIANTS
-───────────────────────────────────────────────────────────────────────── */
 const containerV = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }
-const itemV      = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: 0.54, ease: 'easeOut' } } }
+const itemV = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   GLOBE CONSTANTS
-   All positions in viewBox 0 0 220 220, globe center (110,110) radius 104
-   Derived from equirectangular flat map (400×200) scaled 0.55:
-     globe_x = flat_x × 0.55
-     globe_y = flat_y × 0.55 + 55
-───────────────────────────────────────────────────────────────────────── */
-
-/* Simplified RD silhouette — equirectangular projection into viewBox 0 0 240 240 */
+/* Simplified RD silhouette in viewBox 0 0 240 200 */
 const DR_LAND_PATH = `
-  M 51,67
-  C 55,58 70,54 86,56
-  C 98,57 108,60 112,62
-  C 125,66 135,72 140,77
-  C 145,80 148,81 150,82
-  C 158,88 165,92 168,95
-  C 178,102 185,110 185,117
-  C 184,124 182,128 180,129
-  C 175,127 168,125 162,124
-  C 148,122 135,122 123,122
-  C 110,123 102,125 98,126
-  C 88,130 80,133 76,134
-  C 62,138 54,141 50,143
-  C 44,138 40,135 42,132
-  C 44,125 48,115 52,107
-  C 50,95 48,78 51,67
-  Z
+  M 51,47 C 55,38 70,34 86,36 C 98,37 108,40 112,42 C 125,46 135,52 140,57
+  C 145,60 148,61 150,62 C 158,68 165,72 168,75 C 178,82 185,90 185,97
+  C 184,104 182,108 180,109 C 175,107 168,105 162,104 C 148,102 135,102 123,102
+  C 110,103 102,105 98,106 C 88,110 80,113 76,114 C 62,118 54,121 50,123
+  C 44,118 40,115 42,112 C 44,105 48,95 52,87 C 50,75 48,58 51,47 Z
 `
 
-const DR_ROUTE = `
-  M 123,122
-  C 108,98 100,82 92,73
-  C 90,68 88,62 86,56
-  C 110,55 140,70 150,82
-  C 165,92 178,105 185,117
-  C 170,125 110,135 50,143
-  C 75,140 100,132 123,122
-`
-
-/* City nodes — coords from lat/lon mapped to viewBox */
-const DR_CITIES = [
-  { id: 'sd', name: 'Santo Domingo', x: 123, y: 122, delay: '0s',   labelDx: 0,  labelDy: 14, anchor: 'middle' },
-  { id: 'st', name: 'Santiago',      x: 92,  y: 73,  delay: '0.5s', labelDx: 0,  labelDy: 13, anchor: 'middle' },
-  { id: 'pp', name: 'Puerto Plata',  x: 86,  y: 56,  delay: '1.0s', labelDx: -2, labelDy: -9, anchor: 'end'    },
-  { id: 'pc', name: 'Punta Cana',    x: 185, y: 117, delay: '1.5s', labelDx: 0,  labelDy: -10, anchor: 'middle' },
-  { id: 'pd', name: 'Pedernales',    x: 50,  y: 143, delay: '2.0s', labelDx: 0,  labelDy: 13, anchor: 'middle' },
+const DR_NODES = [
+  { x: 123, y: 102 }, { x: 92, y: 53 }, { x: 86, y: 36 }, { x: 185, y: 97 },
+  { x: 50, y: 123 }, { x: 140, y: 60 }, { x: 70, y: 85 }, { x: 160, y: 85 },
 ]
+const DR_LINKS = [[0, 1], [1, 2], [0, 3], [0, 4], [1, 5], [5, 3], [6, 0], [6, 1], [7, 0], [7, 5]]
 
-/* ─────────────────────────────────────────────────────────────────────────
-   INJECTED STYLES
-───────────────────────────────────────────────────────────────────────── */
-const STYLES = `
-  /* ── Logo flip ── */
-  @keyframes logo-flip-anim {
-    0%   { transform: perspective(400px) rotateY(0deg); }
-    100% { transform: perspective(400px) rotateY(360deg); }
-  }
-  .logo-flipping { animation: logo-flip-anim 650ms cubic-bezier(0.34,1.56,0.64,1) forwards; }
+function DrFlag({ className }) {
+  return (
+    <svg viewBox="0 0 30 20" className={className} aria-hidden="true">
+      <rect width="30" height="20" fill="#fff" />
+      <rect width="13" height="8" fill="#002d62" />
+      <rect x="17" width="13" height="8" fill="#ce1126" />
+      <rect y="12" width="13" height="8" fill="#ce1126" />
+      <rect x="17" y="12" width="13" height="8" fill="#002d62" />
+      <circle cx="15" cy="10" r="1.6" fill="#1e7a3c" />
+    </svg>
+  )
+}
 
-  /* ── Serpent travel ── */
-  @keyframes snake-travel {
-    from { stroke-dashoffset: 0; }
-    to   { stroke-dashoffset: -1; }
-  }
+function MapDR() {
+  return (
+    <svg viewBox="0 0 240 170" className="lcs-ft-map" role="img" aria-label="Mapa de República Dominicana con red de conexiones">
+      <defs>
+        <linearGradient id="ftLand" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset="1" stopColor="#1d4ed8" />
+        </linearGradient>
+        <filter id="ftGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="120" cy="110" rx="112" ry="40" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="1.2" />
+      <ellipse cx="120" cy="110" rx="86" ry="28" fill="none" stroke="rgba(56,189,248,0.2)" strokeWidth="1" />
+      <path d={DR_LAND_PATH} fill="url(#ftLand)" opacity="0.85" filter="url(#ftGlow)" stroke="rgba(186,230,253,0.85)" strokeWidth="1.2" />
+      <g stroke="rgba(224,242,254,0.55)" strokeWidth="0.8">
+        {DR_LINKS.map(([a, b]) => (
+          <line key={`${a}-${b}`} x1={DR_NODES[a].x} y1={DR_NODES[a].y} x2={DR_NODES[b].x} y2={DR_NODES[b].y} />
+        ))}
+      </g>
+      {DR_NODES.map((n, i) => (
+        <g key={`${n.x}-${n.y}`}>
+          <circle className="lcs-ft-pulse" cx={n.x} cy={n.y} r="5" fill="none" stroke="rgba(125,211,252,0.7)" style={{ animationDelay: `${i * 0.35}s` }} />
+          <circle cx={n.x} cy={n.y} r="2.3" fill="#fff" />
+        </g>
+      ))}
+    </svg>
+  )
+}
 
-  /* ── Serpent color cycle ── */
-  @keyframes snake-color {
-    0%   { stroke: #1a6ff0; }
-    33%  { stroke: #00C896; }
-    66%  { stroke: #3b82f6; }
-    100% { stroke: #1a6ff0; }
-  }
-
-  /* ── City node pulse ── */
-  @keyframes node-pulse {
-    0%, 100% { transform: scale(1);   opacity: 0.45; }
-    50%       { transform: scale(2.6); opacity: 0;    }
-  }
-  .pulse-ring { transform-box: fill-box; transform-origin: center; }
-
-  /* ── Globe slow rotate hint ── */
-  @keyframes globe-float {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50%       { transform: translateY(-6px) scale(1.02); }
-  }
-
-  /* ── Typewriter cursor ── */
-  @keyframes cursor-blink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0; }
-  }
-  .tw-cursor {
-    display: inline-block; width: 1.5px; height: 0.8em;
-    background: rgba(34,197,94,0.85); margin-left: 2px;
-    vertical-align: middle; animation: cursor-blink 0.75s step-end infinite;
-  }
-
-  /* ── Meteor Shower ── */
-  @keyframes meteorFall {
-    0% { transform: rotate(-45deg) translate(0, 0); opacity: 1; }
-    100% { transform: rotate(-45deg) translate(-1500px, 1500px); opacity: 0; }
-  }
-
-  /* ── 3D Globe wrapper ── */
-  .globe-3d-wrapper {
-    margin-top: 8px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .globe-svg {
-    width: 100%;
-    max-width: 240px;
-    display: block;
-    animation: globe-float 5s ease-in-out infinite;
-    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5))
-            drop-shadow(0 0 40px rgba(0, 200, 150, 0.2));
-    transition: filter 0.4s ease;
-    overflow: visible;
-  }
-  .globe-3d-wrapper:hover .globe-svg {
-    animation-play-state: paused;
-    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6))
-            drop-shadow(0 0 50px rgba(26, 111, 240, 0.4));
-  }
-  .globe-floor-glow {
-    width: 48%; height: 10px; margin-top: -4px;
-    background: radial-gradient(ellipse, rgba(0, 200, 150, 0.3), transparent 72%);
-    filter: blur(7px); pointer-events: none;
-  }
-
-  /* ── Footer gap override ── */
-  .footer-grid { gap: clamp(1.5rem, 3vw, 2.5rem) !important; }
-
-  .footer-brand-tagline {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(34, 211, 238, 0.85);
-    margin-top: 2px;
-  }
-  .footer-svc a {
-    color: #22d3ee !important;
-  }
-  .footer-svc a:hover {
-    color: #67e8f9 !important;
-  }
-  .socials button.social-disabled {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.35);
-    cursor: not-allowed;
-    padding: 0;
-  }
-  .footer-cta-demo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-    padding: 0.65rem 1.15rem;
-    border-radius: 9999px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    font-family: var(--font-heading);
-    color: #fff;
-    text-decoration: none;
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
-    transition: filter 0.25s, transform 0.25s;
-  }
-  .footer-cta-demo:hover { filter: brightness(1.06); transform: translateY(-1px); }
-  .footer-bottom-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem 1.25rem;
-    width: 100%;
-  }
-  .footer-bottom-split { opacity: 0.35; user-select: none; }
-
-  /* ── City labels — responsive, no overlap ── */
-  .globe-city-label {
-    font-size: clamp(5.5px, 2.1vw, 8px);
-    paint-order: stroke fill;
-    stroke: rgba(6, 14, 30, 0.85);
-    stroke-width: 2.5px;
-    stroke-linejoin: round;
-  }
-
-  /* ── Mobile: globe first ── */
-  @media (max-width: 639px) {
-    .globe-cta-cell { order: -1; }
-    .globe-svg      { max-width: 200px !important; }
-    .globe-city-label { font-size: 5px; letter-spacing: 0.01em; }
-  }
-  @media (min-width: 1024px) {
-    .globe-city-label { font-size: 7.5px; }
-  }
-`
-
-/* ─────────────────────────────────────────────────────────────────────────
-   METEOR SHOWER (Footer)
-───────────────────────────────────────────────────────────────────────── */
 function FooterMeteorShower({ trigger }) {
-  const [meteors, setMeteors] = useState([]);
+  const [meteors, setMeteors] = useState([])
 
   useEffect(() => {
-    if (trigger > 0) {
-      const count = 15 + Math.floor(Math.random() * 10);
-      const newMeteors = Array.from({ length: count }).map((_, i) => ({
-        id: `ft-meteor-${trigger}-${i}`,
-        left: Math.random() * 120 - 10,
-        top: Math.random() * -100,
-        delay: Math.random() * 0.4,
-        duration: 0.5 + Math.random() * 0.7,
-        size: 0.5 + Math.random() * 2,
-      }));
-      setMeteors(newMeteors);
-      const timer = setTimeout(() => setMeteors([]), 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [trigger]);
+    if (trigger <= 0) return undefined
+    const count = 15 + Math.floor(Math.random() * 10)
+    setMeteors(Array.from({ length: count }).map((_, i) => ({
+      id: `ft-meteor-${trigger}-${i}`,
+      left: Math.random() * 120 - 10,
+      top: Math.random() * -100,
+      delay: Math.random() * 0.4,
+      duration: 0.5 + Math.random() * 0.7,
+      size: 0.5 + Math.random() * 2,
+    })))
+    const timer = setTimeout(() => setMeteors([]), 1500)
+    return () => clearTimeout(timer)
+  }, [trigger])
 
-  if (meteors.length === 0) return null;
+  if (meteors.length === 0) return null
 
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
-      {meteors.map(m => (
+      {meteors.map((m) => (
         <div key={m.id} style={{
           position: 'absolute', left: `${m.left}%`, top: `${m.top}px`,
           width: `${m.size}px`, height: `${m.size * 40}px`,
           background: 'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(0,200,150,0) 100%)',
           borderRadius: '99px', boxShadow: '0 0 12px 2px rgba(0,200,150,0.5)',
           transform: 'rotate(-45deg)',
-          animation: `meteorFall ${m.duration}s ease-in ${m.delay}s forwards`,
+          animation: `lcsMeteorFall ${m.duration}s ease-in ${m.delay}s forwards`,
           opacity: 0,
         }} />
       ))}
     </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   GLOBO MUNDIAL  —  pure SVG + CSS, no external library
-/* ─────────────────────────────────────────────────────────────────────────
-   MAPA REPÚBLICA DOMINICANA
-───────────────────────────────────────────────────────────────────────── */
-function MapDR() {
-  return (
-    <div className="globe-3d-wrapper">
-      <svg
-        viewBox="0 0 240 240"
-        preserveAspectRatio="xMidYMid meet"
-        className="globe-svg"
-        aria-label="Mapa de República Dominicana — ruta de conexiones"
-      >
-        <defs>
-          <radialGradient id="sphere-bg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stopColor="rgba(26,111,240,0.1)" />
-            <stop offset="80%"  stopColor="rgba(0,200,150,0.02)" />
-            <stop offset="100%" stopColor="transparent" />
-          </radialGradient>
-
-          <linearGradient id="land-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stopColor="rgba(0,200,150,0.85)" />
-            <stop offset="100%" stopColor="rgba(26,111,240,0.85)" />
-          </linearGradient>
-
-          <filter id="snake-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-
-          <filter id="node-glow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-
-          <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stopColor="rgba(0,200,150,0.8)" />
-            <stop offset="50%"  stopColor="rgba(26,111,240,0.6)" />
-            <stop offset="100%" stopColor="rgba(0,200,150,0.8)" />
-          </linearGradient>
-        </defs>
-
-        {/* ════ BACKGROUND GLOW ════ */}
-        <circle cx="120" cy="120" r="110" fill="url(#sphere-bg)" />
-
-        {/* ════ GRID LINES ════ */}
-        <g stroke="rgba(0,200,150,0.15)" strokeWidth="0.8" fill="none">
-          {[40, 80, 120, 160, 200].map(y => <line key={`lat-${y}`} x1="10" y1={y} x2="230" y2={y} />)}
-          {[40, 80, 120, 160, 200].map(x => <line key={`lon-${x}`} x1={x} y1="10" x2={x} y2="230" />)}
-        </g>
-
-        {/* ════ DOMINICAN REPUBLIC SILHOUETTE ════ */}
-        <g fill="url(#land-fill)" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" style={{ shapeRendering: 'geometricPrecision' }}>
-          <path d={DR_LAND_PATH} />
-        </g>
-
-        {/* ════ STATIC FAINT TRAIL ════ */}
-        <path
-          d={DR_ROUTE}
-          fill="none"
-          stroke="rgba(255,255,255,0.1)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-
-        {/* ════ SERPENT — OUTER GLOW ════ */}
-        <path
-          d={DR_ROUTE}
-          fill="none"
-          strokeWidth="11"
-          strokeLinecap="round"
-          pathLength="1"
-          strokeDasharray="0.36 0.64"
-          filter="url(#snake-glow)"
-          style={{ animation: 'snake-travel 6s linear infinite, snake-color 3s linear infinite', opacity: 0.42 }}
-        />
-
-        {/* ════ SERPENT — MID BODY ════ */}
-        <path
-          d={DR_ROUTE}
-          fill="none"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          pathLength="1"
-          strokeDasharray="0.36 0.64"
-          style={{ animation: 'snake-travel 6s linear infinite, snake-color 3s linear infinite', opacity: 0.78 }}
-        />
-
-        {/* ════ SERPENT — SHARP CORE ════ */}
-        <path
-          d={DR_ROUTE}
-          fill="none"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          pathLength="1"
-          strokeDasharray="0.36 0.64"
-          style={{ animation: 'snake-travel 6s linear infinite, snake-color 3s linear infinite' }}
-        />
-
-        {/* ════ CITY NODES ════ */}
-        {DR_CITIES.map((c) => (
-          <g key={c.id}>
-            <circle
-              className="pulse-ring"
-              cx={c.x} cy={c.y} r="6"
-              fill="none"
-              stroke="rgba(0,200,150,0.6)"
-              strokeWidth="1.5"
-              style={{ animation: `node-pulse 3.2s ease-in-out ${c.delay} infinite` }}
-            />
-            <circle cx={c.x} cy={c.y} r="2.5" fill="white" filter="url(#node-glow)" />
-            <text
-              x={c.x + (c.labelDx ?? 0)}
-              y={c.y + (c.labelDy ?? -10)}
-              textAnchor={c.anchor ?? 'middle'}
-              fill="rgba(255,255,255,0.95)"
-              fontWeight="600"
-              fontFamily="system-ui, -apple-system, sans-serif"
-              letterSpacing="0.03em"
-              className="globe-city-label"
-            >{c.name}</text>
-          </g>
-        ))}
-
-        {/* ════ OUTER RADAR RING ════ */}
-        <circle cx="120" cy="120" r="115" fill="none" stroke="url(#ring-grad)" strokeWidth="3" />
-        <circle cx="120" cy="120" r="115" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-      </svg>
-
-      {/* Floor glow — sells the 3D lift */}
-      <div className="globe-floor-glow" aria-hidden="true" />
-    </div>
   )
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   RD BADGE — Flag + DGII artificial logo
-───────────────────────────────────────────────────────────────────────── */
-function RdBadge() {
-  return (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: '14px',
-      marginTop: '16px', paddingTop: '14px',
-      borderTop: '1px solid rgba(255,255,255,0.07)',
-    }}>
-      {/* Flag + country name */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
-        <svg width="40" height="27" viewBox="0 0 40 27" aria-label="Bandera República Dominicana" style={{ borderRadius: '2px', boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
-          <rect width="20" height="13.5" fill="#002D62"/>
-          <rect x="20" width="20" height="13.5" fill="#CE1126"/>
-          <rect y="13.5" width="20" height="13.5" fill="#CE1126"/>
-          <rect x="20" y="13.5" width="20" height="13.5" fill="#002D62"/>
-          <rect x="0" y="11.5" width="40" height="4" fill="white"/>
-          <rect x="18" y="0" width="4" height="27" fill="white"/>
-          <circle cx="20" cy="13.5" r="4" fill="white"/>
-          <circle cx="20" cy="13.5" r="2.8" fill="#002D62"/>
-          <text x="20" y="15.5" textAnchor="middle" fill="white" fontSize="3.2" fontWeight="bold" fontFamily="sans-serif">RD</text>
-        </svg>
-        <span style={{
-          fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.07em',
-          background: 'linear-gradient(90deg,#4d8edc 0%,#ffffff 48%,#e84040 100%)',
-          WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-          textTransform: 'uppercase',
-        }}>República Dominicana</span>
-      </div>
+const STYLES = `
+  @keyframes lcsMeteorFall {
+    0% { transform: rotate(-45deg) translate(0, 0); opacity: 1; }
+    100% { transform: rotate(-45deg) translate(-1500px, 1500px); opacity: 0; }
+  }
+  @keyframes lcsLogoFlip {
+    0% { transform: perspective(400px) rotateY(0deg); }
+    100% { transform: perspective(400px) rotateY(360deg); }
+  }
+  @keyframes lcsNodePulse {
+    0%, 100% { transform: scale(1); opacity: .6; }
+    50% { transform: scale(2.4); opacity: 0; }
+  }
+  .lcs-ft { padding-bottom: clamp(5.5rem, 10vw, 6.5rem); }
+  .lcs-ft-panel {
+    position: relative; z-index: 1;
+    border-radius: clamp(20px, 3vw, 28px);
+    background: linear-gradient(180deg, rgba(10, 22, 48, 0.78), rgba(6, 14, 32, 0.88));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 0 1px rgba(59,130,246,0.08), 0 30px 80px rgba(0,0,0,0.45), 0 0 40px rgba(56,189,248,0.12);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.15rem, 3.5vw, 2.25rem) 0;
+  }
+  .lcs-ft-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 640px) {
+    .lcs-ft-grid { grid-template-columns: 1fr 1fr; }
+    .lcs-ft-brand, .lcs-ft-cta { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .lcs-ft-grid { grid-template-columns: 1.15fr 1.05fr 0.75fr 1.2fr; gap: 0; align-items: stretch; }
+    .lcs-ft-links a { font-size: .9rem; }
+    .lcs-ft-brand, .lcs-ft-cta { grid-column: auto; }
+    .lcs-ft-col { padding: 0 clamp(1rem, 2vw, 2rem); border-left: 1px solid rgba(96, 165, 250, 0.2); }
+    .lcs-ft-brand { padding-right: clamp(1rem, 2vw, 2rem); }
+    .lcs-ft-cta { margin-left: clamp(.5rem, 1vw, 1rem); }
+  }
+  .lcs-ft-brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .lcs-ft-logo {
+    width: clamp(110px, 14vw, 150px); height: auto; aspect-ratio: 1; object-fit: contain; cursor: pointer;
+    background: none; border: 0; padding: 0;
+    filter: drop-shadow(0 0 16px rgba(34,197,94,0.45)) drop-shadow(0 0 30px rgba(30,64,175,0.45));
+  }
+  .lcs-ft-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lcs-ft-logo.is-flipping img { animation: lcsLogoFlip 650ms cubic-bezier(0.34,1.56,0.64,1); }
+  .lcs-ft-name { margin: .6rem 0 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.55rem); color: #fff; letter-spacing: -0.02em; }
+  .lcs-ft-tag { margin: .15rem 0 0; font-family: var(--font-heading); font-weight: 700; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: #3b82f6; }
+  .lcs-ft-welcome { min-height: 1.1em; margin-top: .2rem; font-size: .72rem; letter-spacing: .08em; color: #4ade80; }
+  .lcs-ft-mission { margin: .75rem 0 1rem; max-width: 22rem; font-size: .9rem; line-height: 1.6; color: rgba(226,232,240,0.85); }
+  .lcs-ft-email {
+    display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.15rem;
+    border-radius: 999px; text-decoration: none; color: #e2e8f0; font-size: .88rem; max-width: 100%;
+    background: rgba(15, 30, 60, 0.6); border: 1px solid rgba(96,165,250,0.55);
+    box-shadow: 0 0 14px rgba(59,130,246,0.25);
+    overflow-wrap: anywhere;
+  }
+  .lcs-ft-email:hover, .lcs-ft-email:focus-visible { border-color: #22d3ee; color: #fff; }
+  .lcs-ft-socials { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
+  .lcs-ft-social {
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; color: #e2e8f0; text-decoration: none;
+    background: rgba(15, 30, 60, 0.6); border: 1px solid rgba(96,165,250,0.35);
+    transition: border-color .2s, box-shadow .2s, color .2s;
+  }
+  .lcs-ft-social svg { width: 18px; height: 18px; }
+  .lcs-ft-social:hover, .lcs-ft-social:focus-visible { color: #22d3ee; border-color: #22d3ee; box-shadow: 0 0 14px rgba(34,211,238,0.4); }
+  .lcs-ft-social[aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+  .lcs-ft-h4 {
+    position: relative; display: inline-block; margin: 0 0 1.25rem; padding-bottom: .45rem;
+    font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; letter-spacing: .02em;
+    text-transform: uppercase; color: #22d3ee;
+  }
+  .lcs-ft-h4::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 42px; height: 2px; border-radius: 2px;
+    background: #22d3ee; box-shadow: 0 0 8px rgba(34,211,238,0.8);
+  }
+  .lcs-ft-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+  .lcs-ft-links a {
+    display: inline-flex; align-items: center; gap: .45rem; min-height: 40px;
+    color: rgba(241,245,249,0.9); text-decoration: none; font-size: .95rem;
+    transition: color .2s, transform .2s;
+  }
+  .lcs-ft-links a svg { color: #22d3ee; flex-shrink: 0; }
+  .lcs-ft-links a:hover, .lcs-ft-links a:focus-visible { color: #22d3ee; transform: translateX(2px); }
+  .lcs-ft-cta {
+    position: relative; overflow: hidden; border-radius: 20px;
+    padding: 1.4rem 1.4rem 1rem;
+    background: linear-gradient(160deg, rgba(20, 45, 95, 0.75), rgba(8, 20, 46, 0.85));
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    box-shadow: 0 0 24px rgba(34,197,94,0.15), inset 0 0 30px rgba(56,189,248,0.08);
+    display: flex; flex-direction: column;
+  }
+  .lcs-ft-cta-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: #fff; }
+  .lcs-ft-cta-title svg { color: #38bdf8; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(56,189,248,0.7)); }
+  .lcs-ft-cta p { margin: 0 0 1rem; font-size: .95rem; line-height: 1.55; color: rgba(226,232,240,0.88); }
+  .lcs-ft-demo {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1.2rem;
+    border-radius: 999px; font-family: var(--font-heading); font-weight: 700; font-size: .85rem; color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 8px 24px rgba(37,211,102,0.28);
+  }
+  .lcs-ft-demo:hover, .lcs-ft-demo:focus-visible { filter: brightness(1.07); }
+  .lcs-ft-map { width: 100%; max-width: 300px; height: auto; margin: .5rem auto 0; display: block; overflow: visible; }
+  .lcs-ft-pulse { transform-box: fill-box; transform-origin: center; animation: lcsNodePulse 3.2s ease-in-out infinite; }
+  .lcs-ft-bottom {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem 0 1.25rem;
+    border-top: 1px solid rgba(96,165,250,0.25);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .85rem 1.5rem;
+    font-size: .82rem; color: rgba(226,232,240,0.85); text-align: center;
+  }
+  @media (min-width: 1024px) { .lcs-ft-bottom { justify-content: space-between; flex-wrap: nowrap; } }
+  .lcs-ft-meta { display: inline-flex; align-items: center; gap: .55rem; }
+  .lcs-ft-meta--country { font-family: var(--font-heading); font-weight: 800; letter-spacing: .06em; font-size: .78rem; }
+  .lcs-ft-meta svg.lcs-ft-flag { width: 34px; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  .lcs-ft-shield { color: #38bdf8; filter: drop-shadow(0 0 6px rgba(56,189,248,0.6)); }
+  .lcs-ft-sep { width: 1px; height: 26px; background: rgba(148,163,184,0.3); display: none; }
+  @media (min-width: 1024px) { .lcs-ft-sep { display: block; } }
+  .lcs-ft-hl { color: #22d3ee; font-weight: 700; }
+  @media (min-width: 1280px) { .lcs-ft-links a { white-space: nowrap; font-size: .95rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lcs-ft-pulse, .lcs-ft-logo.is-flipping img { animation: none; }
+  }
+`
 
-      {/* Divider */}
-      <div style={{ width: '1px', height: '44px', background: 'rgba(255,255,255,0.1)' }} />
-
-      {/* DGII artificial logo */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-        <svg width="38" height="38" viewBox="0 0 38 38" aria-label="DGII — Dirección General de Impuestos Internos">
-          <defs>
-            <linearGradient id="dgii-shield" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#002D62"/>
-              <stop offset="100%" stopColor="#1a4a8a"/>
-            </linearGradient>
-          </defs>
-          <path d="M19 2 L34 7.5 L34 20 C34 29 27 34 19 36 C11 34 4 29 4 20 L4 7.5 Z"
-            fill="url(#dgii-shield)" stroke="rgba(255,255,255,0.18)" strokeWidth="0.8"/>
-          <rect x="10" y="14" width="7.5" height="10" rx="0.8"
-            fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="0.9"/>
-          <rect x="20.5" y="14" width="7.5" height="10" rx="0.8"
-            fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="0.9"/>
-          <line x1="10" y1="17.5" x2="17.5" y2="17.5" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <line x1="10" y1="20" x2="17.5" y2="20" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <line x1="10" y1="22.5" x2="17.5" y2="22.5" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <line x1="20.5" y1="17.5" x2="28" y2="17.5" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <line x1="20.5" y1="20" x2="28" y2="20" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <line x1="20.5" y1="22.5" x2="28" y2="22.5" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7"/>
-          <circle cx="19" cy="9.5" r="2.8" fill="#CE1126"/>
-          <path d="M19 7.4 L19.5 8.9 L21.1 8.9 L19.8 9.8 L20.3 11.3 L19 10.4 L17.7 11.3 L18.2 9.8 L16.9 8.9 L18.5 8.9 Z" fill="white"/>
-        </svg>
-        <span style={{ fontSize: '0.52rem', color: 'rgba(255,255,255,0.5)', letterSpacing: '0.14em', fontWeight: 700 }}>DGII</span>
-      </div>
-    </div>
-  )
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
-   FOOTER
-───────────────────────────────────────────────────────────────────────── */
 export default function Footer() {
   const year = typeof SITE.year === 'function' ? SITE.year() : new Date().getFullYear()
   const [logoAnimating, setLogoAnimating] = useState(false)
-  const [welcome,  setWelcome]  = useState(false)
-  const [wText,    setWText]    = useState('')
-  const { displayed, showCursor } = useTypewriter('Hecho por Dostin Santana')
+  const [welcome, setWelcome] = useState(false)
+  const [wText, setWText] = useState('')
+  const [meteorTrigger, setMeteorTrigger] = useState(0)
 
   useEffect(() => {
-    if (!welcome) return
+    if (!welcome) return undefined
     const msg = 'Bienvenido a Logic Code'
     let i = 0
     setWText('')
@@ -556,143 +288,135 @@ export default function Footer() {
     return () => clearInterval(id)
   }, [welcome])
 
-  const [meteorTrigger, setMeteorTrigger] = useState(0)
-
   const handleLogoClick = () => {
-    if (!logoAnimating) setLogoAnimating(true)
+    setLogoAnimating(true)
     setWelcome(false)
-    setMeteorTrigger(prev => prev + 1)
+    setMeteorTrigger((prev) => prev + 1)
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('triggerMeteor'))
     setTimeout(() => setWelcome(true), 50)
   }
 
   return (
-    <footer className="footer aurora-bg" style={{ position: 'relative', overflow: 'hidden' }}>
+    <footer className="footer lcs-ft" style={{ position: 'relative', overflow: 'hidden' }}>
       <BrandGlowBackground variant="footer" intensity={0.42} showRing showFloor />
       <FooterMeteorShower trigger={meteorTrigger} />
       <style>{STYLES}</style>
       <div className="footer-glow" aria-hidden="true" />
 
       <div className="container-xl" style={{ position: 'relative', zIndex: 1 }}>
-        <motion.div
-          className="footer-grid"
-          variants={containerV}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-
-          {/* ── Brand ──────────────────────────────────────────────── */}
-          <motion.div variants={itemV} className="footer-brand">
-            <div className="brand-header" style={{ cursor: 'pointer' }} onClick={handleLogoClick}>
-              <img
-                src="/LCS.png"
-                alt="Logic Code Spot logo"
-                className={logoAnimating ? 'logo-flipping' : ''}
-                onAnimationEnd={() => setLogoAnimating(false)}
-                width={164} height={164}
-                style={{
-                  width: 'clamp(48px, 8vw, 62px)', height: 'clamp(48px, 8vw, 62px)',
-                  objectFit: 'contain',
-                  imageRendering: '-webkit-optimize-contrast',
-                  filter: 'drop-shadow(0 0 16px rgba(34,197,94,0.60)) drop-shadow(0 0 32px rgba(30,64,175,0.50)) contrast(1.08) saturate(1.15) brightness(1.04)',
-                }}
-              />
-              <div style={{ lineHeight: 1.2 }}>
-                <h2 style={{ margin: 0 }}>{SITE.name}</h2>
-                <p className="footer-brand-tagline">Software Solutions</p>
-                {welcome && (
-                  <span style={{ fontSize: '0.7rem', letterSpacing: '0.1em', background: 'linear-gradient(90deg,#3b82f6,#22c55e)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 600, display: 'block' }}>
-                    {wText}<span style={{ opacity: 0.7, WebkitTextFillColor: '#22c55e' }}>▌</span>
-                  </span>
-                )}
-              </div>
-            </div>
-            <p>{FOOTER_COPY.mission}</p>
-            <a href={`mailto:${EMAIL}`} className="email-pill" aria-label={`Enviar email a ${EMAIL}`}>
-              <span aria-hidden="true" />{EMAIL}
-            </a>
-            <nav className="socials" aria-label="Redes sociales">
-              {SOCIALS.map(({ id, label, href }) =>
-                href ? (
-                  <a
-                    key={id}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                  >
-                    <SocialIcon id={id} />
-                  </a>
-                ) : (
-                  <button
-                    key={id}
-                    type="button"
-                    className="social-disabled"
-                    disabled
-                    aria-disabled="true"
-                    title="Por confirmar"
-                    aria-label={`${label} — por confirmar`}
-                  >
-                    <SocialIcon id={id} />
-                  </button>
-                ),
-              )}
-            </nav>
-          </motion.div>
-
-          {/* ── Servicios ──────────────────────────────────────────── */}
-          <motion.div variants={itemV} className="footer-links footer-svc">
-            <h4>Servicios</h4>
-            {SERVICE_SUBLINKS.map((s) => (
-              <a key={s.label} href={s.href}>
-                {s.label}
+        <div className="lcs-ft-panel">
+          <motion.div
+            className="lcs-ft-grid"
+            variants={containerV}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            <motion.div variants={itemV} className="lcs-ft-brand">
+              <button
+                type="button"
+                className={`lcs-ft-logo${logoAnimating ? ' is-flipping' : ''}`}
+                onClick={handleLogoClick}
+                aria-label="Logic Code Spot"
+              >
+                <img
+                  src="/LCS.png"
+                  alt=""
+                  width={150}
+                  height={150}
+                  loading="lazy"
+                  decoding="async"
+                  onAnimationEnd={() => setLogoAnimating(false)}
+                />
+              </button>
+              <h2 className="lcs-ft-name">{SITE.name}</h2>
+              <p className="lcs-ft-tag">Software Solutions</p>
+              <span className="lcs-ft-welcome" aria-live="polite">{welcome ? wText : ''}</span>
+              <p className="lcs-ft-mission">{FOOTER_COPY.mission}</p>
+              <a href={`mailto:${EMAIL}`} className="lcs-ft-email" aria-label={`Enviar email a ${EMAIL}`}>
+                <FiMail size={17} aria-hidden="true" />
+                {EMAIL}
               </a>
-            ))}
-          </motion.div>
+              <nav className="lcs-ft-socials" aria-label="Redes sociales">
+                {SOCIALS.map(({ id, label, href }) => {
+                  if (!href) {
+                    return (
+                      <span key={id} role="link" aria-disabled="true" title="Por confirmar" aria-label={`${label} — por confirmar`} className="lcs-ft-social">
+                        <SocialIcon id={id} />
+                      </span>
+                    )
+                  }
+                  const isMail = href.startsWith('mailto:')
+                  return (
+                    <a
+                      key={id}
+                      href={href}
+                      target={isMail ? undefined : '_blank'}
+                      rel={isMail ? undefined : 'noopener noreferrer'}
+                      aria-label={label}
+                      className="lcs-ft-social"
+                    >
+                      <SocialIcon id={id} />
+                    </a>
+                  )
+                })}
+              </nav>
+            </motion.div>
 
-          {/* ── Empresa ────────────────────────────────────────────── */}
-          <motion.div variants={itemV} className="footer-links">
-            <h4>Empresa</h4>
-            {COMPANY_LINKS.map((c) => (
-              <a key={c.label} href={c.href}>
-                {c.label}
+            <motion.nav variants={itemV} className="lcs-ft-col" aria-label="Servicios">
+              <h4 className="lcs-ft-h4">Servicios</h4>
+              <ul className="lcs-ft-links">
+                {SERVICE_SUBLINKS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href}><FiChevronRight size={16} aria-hidden="true" />{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </motion.nav>
+
+            <motion.nav variants={itemV} className="lcs-ft-col" aria-label="Empresa">
+              <h4 className="lcs-ft-h4">Empresa</h4>
+              <ul className="lcs-ft-links">
+                {COMPANY_LINKS.map((c) => (
+                  <li key={c.label}>
+                    <a href={c.href}><FiChevronRight size={16} aria-hidden="true" />{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </motion.nav>
+
+            <motion.div variants={itemV} className="lcs-ft-cta">
+              <h4 className="lcs-ft-cta-title">
+                <FiTrendingUp size={26} aria-hidden="true" />
+                {FOOTER_COPY.ctaTitle}
+              </h4>
+              <p>{FOOTER_COPY.ctaBody}</p>
+              <a href={WA.demo} target="_blank" rel="noopener noreferrer" className="lcs-ft-demo">
+                {FOOTER_COPY.ctaButton} →
               </a>
-            ))}
+              <MapDR />
+            </motion.div>
           </motion.div>
 
-          {/* ── Globe CTA ──────────────────────────────────────────── */}
-          <motion.div variants={itemV} className="footer-cta glass-card noise globe-cta-cell">
-            <h4>{FOOTER_COPY.ctaTitle}</h4>
-            <p>{FOOTER_COPY.ctaBody}</p>
-            <a
-              href={WA.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-cta-demo"
-            >
-              {FOOTER_COPY.ctaButton}
-            </a>
-            <MapDR />
-          </motion.div>
-
-        </motion.div>
-
-        {/* ── Bottom ─────────────────────────────────────────────── */}
-        <div className="footer-bottom">
-          <div className="footer-bottom-meta">
-            <span>🇩🇴 REPÚBLICA DOMINICANA</span>
-            <span className="footer-bottom-split" aria-hidden="true">|</span>
-            <span>Datos Seguros</span>
-            <span className="footer-bottom-split" aria-hidden="true">|</span>
+          <div className="lcs-ft-bottom">
+            <span className="lcs-ft-meta lcs-ft-meta--country">
+              <DrFlag className="lcs-ft-flag" />
+              REPÚBLICA DOMINICANA
+            </span>
+            <span className="lcs-ft-sep" aria-hidden="true" />
+            <span className="lcs-ft-meta">
+              <FiShield size={22} className="lcs-ft-shield" aria-hidden="true" />
+              Datos Seguros
+            </span>
+            <span className="lcs-ft-sep" aria-hidden="true" />
             <span>
-              © {year} {SITE.name} — Todos los derechos reservados
+              © {year} <span className="lcs-ft-hl">{SITE.name}</span> — Todos los derechos reservados
+            </span>
+            <span className="lcs-ft-sep" aria-hidden="true" />
+            <span>
+              Hecho por <span className="lcs-ft-hl">Dostin Santana</span>
             </span>
           </div>
-          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontStyle: 'italic', opacity: 0.72 }}>
-            {displayed}
-            {showCursor && <span className="tw-cursor" aria-hidden="true" />}
-          </span>
         </div>
       </div>
     </footer>

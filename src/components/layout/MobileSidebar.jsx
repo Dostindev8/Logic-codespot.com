@@ -6,19 +6,18 @@ import {
   FiFolder,
   FiUsers,
   FiX,
-  FiGrid,
   FiChevronDown,
+  FiChevronRight,
   FiMail,
   FiGithub,
   FiYoutube,
 } from 'react-icons/fi'
 import { HiOutlineCube, HiOutlineCalculator } from 'react-icons/hi2'
-import { FaInstagram, FaLinkedin } from 'react-icons/fa'
+import { FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import {
   NAV_LINKS,
   SERVICE_SUBLINKS,
   SOCIALS,
-  SITE,
   WA,
   FACILITO_CTA,
 } from '../../config/site'
@@ -46,6 +45,51 @@ const FOCUSABLE =
 function dispatchSidebarEvent(open) {
   if (typeof window === 'undefined') return
   window.dispatchEvent(new CustomEvent('lcs:sidebar', { detail: { open } }))
+}
+
+function DrFlag({ className }) {
+  return (
+    <svg viewBox="0 0 30 20" className={className} aria-hidden="true">
+      <rect width="30" height="20" fill="#fff" />
+      <rect width="13" height="8" fill="#002d62" />
+      <rect x="17" width="13" height="8" fill="#ce1126" />
+      <rect y="12" width="13" height="8" fill="#ce1126" />
+      <rect x="17" y="12" width="13" height="8" fill="#002d62" />
+    </svg>
+  )
+}
+
+function SidebarDecor() {
+  return (
+    <div className="msb-decor" aria-hidden="true">
+      <div className="msb-decor__bg" />
+      <svg className="msb-decor__edge" viewBox="0 0 60 800" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="msbEdge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#22d3ee" stopOpacity="0.9" />
+            <stop offset="0.55" stopColor="#3b82f6" stopOpacity="0.8" />
+            <stop offset="1" stopColor="#22c55e" stopOpacity="0.9" />
+          </linearGradient>
+        </defs>
+        <path d="M58 0 V120 L40 170 V560 L58 610 V800" fill="none" stroke="url(#msbEdge)" strokeWidth="2" />
+        <path d="M58 150 L22 250" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
+        <path d="M58 650 L26 760" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
+      </svg>
+      <svg className="msb-decor__circuit" viewBox="0 0 380 120" preserveAspectRatio="xMidYMax slice">
+        <g fill="none" stroke="rgba(34,211,238,0.28)" strokeWidth="1.2">
+          <path d="M0 70 H80 L100 50 H190 L210 70 H300" />
+          <path d="M0 95 H50 L70 80 H150 L170 100 H260" />
+          <path d="M30 120 V105 H120 L135 90 H220" />
+        </g>
+        <g fill="#22d3ee" opacity="0.7">
+          <circle cx="300" cy="70" r="3" />
+          <circle cx="260" cy="100" r="2.5" />
+          <circle cx="220" cy="90" r="2.5" />
+          <circle cx="100" cy="50" r="2" />
+        </g>
+      </svg>
+    </div>
+  )
 }
 
 export default function MobileSidebar({ open, onClose, activeSection, returnFocusRef }) {
@@ -127,20 +171,148 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
         initial: { x: '-100%' },
         animate: { x: 0 },
         exit: { x: '-100%' },
-        transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] },
+        transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
       }
 
   return (
     <AnimatePresence>
       {open && (
         <>
+          <style>{`
+            .msb-overlay {
+              position: fixed; inset: 0; z-index: var(--z-sidebar, 60);
+              background: rgba(2, 6, 18, 0.72);
+              backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            }
+            .msb-panel {
+              position: fixed; top: 0; left: 0; z-index: calc(var(--z-sidebar, 60) + 10);
+              height: 100dvh; width: min(88vw, 380px);
+              display: flex; flex-direction: column; overflow: hidden;
+              border-radius: 0 1.5rem 1.5rem 0;
+              border: 1px solid rgba(34, 211, 238, 0.32); border-left: none;
+              box-shadow: 0 0 0 1px rgba(59,130,246,0.12), 8px 0 60px rgba(0,0,0,0.55), 0 0 40px rgba(34,211,238,0.14);
+            }
+            @media (min-width: 1024px) { .msb-overlay, .msb-panel { display: none; } }
+            .msb-decor { position: absolute; inset: 0; pointer-events: none; }
+            .msb-decor__bg {
+              position: absolute; inset: 0;
+              background:
+                radial-gradient(120% 50% at 30% 0%, rgba(30, 64, 175, 0.28), transparent 60%),
+                radial-gradient(80% 40% at 100% 100%, rgba(34, 197, 94, 0.12), transparent 60%),
+                linear-gradient(170deg, rgba(6, 14, 34, 0.98) 0%, rgba(8, 20, 46, 0.97) 55%, rgba(5, 12, 28, 0.99) 100%);
+              backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3);
+            }
+            .msb-decor__edge {
+              position: absolute; top: 0; right: 0; height: 100%; width: 60px;
+              filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.65));
+            }
+            .msb-decor__circuit { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; }
+            .msb-body {
+              position: relative; z-index: 1; flex: 1; min-height: 0;
+              display: flex; flex-direction: column;
+              padding: max(0.9rem, env(safe-area-inset-top)) clamp(1.9rem, 9vw, 2.6rem) max(1rem, env(safe-area-inset-bottom)) 1rem;
+              overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+            }
+            .msb-close {
+              align-self: flex-start; width: 44px; height: 44px; flex-shrink: 0;
+              display: flex; align-items: center; justify-content: center;
+              border-radius: 12px; color: #fff; cursor: pointer;
+              background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            }
+            .msb-close:hover, .msb-close:focus-visible { border-color: rgba(34,211,238,0.6); box-shadow: 0 0 14px rgba(34,211,238,0.3); }
+            .msb-brand { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; margin-top: -0.5rem; }
+            .msb-brand img {
+              width: clamp(108px, 36vw, 140px); height: auto; aspect-ratio: 1; object-fit: contain;
+              filter: drop-shadow(0 0 14px rgba(34,197,94,0.45)) drop-shadow(0 0 26px rgba(30,64,175,0.4));
+            }
+            .msb-brand__name {
+              margin-top: .55rem; font-family: var(--font-heading); font-weight: 800;
+              font-size: clamp(1.25rem, 5.6vw, 1.5rem); letter-spacing: -0.02em; color: #fff;
+            }
+            .msb-brand__tag {
+              margin-top: .15rem; font-family: var(--font-heading); font-weight: 700;
+              font-size: clamp(.62rem, 2.6vw, .72rem); letter-spacing: .28em; text-transform: uppercase;
+              color: #3b82f6; text-shadow: 0 0 10px rgba(59,130,246,0.45);
+            }
+            .msb-divider { height: 1px; margin: 1.1rem 0 1rem; background: linear-gradient(90deg, transparent, rgba(59,130,246,0.45), transparent); }
+            .msb-label {
+              display: flex; align-items: center; gap: .6rem; margin: 0 0 .75rem .35rem;
+              font-family: var(--font-heading); font-size: .68rem; font-weight: 700;
+              letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,0.5);
+            }
+            .msb-dots { display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; }
+            .msb-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+            .msb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+            .msb-item {
+              position: relative; display: flex; align-items: center; min-height: 54px;
+              border-radius: 16px; border: 1px solid transparent;
+              color: rgba(255,255,255,0.82); text-decoration: none;
+              transition: background .2s, border-color .2s, color .2s;
+            }
+            .msb-item:hover { background: rgba(59,130,246,0.08); color: #fff; }
+            .msb-item:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+            .msb-item[aria-current="page"] {
+              color: #fff;
+              background: linear-gradient(180deg, rgba(37, 99, 235, 0.32), rgba(30, 58, 138, 0.22));
+              border-color: rgba(96, 165, 250, 0.6);
+              box-shadow: 0 0 18px rgba(59,130,246,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+              backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            }
+            .msb-item__link { flex: 1; display: flex; align-items: center; min-height: 54px; color: inherit; text-decoration: none; border-radius: 16px; }
+            .msb-item__link:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+            .msb-item__icon { width: 3.1rem; display: flex; justify-content: center; flex-shrink: 0; }
+            .msb-item__sep { width: 1px; height: 22px; background: rgba(255,255,255,0.16); flex-shrink: 0; }
+            .msb-item__text { padding-left: .95rem; font-family: var(--font-heading); font-weight: 500; font-size: 1.02rem; }
+            .msb-item__bar {
+              position: absolute; right: .9rem; top: 50%; transform: translateY(-50%);
+              width: 4px; height: 22px; border-radius: 4px; background: #22c55e;
+              box-shadow: 0 0 10px rgba(34,197,94,0.9);
+            }
+            .msb-chevron {
+              width: 44px; height: 44px; margin-right: .3rem; flex-shrink: 0;
+              display: flex; align-items: center; justify-content: center;
+              border-radius: 12px; border: none; background: transparent; color: rgba(255,255,255,0.7); cursor: pointer;
+            }
+            .msb-chevron:focus-visible { outline: 2px solid #22d3ee; }
+            .msb-chevron svg { transition: transform .2s; }
+            .msb-chevron[aria-expanded="true"] svg { transform: rotate(180deg); }
+            .msb-sub { display: flex; flex-direction: column; margin: .15rem 0 .35rem 3.6rem; border-left: 1px solid rgba(59,130,246,0.3); }
+            .msb-sub a {
+              display: flex; align-items: center; gap: .4rem; min-height: 40px; padding-left: .8rem;
+              font-size: .9rem; color: rgba(255,255,255,0.7); text-decoration: none;
+            }
+            .msb-sub a:hover, .msb-sub a:focus-visible { color: #22d3ee; }
+            .msb-foot { margin-top: auto; padding-top: 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+            .msb-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+            .msb-btn {
+              display: flex; align-items: center; justify-content: center; gap: .45rem;
+              min-height: 46px; padding: 0 .6rem; border-radius: 14px;
+              font-family: var(--font-heading); font-weight: 700; font-size: .88rem; text-decoration: none; text-align: center;
+            }
+            .msb-btn--wa { color: #fff; background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 18px rgba(37,211,102,0.35); }
+            .msb-btn--fac { color: #6ee7b7; border: 1.5px solid rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
+            .msb-socials { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
+            .msb-social {
+              width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+              border-radius: 11px; color: #fff; text-decoration: none;
+              background: rgba(255,255,255,0.06); border: 1px solid rgba(96,165,250,0.25);
+            }
+            .msb-social:hover, .msb-social:focus-visible { border-color: #22d3ee; box-shadow: 0 0 12px rgba(34,211,238,0.35); }
+            .msb-social[aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+            .msb-country {
+              display: flex; align-items: center; justify-content: center; gap: .5rem;
+              font-family: var(--font-heading); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+              color: rgba(255,255,255,0.6);
+            }
+            .msb-country svg { width: 22px; height: auto; border-radius: 2px; }
+            @media (max-height: 640px) {
+              .msb-brand img { width: 72px; }
+              .msb-item, .msb-item__link { min-height: 46px; }
+            }
+          `}</style>
+
           <motion.div
-            className="lg:hidden fixed inset-0 z-[60] cursor-default"
-            style={{
-              background: 'rgba(2, 6, 18, 0.72)',
-              backdropFilter: 'blur(6px)',
-              WebkitBackdropFilter: 'blur(6px)',
-            }}
+            className="msb-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -154,296 +326,141 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
             role="dialog"
             aria-modal="true"
             aria-label="Menú de navegación"
-            className="lg:hidden fixed top-0 left-0 z-[70] flex flex-col overflow-hidden"
-            style={{
-              height: '100dvh',
-              width: 'min(88vw, 380px)',
-              borderTopRightRadius: '1.25rem',
-              borderBottomRightRadius: '1.25rem',
-              border: '1px solid rgba(34, 211, 238, 0.35)',
-              boxShadow:
-                'inset -1px 0 0 rgba(34, 211, 238, 0.2), 4px 0 48px rgba(0, 0, 0, 0.45), 0 0 32px rgba(34, 211, 238, 0.12)',
-            }}
+            className="msb-panel"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             {...panelMotion}
           >
-            <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(165deg, rgba(6, 14, 30, 0.97) 0%, rgba(8, 20, 42, 0.96) 50%, rgba(6, 16, 32, 0.98) 100%)',
-                  backdropFilter: 'blur(28px) saturate(1.4)',
-                  WebkitBackdropFilter: 'blur(28px) saturate(1.4)',
-                }}
-              />
-              <div
-                className="absolute inset-0 opacity-90"
-                style={{
-                  background:
-                    'linear-gradient(135deg, transparent 55%, rgba(16, 185, 129, 0.14) 78%, rgba(34, 197, 94, 0.08) 100%)',
-                }}
-              />
-              <div
-                className="absolute bottom-0 left-0 right-0 h-32 opacity-40"
-                style={{
-                  backgroundImage: `
-                    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px)
-                  `,
-                  backgroundSize: '22px 22px',
-                  maskImage: 'linear-gradient(180deg, transparent 0%, black 70%)',
-                  WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, black 70%)',
-                }}
-              />
-            </div>
+            <SidebarDecor />
 
-            <div className="relative z-[1] flex flex-col flex-1 min-h-0 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={onClose}
-                aria-label="Cerrar menú"
-                className="self-start flex items-center justify-center w-11 h-11 rounded-xl mb-4"
-                style={{
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: '#fff',
-                }}
-              >
+            <div className="msb-body">
+              <button ref={closeRef} type="button" onClick={onClose} aria-label="Cerrar menú" className="msb-close">
                 <FiX size={20} aria-hidden="true" />
               </button>
 
-              <a href="#inicio" onClick={handleNavClick} className="flex flex-col items-start gap-3 mb-4 no-underline">
-                <img
-                  src="/LCS.png"
-                  alt=""
-                  aria-hidden="true"
-                  width={96}
-                  height={96}
-                  className="object-contain"
-                  style={{
-                    width: 96,
-                    height: 96,
-                    filter:
-                      'drop-shadow(0 0 14px rgba(34,197,94,0.55)) drop-shadow(0 0 28px rgba(30,64,175,0.35))',
-                  }}
-                />
-                <div>
-                  <span
-                    className="block font-bold text-white"
-                    style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}
-                  >
-                    Logic Code Spot
-                  </span>
-                  <span
-                    className="block text-[0.65rem] font-semibold tracking-[0.14em] uppercase mt-0.5"
-                    style={{ color: '#22d3ee' }}
-                  >
-                    Software Solutions
-                  </span>
-                </div>
+              <a href="#inicio" onClick={handleNavClick} className="msb-brand">
+                <img src="/LCS.png" alt="" aria-hidden="true" width={112} height={112} />
+                <span className="msb-brand__name">Logic Code Spot</span>
+                <span className="msb-brand__tag">Software Solutions</span>
               </a>
 
-              <div className="h-px w-full mb-4" style={{ background: 'rgba(255,255,255,0.1)' }} aria-hidden="true" />
+              <div className="msb-divider" aria-hidden="true" />
 
-              <div className="flex items-center gap-2 mb-3 px-1">
-                <FiGrid size={14} style={{ color: 'rgba(255,255,255,0.45)' }} aria-hidden="true" />
-                <span
-                  className="text-[0.625rem] font-bold tracking-[0.16em] uppercase"
-                  style={{ color: 'rgba(255,255,255,0.4)' }}
-                >
-                  Navegación
-                </span>
+              <div className="msb-label">
+                <span className="msb-dots" aria-hidden="true"><i /><i /><i /><i /></span>
+                Navegación
               </div>
 
-              <nav className="flex-1 overflow-y-auto overflow-x-hidden -mx-1 pr-1" aria-label="Enlaces del sitio">
-                <ul className="flex flex-col gap-1 list-none p-0 m-0">
+              <nav aria-label="Enlaces del sitio">
+                <ul className="msb-list">
                   {NAV_LINKS.map((link) => {
                     const Icon = NAV_ICONS[link.icon] ?? FiHome
                     const isActive = activeSection === link.href
+                    const content = (
+                      <>
+                        <span className="msb-item__icon"><Icon size={22} aria-hidden="true" /></span>
+                        <span className="msb-item__sep" aria-hidden="true" />
+                        <span className="msb-item__text">{link.label}</span>
+                      </>
+                    )
+
+                    if (link.icon === 'gear') {
+                      return (
+                        <li key={link.href}>
+                          <div className="msb-item" aria-current={isActive ? 'page' : undefined}>
+                            <a href={link.href} onClick={handleNavClick} className="msb-item__link">
+                              {content}
+                            </a>
+                            <button
+                              type="button"
+                              className="msb-chevron"
+                              id={`${servicesId}-trigger`}
+                              aria-expanded={servicesOpen}
+                              aria-controls={`${servicesId}-panel`}
+                              aria-label={servicesOpen ? 'Ocultar servicios' : 'Mostrar servicios'}
+                              onClick={() => setServicesOpen((v) => !v)}
+                            >
+                              <FiChevronDown size={18} aria-hidden="true" />
+                            </button>
+                          </div>
+                          <div
+                            id={`${servicesId}-panel`}
+                            role="region"
+                            aria-labelledby={`${servicesId}-trigger`}
+                            hidden={!servicesOpen}
+                            className="msb-sub"
+                          >
+                            {SERVICE_SUBLINKS.map((sub) => (
+                              <a key={sub.label} href={sub.href} onClick={handleNavClick}>
+                                <FiChevronRight size={14} aria-hidden="true" />
+                                {sub.label}
+                              </a>
+                            ))}
+                          </div>
+                        </li>
+                      )
+                    }
+
                     return (
                       <li key={link.href}>
                         <a
                           href={link.href}
                           onClick={handleNavClick}
                           aria-current={isActive ? 'page' : undefined}
-                          className="relative flex items-center gap-3 px-3 rounded-xl no-underline"
-                          style={{
-                            minHeight: 52,
-                            color: isActive ? '#fff' : 'rgba(255,255,255,0.78)',
-                            background: isActive
-                              ? 'linear-gradient(90deg, rgba(30, 64, 175, 0.22), rgba(34, 197, 94, 0.1))'
-                              : 'transparent',
-                            border: isActive ? '1px solid rgba(34, 211, 238, 0.35)' : '1px solid transparent',
-                            backdropFilter: isActive ? 'blur(8px)' : undefined,
-                          }}
+                          className="msb-item"
                         >
-                          <Icon size={18} aria-hidden="true" style={{ flexShrink: 0, opacity: 0.9 }} />
-                          <span className="font-medium" style={{ fontFamily: 'var(--font-heading)' }}>
-                            {link.label}
-                          </span>
-                          {isActive && (
-                            <span
-                              aria-hidden="true"
-                              className="absolute right-0 top-1/2 -translate-y-1/2 rounded-l-full"
-                              style={{
-                                width: 4,
-                                height: '60%',
-                                background: 'linear-gradient(180deg, #22d3ee, #22c55e)',
-                                boxShadow: '0 0 12px rgba(34,197,94,0.5)',
-                              }}
-                            />
-                          )}
+                          {content}
+                          {isActive && <span className="msb-item__bar" aria-hidden="true" />}
                         </a>
                       </li>
                     )
                   })}
                 </ul>
-
-                <div className="mt-3">
-                  <button
-                    type="button"
-                    id={`${servicesId}-trigger`}
-                    aria-expanded={servicesOpen}
-                    aria-controls={`${servicesId}-panel`}
-                    onClick={() => setServicesOpen((v) => !v)}
-                    className="w-full flex items-center justify-between gap-2 px-3 rounded-xl min-h-[52px]"
-                    style={{
-                      color: 'rgba(255,255,255,0.85)',
-                      background: 'rgba(255,255,255,0.04)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                    }}
-                  >
-                    <span className="flex items-center gap-3 font-medium" style={{ fontFamily: 'var(--font-heading)' }}>
-                      <FiSettings size={18} aria-hidden="true" />
-                      Servicios
-                    </span>
-                    <FiChevronDown
-                      size={18}
-                      aria-hidden="true"
-                      style={{
-                        transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transition: 'transform 0.2s',
-                      }}
-                    />
-                  </button>
-                  <div
-                    id={`${servicesId}-panel`}
-                    role="region"
-                    aria-labelledby={`${servicesId}-trigger`}
-                    hidden={!servicesOpen}
-                    className="mt-1 flex flex-col gap-0.5 pl-2"
-                  >
-                    {servicesOpen &&
-                      SERVICE_SUBLINKS.map((sub) => (
-                        <a
-                          key={sub.label}
-                          href={sub.href}
-                          onClick={handleNavClick}
-                          className="flex items-center min-h-[44px] px-4 rounded-lg no-underline text-sm"
-                          style={{ color: 'rgba(255,255,255,0.7)' }}
-                        >
-                          {sub.label}
-                        </a>
-                      ))}
-                  </div>
-                </div>
               </nav>
 
-              <footer className="flex-shrink-0 pt-4 mt-2 border-t space-y-3" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
-                <a
-                  href={WA.hello}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleNavClick}
-                  className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl font-bold text-white no-underline"
-                  style={{
-                    background: 'linear-gradient(135deg, #25D366, #128C7E)',
-                    boxShadow: '0 4px 20px rgba(37,211,102,0.35)',
-                  }}
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href={FACILITO_CTA.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleNavClick}
-                  className="flex items-center justify-center w-full min-h-[48px] rounded-xl font-bold no-underline"
-                  style={{
-                    color: '#6ee7b7',
-                    border: '2px solid rgba(16, 185, 129, 0.45)',
-                    background: 'transparent',
-                  }}
-                >
-                  {FACILITO_CTA.label}
-                </a>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  onClick={handleNavClick}
-                  className="flex items-center justify-center gap-2 text-sm no-underline"
-                  style={{ color: 'rgba(255,255,255,0.65)' }}
-                >
-                  <FiMail size={16} aria-hidden="true" />
-                  {SITE.email}
-                </a>
-                <div className="flex items-center justify-center gap-3 flex-wrap">
+              <div className="msb-foot">
+                <div className="msb-ctas">
+                  <a href={WA.hello} target="_blank" rel="noopener noreferrer" onClick={handleNavClick} className="msb-btn msb-btn--wa">
+                    <FaWhatsapp size={18} aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                  <a href={FACILITO_CTA.href} target="_blank" rel="noopener noreferrer" onClick={handleNavClick} className="msb-btn msb-btn--fac">
+                    Facilito →
+                  </a>
+                </div>
+
+                <div className="msb-socials">
                   {SOCIALS.map((s) => {
                     const SocialIcon = SOCIAL_ICON[s.id]
-                    const disabled = !s.href
-                    const inner = (
-                      <>
-                        {SocialIcon ? <SocialIcon size={18} aria-hidden="true" /> : null}
-                        <span className="absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0">{s.label}</span>
-                      </>
-                    )
-                    if (disabled) {
+                    if (!s.href) {
                       return (
-                        <span
-                          key={s.id}
-                          role="link"
-                          aria-disabled="true"
-                          aria-label={s.label}
-                          className="flex items-center justify-center w-10 h-10 rounded-full opacity-40"
-                          style={{
-                            background: 'rgba(255,255,255,0.06)',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            color: '#fff',
-                          }}
-                        >
-                          {inner}
+                        <span key={s.id} role="link" aria-disabled="true" aria-label={`${s.label} — por confirmar`} className="msb-social">
+                          {SocialIcon ? <SocialIcon size={17} aria-hidden="true" /> : null}
                         </span>
                       )
                     }
+                    const isMail = s.href.startsWith('mailto:')
                     return (
                       <a
                         key={s.id}
                         href={s.href}
-                        target={s.href.startsWith('mailto:') ? undefined : '_blank'}
-                        rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                        target={isMail ? undefined : '_blank'}
+                        rel={isMail ? undefined : 'noopener noreferrer'}
                         onClick={handleNavClick}
                         aria-label={s.label}
-                        className="flex items-center justify-center w-10 h-10 rounded-full no-underline"
-                        style={{
-                          background: 'rgba(255,255,255,0.06)',
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          color: '#fff',
-                        }}
+                        className="msb-social"
                       >
-                        {inner}
+                        {SocialIcon ? <SocialIcon size={17} aria-hidden="true" /> : null}
                       </a>
                     )
                   })}
                 </div>
-                <p
-                  className="text-center text-xs font-semibold tracking-wide pt-1"
-                  style={{ color: 'rgba(255,255,255,0.5)' }}
-                >
-                  REPÚBLICA DOMINICANA 🇩🇴
+
+                <p className="msb-country">
+                  <DrFlag />
+                  REPÚBLICA DOMINICANA
                 </p>
-              </footer>
+              </div>
             </div>
           </motion.aside>
         </>

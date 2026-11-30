@@ -123,8 +123,9 @@ export default memo(function Navbar() {
       >
         <motion.div
           layout={!reduceMotion}
-          className="relative flex items-center justify-between gap-4 px-4 sm:px-6 min-h-[4rem] lg:min-h-[4.25rem] rounded-[1.75rem]"
+          className="relative flex items-center justify-between gap-4 min-h-[4rem] lg:min-h-[4.25rem] rounded-[1.75rem]"
           style={{
+            paddingInline: 'clamp(0.85rem, 2vw, 1.25rem)',
             background: 'rgba(6, 14, 30, 0.82)',
             backdropFilter: 'blur(20px) saturate(1.45)',
             WebkitBackdropFilter: 'blur(20px) saturate(1.45)',
@@ -204,15 +205,19 @@ export default memo(function Navbar() {
               href={FACILITO_CTA.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold no-underline transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-bold no-underline transition-shadow hover:shadow-[0_0_18px_rgba(16,185,129,0.45)]"
               style={{
+                minHeight: 42,
+                padding: '0 1.25rem',
+                whiteSpace: 'nowrap',
                 fontFamily: 'var(--font-heading)',
                 color: '#6ee7b7',
                 background: 'linear-gradient(135deg, #071410 0%, #0d1f1a 100%)',
-                border: '1px solid rgba(16, 185, 129, 0.45)',
+                border: '1px solid rgba(16, 185, 129, 0.55)',
               }}
             >
               {FACILITO_CTA.label}
+              <span aria-hidden="true">→</span>
             </a>
           </div>
 
