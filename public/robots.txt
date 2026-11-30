@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://logiccodespot.com/sitemap.xml
+Sitemap: https://logicodespot.com/sitemap.xml
