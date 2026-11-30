@@ -77,7 +77,7 @@ export default function ContactForm() {
       `📱 *Teléfono:* ${data.phone}\n` +
       `🛠 *Servicio:* ${data.service}\n\n` +
       `📝 *Descripción:*\n${data.description}\n\n` +
-      `✅ _Enviado desde logiccodespot.com_`
+      `✅ _Enviado desde logicodespot.com_`
 
     setTimeout(() => {
       setStatus('sent')
