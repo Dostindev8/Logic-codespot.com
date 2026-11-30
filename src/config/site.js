@@ -72,23 +72,6 @@ export const SOCIALS = Object.freeze([
   { id: 'youtube', label: 'YouTube', href: null },
 ])
 
-export const HERO_COPY = Object.freeze({
-  badge: 'PÁGINAS WEB QUE CONVIERTEN',
-  titleBefore: 'Ideas en ',
-  titleAccent: 'software',
-  titleAfter: ' que impulsan tu éxito.',
-  sub: 'Automatiza, escala y digitaliza tu negocio con sistemas hechos para crecer contigo — desde facturación fiscal hasta plataformas completas.',
-  ctaPrimary: 'Hablar por WhatsApp →',
-  ctaSecondary: 'Ver servicios →',
-  trust: Object.freeze([
-    { icon: 'check', label: '100% DGII' },
-    { icon: 'lock', label: 'Seguro' },
-    { icon: 'bolt', label: 'Soporte 8am–5pm' },
-    { icon: 'heart', label: 'Confidencial' },
-  ]),
-  photo: '/img/brand/hero-ref.jpg',
-})
-
 export const FOUNDER = Object.freeze({
   photo: '/img/brand/founder-portrait.jpg',
   alt: 'Dostin Santana, fundador de Logic Code Spot',
