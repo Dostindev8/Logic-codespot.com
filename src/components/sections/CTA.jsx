@@ -150,7 +150,7 @@ function HoloCard() {
         }
         .holo-avatar img {
           width:100%; height:100%;
-          object-fit:cover; object-position:center top;
+          object-fit:cover; object-position:center 18%;
           border-radius:50%; display:block;
           pointer-events:none;
         }
@@ -289,20 +289,25 @@ export default function CEOSection() {
           inset: 0;
           z-index: 0;
           pointer-events: none;
+          overflow: hidden;
         }
         .ceo-photo-bg img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center top;
+          object-position: center center;
           display: block;
+          /* No blur/filter — keep desk scene sharp */
+          filter: none;
+          transform: none;
         }
         .ceo-photo-scrim {
           position: absolute;
           inset: 0;
+          /* Light readable scrim only — background stays nítido */
           background:
-            linear-gradient(105deg, rgba(6,14,30,0.82) 0%, rgba(6,14,30,0.62) 42%, rgba(6,14,30,0.55) 68%, rgba(6,14,30,0.72) 100%),
-            linear-gradient(180deg, rgba(6,14,30,0.35) 0%, transparent 28%, transparent 72%, rgba(6,14,30,0.55) 100%);
+            linear-gradient(105deg, rgba(6,14,30,0.72) 0%, rgba(6,14,30,0.45) 40%, rgba(6,14,30,0.38) 70%, rgba(6,14,30,0.55) 100%),
+            linear-gradient(180deg, rgba(6,14,30,0.28) 0%, transparent 30%, transparent 70%, rgba(6,14,30,0.42) 100%);
         }
         .ceo-inner {
           display: grid;
@@ -436,10 +441,10 @@ export default function CEOSection() {
       <section id="contacto" className="ceo-section" aria-label="CEO y Fundador">
         <div className="ceo-photo-bg" aria-hidden="true">
           <img
-            src={FOUNDER.photo}
+            src={FOUNDER.background}
             alt=""
-            width={1200}
-            height={1500}
+            width={1920}
+            height={1080}
             loading="lazy"
             decoding="async"
           />

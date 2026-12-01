@@ -3,11 +3,26 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.logicodespot.com" }],
+      "destination": "https://logicodespot.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "logic-codespot-com.vercel.app" }],
+      "destination": "https://logicodespot.com/$1",
+      "permanent": true
+    },
     { "source": "/factp", "destination": "/#facilito", "permanent": true },
     { "source": "/factp/:path*", "destination": "/#facilito", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/((?!assets/|Videos/|img/|images/|projects/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|Videos/|img/|images/|projects/|\\.well-known/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|LCS\\.png).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
