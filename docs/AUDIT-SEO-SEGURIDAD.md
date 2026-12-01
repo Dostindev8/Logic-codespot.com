@@ -86,13 +86,18 @@
 
 ---
 
-## Antes / después (rellenar Fase 8–12)
+## Antes / después (Fases 2–11 aplicadas en código)
 
 | Métrica | Antes (2026-12-01) | Después |
 |---------|-------------------|---------|
-| Canónica GSC | vercel.app (duplicada) | TBD post-redirect |
-| Lighthouse móvil LCP/CLS | No medido este turno | TBD |
-| `npm audit` critical | 1 (`cross-spawn`) | TBD |
+| Canónica GSC | vercel.app (duplicada) | Redirects en `vercel.json` — validar curl post-deploy + GSC (humano) |
+| Hosts www / vercel.app | 200 duplicado | 301/308 → `https://logicodespot.com/$1` |
+| title = og:title = twitter:title | No | Sí (index.html) |
+| meta keywords | Presente | Eliminado |
+| `npm audit` critical | 1 (`cross-spawn`) | **0** tras `npm audit fix` |
+| Founder BG | Retrato vertical cropeado | `founder-desk.jpg` nítido + avatar con `object-position: center 18%` |
+| Build | — | `npm run build` + `npm test` + `npm run verify` OK (2026-12-01) |
+| Lighthouse móvil LCP/CLS | No medido este turno | Pendiente PageSpeed post-deploy |
 
 ---
 
