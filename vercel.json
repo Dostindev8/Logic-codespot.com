@@ -5,12 +5,6 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.logicodespot.com" }],
-      "destination": "https://logicodespot.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
       "has": [{ "type": "host", "value": "logic-codespot-com.vercel.app" }],
       "destination": "https://logicodespot.com/$1",
       "permanent": true
