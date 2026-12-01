@@ -6,7 +6,7 @@
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "logic-codespot-com.vercel.app" }],
-      "destination": "https://logicodespot.com/$1",
+      "destination": "https://www.logicodespot.com/$1",
       "permanent": true
     },
     { "source": "/factp", "destination": "/#facilito", "permanent": true },

@@ -90,8 +90,8 @@
 
 | Métrica | Antes (2026-12-01) | Después |
 |---------|-------------------|---------|
-| Canónica GSC | vercel.app (duplicada) | Redirects en `vercel.json` — validar curl post-deploy + GSC (humano) |
-| Hosts www / vercel.app | 200 duplicado | 301/308 → `https://logicodespot.com/$1` |
+| Canónica GSC | vercel.app (duplicada) → luego loop apex↔www | `www` 200 + canónica www (2026-12-01 tarde) |
+| Hosts www / vercel.app | 200 duplicado / loop | apex 308→www 200; loop roto (PR #10) |
 | title = og:title = twitter:title | No | Sí (index.html) |
 | meta keywords | Presente | Eliminado |
 | `npm audit` critical | 1 (`cross-spawn`) | **0** tras `npm audit fix` |
@@ -101,10 +101,14 @@
 
 ---
 
+## Incidente indexación (2026-12-01 PM)
+
+Causa raíz de “no aparece en Google”: **bucle 308** `logicodespot.com` ↔ `www` (Vercel Primary=www + vercel.json www→apex). `site:logicodespot.com` = 0 hits. Loop roto; canónica alineada a `https://www.logicodespot.com`.
+
 ## Bloqueadores 🔒 (fuera de código)
 
-1. Vercel Domains: primary = `logicodespot.com`; www redirect  
-2. GSC propiedad Dominio + enviar sitemap + validar corrección canónica  
-3. Confirmar Instagram oficial (`lcs.dominican` vs `logicodespot`)  
-4. Correo para `security.txt`  
-5. Rotación si aparece secreto (ninguno hallado hoy)
+1. GSC: propiedad URL-prefix `https://www.logicodespot.com` · enviar sitemap · Solicitar indexación (días–semanas)  
+2. Opcional brand: en Vercel Domains, Edit apex → Connect to Production (dejar de redirigir a www) si se quiere canónica sin www  
+3. Revisar avisos “DNS Change Recommended” en Vercel vs IONOS  
+4. Correo definitivo para `security.txt`  
+5. Bio IG → `https://www.logicodespot.com`

@@ -17,7 +17,8 @@ import { FACILITO_CONTENT } from '../content/facilito'
 export { EMAIL }
 
 /** Canonical production origin — one source for meta, sitemap, robots, JSON-LD. */
-export const SITE_URL = 'https://logicodespot.com'
+/** Must match Vercel Production domain (currently www until apex is set Primary). */
+export const SITE_URL = 'https://www.logicodespot.com'
 export const SITE_NAME = BUSINESS_NAME
 
 export const SITE = Object.freeze({
