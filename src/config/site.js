@@ -16,9 +16,14 @@ import { FACILITO_CONTENT } from '../content/facilito'
 
 export { EMAIL }
 
+/** Canonical production origin — one source for meta, sitemap, robots, JSON-LD. */
+export const SITE_URL = 'https://logicodespot.com'
+export const SITE_NAME = BUSINESS_NAME
+
 export const SITE = Object.freeze({
   name: BUSINESS_NAME,
   tagline: TAGLINE,
+  url: SITE_URL,
   email: EMAIL,
   phone: PHONE,
   whatsappNumber: WHATSAPP_NUMBER,
@@ -64,16 +69,21 @@ export const COMPANY_LINKS = Object.freeze([
 /**
  * Socials — null href = POR CONFIRMAR (render disabled, no dead # links)
  */
+export const GITHUB_URL = 'https://github.com/Dostindev8'
+
 export const SOCIALS = Object.freeze([
   { id: 'instagram', label: 'Instagram', href: INSTAGRAM_URL },
   { id: 'linkedin', label: 'LinkedIn', href: LINKEDIN_URL },
-  { id: 'github', label: 'GitHub', href: null },
+  { id: 'github', label: 'GitHub', href: GITHUB_URL },
   { id: 'email', label: 'Correo', href: `mailto:${EMAIL}` },
   { id: 'youtube', label: 'YouTube', href: null },
 ])
 
 export const FOUNDER = Object.freeze({
+  /** Circular avatar / card portrait — face crop only */
   photo: '/img/brand/founder-portrait.jpg',
+  /** Full-bleed section background — sharp desk scene, no person crop */
+  background: '/img/founder-desk.jpg',
   alt: 'Dostin Santana, fundador de Logic Code Spot',
 })
 

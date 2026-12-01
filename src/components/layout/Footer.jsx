@@ -352,7 +352,7 @@ export default function Footer() {
                       key={id}
                       href={href}
                       target={isMail ? undefined : '_blank'}
-                      rel={isMail ? undefined : 'noopener noreferrer'}
+                      rel={isMail ? undefined : 'me noopener noreferrer'}
                       aria-label={label}
                       className="lcs-ft-social"
                     >
