@@ -26,7 +26,7 @@ export default function VideoGrid({ withProjects = false }) {
         .lcs-videos--stacked {
           margin-top: clamp(3rem, 6vw, 5rem);
           padding-top: clamp(2rem, 4vw, 3rem);
-          border-top: 1px solid var(--border-subtle);
+          border-top: 1px solid rgba(59, 130, 246, 0.22);
         }
         .lcs-videos-grid {
           display: grid;
@@ -36,22 +36,30 @@ export default function VideoGrid({ withProjects = false }) {
         @media (min-width: 768px) {
           .lcs-videos-grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
         }
-        @media (min-width: 1280px) {
+        @media (min-width: 1024px) {
           .lcs-videos-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
         }
         .lcs-video-card {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--lcs-navy-800) 78%, transparent),
+            color-mix(in srgb, var(--lcs-navy-950) 92%, transparent)
+          );
+          border: 1px solid rgba(59, 130, 246, 0.35);
           border-radius: 20px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
+          box-shadow:
+            0 0 0 1px rgba(34, 211, 238, 0.06),
+            0 18px 50px rgba(0, 0, 0, 0.4),
+            0 0 26px rgba(59, 130, 246, 0.12);
           transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s var(--ease-out-expo);
         }
         @media (hover: hover) and (pointer: fine) {
           .lcs-video-card:hover {
-            border-color: var(--border-glow);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+            border-color: rgba(34, 211, 238, 0.7);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 36px rgba(34, 211, 238, 0.28);
             transform: translateY(-4px);
           }
         }
@@ -59,7 +67,7 @@ export default function VideoGrid({ withProjects = false }) {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 9;
-          background: var(--bg-void);
+          background: var(--lcs-navy-950);
           overflow: hidden;
         }
         .lcs-video-idle {
@@ -78,27 +86,49 @@ export default function VideoGrid({ withProjects = false }) {
           outline: 2px solid var(--accent-cyan, #22d3ee);
           outline-offset: -2px;
         }
+        .lcs-video-poster-bg {
+          position: absolute;
+          inset: -12%;
+          width: 124%;
+          height: 124%;
+          object-fit: cover;
+          object-position: center;
+          filter: blur(18px) saturate(1.05);
+          transform: scale(1.08);
+          opacity: 0.55;
+          pointer-events: none;
+        }
         .lcs-video-poster {
+          position: relative;
+          z-index: 1;
           width: 100%;
           height: 100%;
-          object-fit: contain;
-          object-position: center;
+          object-fit: cover;
+          object-position: center top;
           display: block;
-          background: var(--bg-void);
+          background: transparent;
         }
         .lcs-video-scrim {
           position: absolute;
           inset: 0;
-          background: linear-gradient(180deg, rgba(10,11,15,0.15) 0%, rgba(10,11,15,0.55) 100%);
+          z-index: 1;
+          background: linear-gradient(
+            180deg,
+            rgba(6, 14, 30, 0.12) 0%,
+            rgba(6, 14, 30, 0.5) 100%
+          );
           pointer-events: none;
         }
         .lcs-video-play {
           position: absolute;
           top: 50%;
           left: 50%;
+          z-index: 2;
           transform: translate(-50%, -50%);
           width: 3.5rem;
           height: 3.5rem;
+          min-width: 44px;
+          min-height: 44px;
           border-radius: 9999px;
           display: flex;
           align-items: center;
@@ -122,11 +152,12 @@ export default function VideoGrid({ withProjects = false }) {
           border: 1px solid rgba(255,255,255,0.28);
           border-radius: 9999px;
           color: #fff;
-          background: rgba(10,11,15,0.76);
+          background: rgba(6, 14, 30, 0.78);
           font: 600 0.875rem var(--font-heading);
           white-space: nowrap;
           pointer-events: none;
           transition: background 0.3s, transform 0.3s var(--ease-out-expo);
+          z-index: 2;
         }
         @media (hover: hover) and (pointer: fine) {
           .lcs-video-idle:hover .lcs-video-play {
@@ -135,7 +166,7 @@ export default function VideoGrid({ withProjects = false }) {
           }
           .lcs-video-idle-link:hover .lcs-video-external {
             transform: translate(-50%, -50%) scale(1.05);
-            background: rgba(10,11,15,0.92);
+            background: rgba(6, 14, 30, 0.92);
           }
         }
         .lcs-video-chip {
@@ -148,8 +179,8 @@ export default function VideoGrid({ withProjects = false }) {
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: var(--text-primary);
-          background: rgba(10,11,15,0.82);
-          border: 1px solid var(--border-subtle);
+          background: rgba(6, 14, 30, 0.85);
+          border: 1px solid rgba(59, 130, 246, 0.35);
           padding: 0.28rem 0.55rem;
           border-radius: 9999px;
           font-family: var(--font-heading);
@@ -159,7 +190,7 @@ export default function VideoGrid({ withProjects = false }) {
           height: 100%;
           object-fit: contain;
           display: block;
-          background: #000;
+          background: var(--lcs-navy-950);
         }
         .lcs-video-title {
           font-family: var(--font-heading);

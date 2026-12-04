@@ -49,8 +49,31 @@ export default function VideoCard({
     [start],
   );
 
+  const onPosterError = useCallback((e) => {
+    const el = e.currentTarget
+    if (el.dataset.fallback) return
+    el.dataset.fallback = "1"
+    el.src = /\.webp$/i.test(poster)
+      ? poster.replace(
+          /\.webp$/i,
+          /dashboard|Logiccoded|Vendelette/i.test(poster) ? ".png" : ".jpeg",
+        )
+      : poster
+  }, [poster])
+
   const idleContent = (
     <>
+      <img
+        src={poster}
+        alt=""
+        className="lcs-video-poster-bg"
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        width={1280}
+        height={720}
+        onError={onPosterError}
+      />
       <img
         src={poster}
         alt=""
@@ -59,14 +82,7 @@ export default function VideoCard({
         decoding="async"
         width={1280}
         height={720}
-        onError={(e) => {
-          const el = e.currentTarget
-          if (el.dataset.fallback) return
-          el.dataset.fallback = "1"
-          el.src = /\.webp$/i.test(poster)
-            ? poster.replace(/\.webp$/i, /dashboard|Logiccoded|Vendelette/i.test(poster) ? ".png" : ".jpeg")
-            : poster
-        }}
+        onError={onPosterError}
       />
       <span className="lcs-video-scrim" aria-hidden="true" />
       {href ? (
