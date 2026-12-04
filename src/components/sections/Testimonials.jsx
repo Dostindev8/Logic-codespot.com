@@ -159,7 +159,7 @@ export default function ContactForm() {
         }
         .cf-input::placeholder, .cf-textarea::placeholder { color: rgba(255,255,255,0.24); }
         .cf-select { cursor: pointer; }
-        .cf-select option { background: #0d1030; color: #fff; }
+        .cf-select option { background: var(--lcs-navy-900); color: #fff; }
         .cf-textarea { resize: vertical; min-height: 130px; line-height: 1.7; }
         .cf-input:focus, .cf-select:focus, .cf-textarea:focus {
           border-color: rgba(59,130,246,0.55);
