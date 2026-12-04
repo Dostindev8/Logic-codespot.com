@@ -21,7 +21,7 @@ const clients = [
 
 const ClientAvatar = memo(function ClientAvatar({ client, size = 36 }) {
   return (
-    <div style={{ width: size, height: size, borderRadius: '50%', border: '2px solid #0a0e27', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: client.bg }}>
+    <div style={{ width: size, height: size, borderRadius: '50%', border: '2px solid var(--lcs-navy-950)', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: client.bg }}>
       {client.src ? (
         <img src={client.src} alt={client.alt} width={size} height={size} loading="lazy"
           style={{ width: '100%', height: '100%', objectFit: 'contain' }}

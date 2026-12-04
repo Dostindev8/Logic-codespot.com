@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|Videos/|img/|images/|projects/|\\.well-known/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|LCS\\.png).*)",
+      "source": "/((?!assets/|Videos/|img/|images/|projects/|icons/|\\.well-known/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.ico|favicon-48\\.png|LCS\\.png).*)",
       "destination": "/index.html"
     }
   ],

@@ -297,7 +297,7 @@ export default function Facilito() {
           overflow: hidden;
           border: 1px solid rgba(255,255,255,.12);
           border-radius: 1.5rem;
-          background: #070916;
+          background: var(--lcs-navy-950);
           box-shadow: 0 32px 72px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04);
           aspect-ratio: 350 / 590;
         }
