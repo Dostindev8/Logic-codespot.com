@@ -343,11 +343,16 @@ export default function Portfolio() {
           border-bottom: 1px solid transparent;
         }
         .pf-filters-wrap.is-stuck {
-          background: linear-gradient(180deg, rgba(10,11,15,0.96) 0%, rgba(10,11,15,0.88) 78%, rgba(10,11,15,0.42) 100%);
+          background: linear-gradient(
+            180deg,
+            rgba(6, 14, 30, 0.96) 0%,
+            rgba(10, 22, 40, 0.9) 78%,
+            rgba(6, 14, 30, 0.4) 100%
+          );
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
-          border-bottom-color: var(--border-subtle);
-          box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+          border-bottom-color: rgba(59, 130, 246, 0.28);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
         }
         @media (min-width: 1024px) {
           .pf-filters-wrap { top: 4.75rem; margin-bottom: 3.5rem; }
@@ -421,7 +426,7 @@ export default function Portfolio() {
           overflow: hidden; flex-shrink: 0;
           background:
             radial-gradient(70% 60% at 50% 100%, rgba(59,130,246,0.28), transparent 70%),
-            linear-gradient(180deg, rgba(6,14,30,0.9), rgba(10,24,52,0.9));
+            linear-gradient(180deg, var(--lcs-navy-950), var(--lcs-navy-800));
           border-bottom: 1px solid rgba(59,130,246,0.25);
           padding: 0.75rem;
         }
