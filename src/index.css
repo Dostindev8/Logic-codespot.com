@@ -74,20 +74,42 @@
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
-  /* ── Design System v2 (Portfolio+) — do not reuse in Hero ── */
-  --bg-void: #0a0b0f;
-  --bg-surface: #12141b;
-  --bg-surface-2: #1b1e29;
+  /* ── Navy scale (canonical = theme-color / footer band) ── */
+  --lcs-navy-950: #060e1e;
+  --lcs-navy-900: #0a1628;
+  --lcs-navy-800: #0f2044;
+  --lcs-navy-700: #152a52;
+  --grad-section: linear-gradient(
+    180deg,
+    var(--lcs-navy-950) 0%,
+    var(--lcs-navy-900) 48%,
+    var(--lcs-navy-950) 100%
+  );
+  --grad-section-soft: linear-gradient(
+    180deg,
+    var(--lcs-navy-950) 0%,
+    var(--lcs-navy-800) 42%,
+    var(--lcs-navy-950) 100%
+  );
+
+  /* ── Design System v2 surfaces — aliased to navy (no charcoal drift) ── */
+  --bg-void: var(--lcs-navy-950);
+  --bg-surface: var(--lcs-navy-900);
+  --bg-surface-2: var(--lcs-navy-800);
   --accent-primary: #7c5cff;
   --accent-primary-2: #a78bfa;
   --accent-cyan: #22d3ee;
   --accent-amber: #f5a524;
   --text-primary: #f4f4f6;
   --text-secondary: #9a9dae;
-  --border-subtle: #24273a;
-  --border-glow: rgba(124, 92, 255, 0.35);
-  --gradient-signature: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
-  --gradient-surface: linear-gradient(180deg, rgba(124, 92, 255, 0.08) 0%, rgba(10, 11, 15, 0) 60%);
+  --border-subtle: rgba(59, 130, 246, 0.22);
+  --border-glow: rgba(34, 211, 238, 0.35);
+  --gradient-signature: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
+  --gradient-surface: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0.1) 0%,
+    rgba(6, 14, 30, 0) 60%
+  );
 }
 
 * {
@@ -215,7 +237,7 @@ a {
   padding-bottom: var(--section-py);
 }
 .section-alt {
-  background: rgba(0, 0, 0, 0.15);
+  background: color-mix(in srgb, var(--lcs-navy-800) 35%, transparent);
 }
 .section-divider {
   height: 1px;
@@ -1253,28 +1275,39 @@ section:not(#inicio) {
   background: transparent;
 }
 .section-backdrop__base--deep {
-  background: linear-gradient(180deg, #060e1e 0%, #0a1628 50%, #060e1e 100%);
+  background: var(--grad-section);
 }
 .section-backdrop__base--services {
-  background: linear-gradient(180deg, #060e1e 0%, #0f2044 42%, #060e1e 100%);
+  background: var(--grad-section-soft);
 }
 .section-backdrop__base--stats {
-  background: linear-gradient(180deg, #060e1e, #0a1628, #060e1e);
+  background: var(--grad-section);
 }
 .section-backdrop__base--benefits {
-  background: linear-gradient(180deg, #0a1628 0%, #060e1e 100%);
+  background: linear-gradient(180deg, var(--lcs-navy-900) 0%, var(--lcs-navy-950) 100%);
 }
 .section-backdrop__base--factp {
-  background: linear-gradient(180deg, #060e1e 0%, #0a1628 55%, #060e1e 100%);
+  background: linear-gradient(
+    180deg,
+    var(--lcs-navy-950) 0%,
+    var(--lcs-navy-900) 55%,
+    var(--lcs-navy-950) 100%
+  );
 }
 .section-backdrop__base--portfolio {
-  background: linear-gradient(180deg, #060e1e 0%, var(--bg-void) 42%, var(--bg-surface) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--lcs-navy-950) 0%,
+    var(--lcs-navy-900) 38%,
+    var(--lcs-navy-800) 72%,
+    var(--lcs-navy-950) 100%
+  );
 }
 .section-backdrop__base--contact {
-  background: linear-gradient(180deg, #0a0e27 0%, #0c0f2a 50%, #0a0e27 100%);
+  background: var(--grad-section);
 }
 .section-backdrop__base--founder {
-  background: linear-gradient(180deg, #060e1e 0%, #0a1628 100%);
+  background: linear-gradient(180deg, var(--lcs-navy-950) 0%, var(--lcs-navy-900) 100%);
 }
 
 .section-backdrop__stars {
@@ -1332,8 +1365,8 @@ section:not(#inicio) {
 .section-backdrop__orb--benefits.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.1); }
 .section-backdrop__orb--factp.section-backdrop__orb--a { background: rgba(59, 130, 246, 0.15); }
 .section-backdrop__orb--factp.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.09); }
-.section-backdrop__orb--portfolio.section-backdrop__orb--a { background: rgba(124, 92, 255, 0.16); }
-.section-backdrop__orb--portfolio.section-backdrop__orb--b { background: rgba(34, 211, 238, 0.08); }
+.section-backdrop__orb--portfolio.section-backdrop__orb--a { background: rgba(59, 130, 246, 0.18); }
+.section-backdrop__orb--portfolio.section-backdrop__orb--b { background: rgba(34, 211, 238, 0.1); }
 .section-backdrop__orb--contact.section-backdrop__orb--a { background: rgba(59, 130, 246, 0.12); }
 .section-backdrop__orb--contact.section-backdrop__orb--b { background: rgba(16, 185, 129, 0.07); }
 .section-backdrop__orb--founder.section-backdrop__orb--a { background: rgba(30, 64, 175, 0.2); }
