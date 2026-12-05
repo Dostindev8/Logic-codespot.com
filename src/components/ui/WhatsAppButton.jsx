@@ -95,6 +95,7 @@ export default function WhatsAppButton({ hideWhenTargetVisible }) {
 
       <motion.a
         href={WHATSAPP_HELLO}
+        data-analytics="click_whatsapp"
         target="_blank"
         rel="noopener noreferrer"
         onMouseEnter={() => setTooltip(true)}

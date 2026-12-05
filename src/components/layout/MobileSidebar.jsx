@@ -420,7 +420,15 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
 
               <div className="msb-foot">
                 <div className="msb-ctas">
-                  <a href={WA.hello} target="_blank" rel="noopener noreferrer" onClick={handleNavClick} className="msb-btn msb-btn--wa">
+                  <a
+                    href={WA.hello}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleNavClick}
+                    className="msb-btn msb-btn--wa"
+                    aria-label="Escribir a Logic Code Spot por WhatsApp"
+                    data-analytics="click_whatsapp"
+                  >
                     <FaWhatsapp size={18} aria-hidden="true" />
                     WhatsApp
                   </a>
@@ -440,6 +448,7 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
                       )
                     }
                     const isMail = s.href.startsWith('mailto:')
+                    const isIg = s.id === 'instagram'
                     return (
                       <a
                         key={s.id}
@@ -447,8 +456,9 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
                         target={isMail ? undefined : '_blank'}
                         rel={isMail ? undefined : 'noopener noreferrer'}
                         onClick={handleNavClick}
-                        aria-label={s.label}
+                        aria-label={s.ariaLabel || s.label}
                         className="msb-social"
+                        data-analytics={isIg ? 'click_instagram' : undefined}
                       >
                         {SocialIcon ? <SocialIcon size={17} aria-hidden="true" /> : null}
                       </a>

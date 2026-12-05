@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-DO">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,17 +8,17 @@
     <!-- Prevent iOS from auto-detecting phone numbers -->
     <meta name="format-detection" content="telephone=no" />
 
-    <title>Logic Code Spot | Desarrollo web y software a medida en República Dominicana</title>
-    <meta name="description" content="Impulsa tu negocio con sitios web, apps y sistemas a medida en RD. Descubre Facilito y cotiza con Logic Code Spot hoy." />
-    <meta name="author" content="Logic Code Spot" />
+    <title>Logic Code Spot | Software a medida en República Dominicana</title>
+    <meta name="description" content="Software a la medida en RD: páginas web, apps móviles, sistemas de gestión, automatizaciones y Facilito. Atención en español e inglés." />
+    <meta name="author" content="Logic Code Spot Software Solutions" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#060e1e" />
 
     <!-- Open Graph — aligned with title/description -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Logic Code Spot" />
-    <meta property="og:title" content="Logic Code Spot | Desarrollo web y software a medida en República Dominicana" />
-    <meta property="og:description" content="Impulsa tu negocio con sitios web, apps y sistemas a medida en RD. Descubre Facilito y cotiza con Logic Code Spot hoy." />
+    <meta property="og:title" content="Logic Code Spot | Software a medida en República Dominicana" />
+    <meta property="og:description" content="Software a la medida en RD: páginas web, apps móviles, sistemas de gestión, automatizaciones y Facilito. Atención en español e inglés." />
     <meta property="og:image" content="https://www.logicodespot.com/images/facilito/facilito-og.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -28,9 +28,10 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Logic Code Spot | Desarrollo web y software a medida en República Dominicana" />
-    <meta name="twitter:description" content="Impulsa tu negocio con sitios web, apps y sistemas a medida en RD. Descubre Facilito y cotiza con Logic Code Spot hoy." />
+    <meta name="twitter:title" content="Logic Code Spot | Software a medida en República Dominicana" />
+    <meta name="twitter:description" content="Software a la medida en RD: páginas web, apps móviles, sistemas de gestión, automatizaciones y Facilito." />
     <meta name="twitter:image" content="https://www.logicodespot.com/images/facilito/facilito-og.webp" />
+    <meta name="twitter:image:alt" content="Logic Code Spot — desarrollo web y Facilito para negocios en República Dominicana" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png" />
@@ -54,7 +55,7 @@
     <!-- Google Fonts — display=swap prevents invisible text during load -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Structured Data — Organization + WebSite (+ Facilito product). No invented ratings. -->
+    <!-- Structured Data — Organization + WebSite (+ Facilito). No invented ratings/street address. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -62,8 +63,8 @@
         {
           "@type": "Organization",
           "@id": "https://www.logicodespot.com/#organization",
-          "name": "Logic Code Spot",
-          "alternateName": "LCS",
+          "name": "Logic Code Spot Software Solutions",
+          "alternateName": ["Logic Code Spot", "LCS"],
           "url": "https://www.logicodespot.com/",
           "logo": {
             "@type": "ImageObject",
@@ -73,24 +74,16 @@
             "contentUrl": "https://www.logicodespot.com/icons/icon-512.png"
           },
           "image": "https://www.logicodespot.com/icons/icon-512.png",
-          "description": "Desarrollo de sitios web, aplicaciones y sistemas a medida en República Dominicana.",
+          "description": "Desarrollo de sitios web, aplicaciones móviles, juegos, sistemas de gestión de negocios y automatizaciones a la medida. Atención en español e inglés.",
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+1-849-473-7963",
             "contactType": "customer service",
-            "availableLanguage": "Spanish"
+            "availableLanguage": ["Spanish", "English"]
           },
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "DO",
-            "addressLocality": "Santo Domingo"
-          },
-          "areaServed": {
-            "@type": "Country",
-            "name": "República Dominicana"
-          },
+          "areaServed": "Worldwide",
           "sameAs": [
-            "https://www.instagram.com/logicodespot",
+            "https://www.instagram.com/logicodespot/",
             "https://do.linkedin.com/in/dostin-santana-0138b6245",
             "https://github.com/Dostindev8"
           ]
@@ -106,11 +99,23 @@
           "provider": { "@type": "Organization", "@id": "https://www.logicodespot.com/#organization" }
         },
         {
+          "@type": "OfferCatalog",
+          "@id": "https://www.logicodespot.com/#services",
+          "name": "Servicios Logic Code Spot",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Páginas web a la medida" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicaciones móviles" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas de gestión para negocios" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatizaciones" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Facilito — gestión de negocio" } }
+          ]
+        },
+        {
           "@type": "WebSite",
           "@id": "https://www.logicodespot.com/#website",
           "name": "Logic Code Spot",
           "url": "https://www.logicodespot.com/",
-          "inLanguage": "es-DO",
+          "inLanguage": "es",
           "publisher": { "@type": "Organization", "@id": "https://www.logicodespot.com/#organization" }
         }
       ]

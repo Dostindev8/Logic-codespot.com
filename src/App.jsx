@@ -13,10 +13,12 @@ import SmoothScrollProvider from './components/providers/SmoothScrollProvider'
 import ErrorBoundary from './components/ErrorBoundary'
 import { shouldSkipIntro } from './utils/runtime'
 import { WHATSAPP_HELLO } from './config/constants'
+import { bindAnalyticsDelegation } from './utils/analytics'
 
 const IntroScene = lazy(() => import('./components/IntroScene/IntroScene'))
 const Portfolio = lazy(() => import('./components/sections/Portfolio'))
 const Testimonials = lazy(() => import('./components/sections/Testimonials'))
+const InstagramFeed = lazy(() => import('./components/sections/InstagramFeed'))
 
 function IntroFallback() {
   return (
@@ -92,6 +94,8 @@ function HomeShell({ softEnter = false }) {
     }
   }, [softEnter])
 
+  useEffect(() => bindAnalyticsDelegation(), [])
+
   return (
     <>
       {softEnter && !bridgeGone && (
@@ -114,6 +118,8 @@ function HomeShell({ softEnter = false }) {
               <Portfolio />
               <div className="section-divider" />
               <Testimonials />
+              <div className="section-divider" />
+              <InstagramFeed />
             </Suspense>
             <div className="section-divider" />
             <CEOSection />

@@ -4,6 +4,8 @@ import { FiChevronRight, FiMail, FiTrendingUp, FiShield } from 'react-icons/fi'
 import {
   SITE,
   EMAIL,
+  PHONE_TEL,
+  TELEFONO_VISIBLE,
   FOOTER_COPY,
   WA,
   SOCIALS,
@@ -337,8 +339,16 @@ export default function Footer() {
                 <FiMail size={17} aria-hidden="true" />
                 {EMAIL}
               </a>
+              <a
+                href={PHONE_TEL}
+                className="lcs-ft-email"
+                aria-label={`Llamar a Logic Code Spot al ${TELEFONO_VISIBLE}`}
+                data-analytics="click_telefono"
+              >
+                {TELEFONO_VISIBLE}
+              </a>
               <nav className="lcs-ft-socials" aria-label="Redes sociales">
-                {SOCIALS.map(({ id, label, href }) => {
+                {SOCIALS.map(({ id, label, href, ariaLabel }) => {
                   if (!href) {
                     return (
                       <span key={id} role="link" aria-disabled="true" title="Por confirmar" aria-label={`${label} — por confirmar`} className="lcs-ft-social">
@@ -347,14 +357,16 @@ export default function Footer() {
                     )
                   }
                   const isMail = href.startsWith('mailto:')
+                  const isIg = id === 'instagram'
                   return (
                     <a
                       key={id}
                       href={href}
                       target={isMail ? undefined : '_blank'}
                       rel={isMail ? undefined : 'me noopener noreferrer'}
-                      aria-label={label}
+                      aria-label={ariaLabel || label}
                       className="lcs-ft-social"
+                      data-analytics={isIg ? 'click_instagram' : undefined}
                     >
                       <SocialIcon id={id} />
                     </a>
