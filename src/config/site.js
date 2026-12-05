@@ -7,34 +7,47 @@ import {
   TAGLINE,
   EMAIL,
   PHONE,
+  PHONE_TEL,
+  TELEFONO_VISIBLE,
+  WHATSAPP_E164,
   WHATSAPP_NUMBER,
   WHATSAPP_HELLO,
+  WHATSAPP_URL,
   INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
   LINKEDIN_URL,
+  SITE_URL as CANONICAL_SITE_URL,
+  SITE_NAME as CANONICAL_SITE_NAME,
+  SITE_LEGAL_NAME,
+  buildWhatsAppUrl,
 } from './constants'
 import { FACILITO_CONTENT } from '../content/facilito'
 
-export { EMAIL }
+export { EMAIL, PHONE_TEL, TELEFONO_VISIBLE, INSTAGRAM_HANDLE, WHATSAPP_URL, SITE_LEGAL_NAME }
 
 /** Canonical production origin — one source for meta, sitemap, robots, JSON-LD. */
-/** Must match Vercel Production domain (currently www until apex is set Primary). */
-export const SITE_URL = 'https://www.logicodespot.com'
-export const SITE_NAME = BUSINESS_NAME
+/** Must match Vercel Production domain (www). Apex + vercel.app redirect here. */
+export const SITE_URL = CANONICAL_SITE_URL
+export const SITE_NAME = CANONICAL_SITE_NAME
 
 export const SITE = Object.freeze({
   name: BUSINESS_NAME,
+  legalName: SITE_LEGAL_NAME,
   tagline: TAGLINE,
   url: SITE_URL,
   email: EMAIL,
   phone: PHONE,
+  phoneTel: PHONE_TEL,
   whatsappNumber: WHATSAPP_NUMBER,
+  whatsappE164: WHATSAPP_E164,
+  instagramUrl: INSTAGRAM_URL,
+  instagramHandle: INSTAGRAM_HANDLE,
   locale: 'es-DO',
   year: () => new Date().getFullYear(),
 })
 
 export function waUrl(message) {
-  const text = encodeURIComponent(message)
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+  return buildWhatsAppUrl(message)
 }
 
 export const WA = Object.freeze({
@@ -73,11 +86,31 @@ export const COMPANY_LINKS = Object.freeze([
 export const GITHUB_URL = 'https://github.com/Dostindev8'
 
 export const SOCIALS = Object.freeze([
-  { id: 'instagram', label: 'Instagram', href: INSTAGRAM_URL },
-  { id: 'linkedin', label: 'LinkedIn', href: LINKEDIN_URL },
-  { id: 'github', label: 'GitHub', href: GITHUB_URL },
-  { id: 'email', label: 'Correo', href: `mailto:${EMAIL}` },
-  { id: 'youtube', label: 'YouTube', href: null },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: INSTAGRAM_URL,
+    ariaLabel: `Abrir Instagram de Logic Code Spot (${INSTAGRAM_HANDLE})`,
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: LINKEDIN_URL,
+    ariaLabel: 'Abrir LinkedIn de Dostin Santana',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: GITHUB_URL,
+    ariaLabel: 'Abrir GitHub de Dostindev8',
+  },
+  {
+    id: 'email',
+    label: 'Correo',
+    href: `mailto:${EMAIL}`,
+    ariaLabel: `Enviar correo a ${EMAIL}`,
+  },
+  { id: 'youtube', label: 'YouTube', href: null, ariaLabel: 'YouTube — por confirmar' },
 ])
 
 export const FOUNDER = Object.freeze({
