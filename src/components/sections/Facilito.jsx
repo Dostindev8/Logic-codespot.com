@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import { FACILITO_CONTENT } from '../../content/facilito'
+import FacilitoShowcase from './FacilitoShowcase'
 
 function ProductStat({ value, label }) {
   return (
@@ -23,7 +24,7 @@ function FeatureCard({ icon, label, state }) {
 
 export default function Facilito() {
   const reduceMotion = useReducedMotion()
-  const { badge, title, description, stats, features, floatingBadges, ctas, image } = FACILITO_CONTENT
+  const { badge, title, description, stats, features, floatingBadges, ctas } = FACILITO_CONTENT
   const entrance = (delay = 0) => reduceMotion
     ? {}
     : {
@@ -93,20 +94,7 @@ export default function Facilito() {
             })}
             className="facilito-visual"
           >
-            <div className="facilito-device">
-              <picture>
-                <source srcSet={image.avif} type="image/avif" />
-                <img
-                  src={image.webp}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="facilito-device__image"
-                />
-              </picture>
-            </div>
+            <FacilitoShowcase />
             <ul className="facilito-floating-badges" aria-label="Funciones destacadas">
               {floatingBadges.map((label) => <li key={label}>{label}</li>)}
             </ul>
@@ -291,23 +279,7 @@ export default function Facilito() {
           justify-items: center;
           min-width: 0;
         }
-        .facilito-device {
-          position: relative;
-          width: min(100%, 22rem);
-          overflow: hidden;
-          border: 1px solid rgba(255,255,255,.12);
-          border-radius: 1.5rem;
-          background: var(--lcs-navy-950);
-          box-shadow: 0 32px 72px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04);
-          aspect-ratio: 350 / 590;
-        }
-        .facilito-device picture,
-        .facilito-device__image {
-          display: block;
-          width: 100%;
-          height: 100%;
-        }
-        .facilito-device__image { object-fit: cover; }
+        .facilito-visual { width: 100%; }
         .facilito-floating-badges {
           display: flex;
           flex-wrap: wrap;
@@ -328,16 +300,19 @@ export default function Facilito() {
           .facilito-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .facilito-feature { min-height: 4rem; }
         }
+        @media (min-width: 768px) {
+          .facilito-layout { grid-template-columns: minmax(0, 1fr); }
+        }
         @media (min-width: 1024px) {
-          .facilito-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr); }
-          .facilito-visual { padding: 1rem; }
-          .facilito-floating-badges li:first-child,
-          .facilito-floating-badges li:last-child { position: absolute; }
-          .facilito-floating-badges li:first-child { top: 18%; left: 0; }
-          .facilito-floating-badges li:last-child { right: 0; bottom: 20%; }
+          .facilito-layout { grid-template-columns: minmax(0, 1.05fr) minmax(22rem, .95fr); }
+          .facilito-visual { padding: 0.25rem; }
+        }
+        @media (max-width: 767px) {
+          .facilito-section .container-xl { padding-inline: 16px; }
+          .facilito-floating-badges { display: none; }
         }
         @media (max-width: 360px) {
-          .facilito-section .container-xl { padding-inline: 1rem; }
+          .facilito-section .container-xl { padding-inline: 16px; }
           .facilito-actions { display: grid; }
           .facilito-button { width: 100%; }
         }

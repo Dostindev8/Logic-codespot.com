@@ -110,12 +110,50 @@
     rgba(59, 130, 246, 0.1) 0%,
     rgba(6, 14, 30, 0) 60%
   );
+
+  /* Podium stage — Facilito product + founder card */
+  --stage-bg-from: #050B1F;
+  --stage-bg-to: #0A1A3F;
+  --stage-blue: #1E6BFF;
+  --stage-cyan: #2EC5FF;
+  --stage-gold: #E0B04A;
+  --stage-muted: #A9B6D3;
+  --founder-violet: #9B8CFF;
+  --fac-green: #00875A;
+  --fac-amber: #F5A800;
+  --fac-danger: #D92D20;
+  --fac-danger-bg: #FDE2E2;
+  --fac-ink: #122033;
+  --fac-screen: #F4F7FB;
+  --fac-card: #FFFFFF;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.stage-reveal.is-armed:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.stage-reveal.is-armed.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-reveal,
+  .stage-reveal.is-armed:not(.is-in),
+  .stage-reveal.is-armed.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Unlayered, this reset beat Tailwind utilities, so section gutters collapsed to the viewport edge. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 html {
   /* Lenis handles smooth scroll — native smooth causes double-smoothing lag */

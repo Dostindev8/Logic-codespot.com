@@ -15,9 +15,17 @@ const refs = [
   '/projects/nuevos/factp-proveedores-01.webp', '/projects/nuevos/vaping-chiller-inventario-01.webp',
   '/projects/nuevos/cruza-rd-01.webp', '/projects/nuevos/traded-01.webp',
   '/projects/nuevos/canela-coach-ecosystem-01.webp', '/projects/nuevos/a-training-center-01.webp',
-  '/projects/nuevos/lcs-tienda-01.webp',
+  '/projects/nuevos/a-training-center-live-01.webp', '/projects/nuevos/lcs-tienda-01.webp',
+  '/projects/nuevos/sweet-grace-01.webp', '/projects/nuevos/christmas-by-you-01.webp',
+  '/projects/nuevos/ultron-01.webp', '/projects/nuevos/antisismo-01.webp',
+  '/projects/nuevos/factp-live-01.webp',
+  '/projects/nuevos/buen-sabor-01.webp',
   '/Videos/FactP.mp4', '/Videos/LCS-Tienda.mp4', '/Videos/Tienda2.mp4', '/Videos/OfertaLCS.mp4', '/Videos/RentCar.mp4',
+  '/Videos/ATrainingCenter.mp4',
   '/robots.txt', '/sitemap.xml', '/site.webmanifest',
+  '/images/facilito/facilito-mark.avif', '/images/facilito/facilito-mark.webp', '/images/facilito/facilito-mark.png',
+  '/img/brand/founder-portrait.avif', '/img/brand/founder-portrait.webp', '/img/brand/founder-portrait.jpg',
+  '/LCS.png',
 ]
 const missing = refs.filter((r) => !existsSync(join(root, 'public', r.replace(/^\//, '').replace(/\//g, '\\'))))
 if (missing.length) {

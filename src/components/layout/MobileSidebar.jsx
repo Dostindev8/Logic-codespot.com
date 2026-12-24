@@ -148,7 +148,7 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
       if (main) main.inert = false
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', onResize)
-      returnFocusRef?.current?.focus()
+      returnFocusRef?.current?.focus({ preventScroll: true })
     }
   }, [open, onClose, returnFocusRef])
 
@@ -163,7 +163,32 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
     touchStart.current = null
   }
 
-  const handleNavClick = useCallback(() => onClose(), [onClose])
+  const handleNavClick = useCallback((event) => {
+    const href = event.currentTarget.getAttribute('href') || ''
+    document.body.style.overflow = ''
+    const main = document.getElementById('main-content')
+    if (main) main.inert = false
+    onClose()
+    if (!href.startsWith('#') || href.length < 2) return
+
+    const target = document.getElementById(href.slice(1))
+    if (!target) return
+
+    // Lenis owns in-page scrolling. Unlock first, then let the hash navigation run
+    // after the drawer releases the page; a manual scrollTo gets overwritten.
+    event.preventDefault()
+    window.setTimeout(() => {
+      if (window.location.hash === href) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+      }
+      const link = document.createElement('a')
+      link.href = href
+      link.style.display = 'none'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+    }, 320)
+  }, [onClose])
 
   const panelMotion = reduceMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } }
@@ -185,8 +210,8 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
               backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             }
             .msb-panel {
-              position: fixed; top: 0; left: 0; z-index: calc(var(--z-sidebar, 60) + 10);
-              height: 100dvh; width: min(88vw, 380px);
+              position: fixed; top: 0; bottom: 0; left: 0; z-index: calc(var(--z-sidebar, 60) + 10);
+              height: auto; max-height: 100dvh; width: min(88vw, 380px);
               display: flex; flex-direction: column; overflow: hidden;
               border-radius: 0 1.5rem 1.5rem 0;
               border: 1px solid rgba(34, 211, 238, 0.32); border-left: none;
@@ -305,9 +330,22 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
               color: rgba(255,255,255,0.6);
             }
             .msb-country svg { width: 22px; height: auto; border-radius: 2px; }
+            @media (max-height: 820px) {
+              .msb-body { padding-top: max(.55rem, env(safe-area-inset-top)); padding-bottom: max(.55rem, env(safe-area-inset-bottom)); }
+              .msb-brand { margin-top: 0; }
+              .msb-brand img { width: clamp(76px, 24vw, 96px); }
+              .msb-brand__name { margin-top: .28rem; font-size: 1.12rem; }
+              .msb-divider { margin: .55rem 0 .5rem; }
+              .msb-label { margin-bottom: .4rem; }
+              .msb-item, .msb-item__link { min-height: 44px; }
+              .msb-foot { padding-top: .55rem; gap: .45rem; }
+            }
             @media (max-height: 640px) {
-              .msb-brand img { width: 72px; }
-              .msb-item, .msb-item__link { min-height: 46px; }
+              .msb-close { width: 40px; height: 40px; }
+              .msb-brand img { width: 68px; }
+              .msb-item, .msb-item__link { min-height: 42px; }
+              .msb-btn { min-height: 42px; }
+              .msb-social { width: 34px; height: 34px; }
             }
           `}</style>
 

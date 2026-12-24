@@ -335,10 +335,10 @@ export default function Services() {
           .svc-mobile-accordion { display: none; }
         }
         @media (min-width: 1024px) {
-          .svc-showcase { grid-template-columns: 350px 1fr; gap: 6rem; }
+          .svc-showcase { grid-template-columns: 340px 1fr; gap: 2.5rem; }
         }
         @media (min-width: 1280px) {
-          .svc-showcase { grid-template-columns: 420px 1fr; gap: 10rem; }
+          .svc-showcase { grid-template-columns: 380px 1fr; gap: 3rem; }
         }
 
         .typing-cursor {

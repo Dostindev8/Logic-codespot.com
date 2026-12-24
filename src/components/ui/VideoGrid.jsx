@@ -230,7 +230,7 @@ export default function VideoGrid({ withProjects = false }) {
           Proyectos en <span className="gradient-text">acción</span>
         </h2>
         <p className="section-desc" style={{ marginBottom: 0 }}>
-          Explora Facilito en vivo y reproduce los recorridos disponibles.
+          Abre los sitios en vivo y reproduce los recorridos disponibles.
         </p>
       </div>
 

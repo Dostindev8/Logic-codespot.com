@@ -1,274 +1,14 @@
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
 import { FOUNDER } from "../../config/site";
-import { FACILITO_CONTENT } from "../../content/facilito";
+import FounderCard from "./FounderCard";
 
 const FOUNDER_STATS = [
   { num: "2+", label: "Años fundando" },
   { num: "20+", label: "Clientes activos" },
   { num: "20K+", label: "Facturas emitidas" },
 ];
-
-const SKILLS = [
-  "React",
-  "Node.js",
-  "C# / .NET",
-  "MongoDB",
-  "TypeScript",
-  "IA Tools",
-];
-
-const PROJECTIONS = [
-  {
-    icon: "🚀",
-    label: FACILITO_CONTENT.founderMention.label,
-    desc: FACILITO_CONTENT.founderMention.description,
-  },
-  {
-    icon: "🤖",
-    label: "IA Integrada",
-    desc: "Automatización con modelos de lenguaje",
-  },
-  {
-    icon: "🌎",
-    label: "Expansión Latam",
-    desc: "Soluciones para toda la región",
-  },
-];
-
-function HoloCard() {
-  const cardRef = useRef(null);
-  const rafRef = useRef(null);
-  const [photoErr, setPhotoErr] = useState(false);
-
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const applyTilt = (x, y, rect) => {
-      if (rafRef.current) return;
-      rafRef.current = requestAnimationFrame(() => {
-        rafRef.current = null;
-        const nx = (x - rect.left) / rect.width;
-        const ny = (y - rect.top) / rect.height;
-        card.style.transform = `perspective(900px) rotateX(${(ny - 0.5) * -10}deg) rotateY(${(nx - 0.5) * 10}deg) translateY(-4px)`;
-        card.style.setProperty("--mx", `${nx * 100}%`);
-        card.style.setProperty("--my", `${ny * 100}%`);
-      });
-    };
-    const resetTilt = () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-      card.style.transform = "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
-    };
-
-    const onMove = (e) => applyTilt(e.clientX, e.clientY, card.getBoundingClientRect());
-    const onTouch = (e) => {
-      const t = e.touches[0];
-      applyTilt(t.clientX, t.clientY, card.getBoundingClientRect());
-    };
-
-    card.addEventListener("mousemove", onMove, { passive: true });
-    card.addEventListener("mouseleave", resetTilt);
-    card.addEventListener("touchmove", onTouch, { passive: true });
-    card.addEventListener("touchend", resetTilt);
-    return () => {
-      card.removeEventListener("mousemove", onMove);
-      card.removeEventListener("mouseleave", resetTilt);
-      card.removeEventListener("touchmove", onTouch);
-      card.removeEventListener("touchend", resetTilt);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  return (
-    <>
-      <style>{`
-        .holo-card-wrap {
-          perspective: 900px;
-          width: 100%;
-          max-width: 340px;
-          margin: 0 auto;
-        }
-        .holo-card {
-          position: relative;
-          width: 100%;
-          border-radius: 22px;
-          padding: 1px;
-          background: linear-gradient(145deg, rgba(126,217,87,0.75) 0%, rgba(79,179,232,0.15) 42%, rgba(79,179,232,0.7) 100%);
-          box-shadow:
-            0 28px 64px rgba(0,0,0,0.55),
-            0 0 40px rgba(79,179,232,0.12),
-            0 0 28px rgba(126,217,87,0.08);
-          will-change: transform;
-          transition: box-shadow 0.35s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1);
-          --mx: 50%; --my: 50%;
-        }
-        .holo-card-inner {
-          position: relative;
-          border-radius: 21px;
-          background: linear-gradient(160deg, rgba(8,18,40,0.88) 0%, rgba(6,14,30,0.92) 55%, rgba(8,20,42,0.9) 100%);
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
-          overflow: hidden;
-        }
-        .holo-glow {
-          position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-          background: radial-gradient(circle at var(--mx) var(--my), rgba(79,179,232,0.18) 0%, transparent 55%);
-          opacity:0; transition:opacity .3s; mix-blend-mode:screen;
-        }
-        .holo-card:hover .holo-glow { opacity:1; }
-        .holo-inner {
-          position:relative; z-index:2;
-          display:flex; flex-direction:column; align-items:center;
-          padding: 1.75rem 1.4rem 1.4rem;
-          text-align:center;
-        }
-        .holo-avatar-wrap {
-          position:relative;
-          width:92px; height:92px;
-          margin-bottom:1rem;
-          flex-shrink:0;
-        }
-        .holo-avatar {
-          width:92px; height:92px; border-radius:50%;
-          background:linear-gradient(135deg,#1e40af 0%,#3b82f6 45%,#22c55e 100%);
-          display:flex; align-items:center; justify-content:center;
-          font-size:1.75rem; font-weight:800; color:#fff;
-          box-shadow:
-            0 0 0 3px rgba(79,179,232,0.45),
-            0 0 0 6px rgba(126,217,87,0.2),
-            0 14px 36px rgba(0,0,0,0.45);
-          overflow:hidden; position:relative;
-          user-select:none;
-        }
-        .holo-avatar img {
-          width:100%; height:100%;
-          object-fit:cover; object-position:center 18%;
-          border-radius:50%; display:block;
-          pointer-events:none;
-        }
-        .holo-name  {
-          font-size:1.25rem; font-weight:800; color:#fff;
-          font-family:var(--font-heading);
-          letter-spacing:-.02em; margin-bottom:.2rem;
-        }
-        .holo-title {
-          font-size:.6875rem; font-weight:600; letter-spacing:.12em;
-          font-family:var(--font-heading);
-          text-transform:uppercase; color:rgba(167,139,250,.9);
-          margin-bottom:.2rem;
-        }
-        .holo-age {
-          font-size:.625rem; color:rgba(255,255,255,.4);
-          margin-bottom:.875rem;
-        }
-        .holo-divider {
-          width:100%; height:1px;
-          background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
-          margin-bottom:.75rem;
-        }
-        .holo-skills {
-          display:flex; flex-wrap:wrap; justify-content:center;
-          gap:.35rem; margin-bottom:.75rem;
-        }
-        .holo-skill {
-          font-size:.625rem; font-weight:700; letter-spacing:.06em;
-          font-family:var(--font-heading);
-          padding:.25rem .6rem; border-radius:9999px;
-          background:rgba(30,64,175,.18); color:#93c5fd;
-          border:1px solid rgba(59,130,246,.28);
-        }
-        .holo-projs { display:flex; flex-direction:column; gap:.4rem; width:100%; }
-        .holo-proj  {
-          display:flex; align-items:center; gap:.55rem;
-          background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07);
-          border-radius:10px; padding:.45rem .75rem; text-align:left;
-        }
-        .holo-proj-icon  { font-size:.85rem; flex-shrink:0; }
-        .holo-proj-label { font-size:.7rem; font-weight:700; color:#fff; font-family:var(--font-heading); }
-        .holo-proj-desc  { font-size:.6rem; color:rgba(255,255,255,.42); line-height:1.3; }
-        .holo-id {
-          font-size:.5rem; letter-spacing:.2em; color:rgba(255,255,255,.2);
-          font-family:'Courier New',monospace; margin-top:.9rem;
-        }
-        .holo-logo-wm {
-          position:absolute; top:12px; right:14px; width:40px; height:40px;
-          object-fit:contain; opacity:0.22; pointer-events:none;
-        }
-        @media (max-width:479px) {
-          .holo-card-wrap { max-width:300px; }
-          .holo-avatar-wrap, .holo-avatar { width:80px; height:80px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .holo-card { transition: none; }
-        }
-      `}</style>
-
-      <div className="holo-card-wrap">
-        <div
-          ref={cardRef}
-          className="holo-card"
-          role="region"
-          aria-label="Tarjeta CEO — Dostin Santana"
-        >
-          <div className="holo-card-inner">
-            <div className="holo-glow" aria-hidden="true" />
-            <img src="/LCS.png" alt="" aria-hidden="true" className="holo-logo-wm" width={40} height={40} />
-            <div className="holo-inner">
-              <div className="holo-avatar-wrap">
-                <div className="holo-avatar">
-                  {!photoErr ? (
-                    <img
-                      src={FOUNDER.photo}
-                      alt={FOUNDER.alt}
-                      width={92}
-                      height={92}
-                      loading="lazy"
-                      decoding="async"
-                      onError={() => setPhotoErr(true)}
-                      draggable={false}
-                    />
-                  ) : (
-                    <span aria-hidden="true">DS</span>
-                  )}
-                </div>
-              </div>
-              <p className="holo-name">Dostin Santana</p>
-              <p className="holo-title">Fullstack Developer &amp; Founder</p>
-              <p className="holo-age">25 años · República Dominicana</p>
-              <div className="holo-divider" aria-hidden="true" />
-              <div className="holo-skills" aria-label="Habilidades clave">
-                {SKILLS.map((s) => (
-                  <span key={s} className="holo-skill">{s}</span>
-                ))}
-              </div>
-              <div className="holo-divider" aria-hidden="true" />
-              <div className="holo-projs" aria-label="Proyecciones">
-                {PROJECTIONS.map((p) => (
-                  <div key={p.label} className="holo-proj">
-                    <span className="holo-proj-icon" aria-hidden="true">{p.icon}</span>
-                    <div>
-                      <p className="holo-proj-label">{p.label}</p>
-                      <p className="holo-proj-desc">{p.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="holo-id" aria-hidden="true">LCS · 2024 · FOUNDER · RD</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
 
 export default function CEOSection() {
   const [leftRef, leftVisible] = useScrollAnimation();
@@ -316,7 +56,7 @@ export default function CEOSection() {
           align-items: center;
         }
         @media (min-width: 1024px) {
-          .ceo-inner { grid-template-columns: 1.05fr 0.95fr; gap: 4.5rem; }
+          .ceo-inner { grid-template-columns: minmax(0, 1fr) minmax(22rem, 36rem); gap: 3rem; }
         }
         .ceo-left { order: 2; }
         .ceo-right {
@@ -324,6 +64,11 @@ export default function CEOSection() {
           display: flex;
           align-items: center;
           justify-content: center;
+          min-width: 0;
+          width: 100%;
+        }
+        @media (max-width: 767px) {
+          .ceo-section .container-xl { padding-inline: 16px; }
         }
         @media (min-width: 1024px) {
           .ceo-left { order: 1; }
@@ -466,10 +211,10 @@ export default function CEOSection() {
                 CEO &amp; FOUNDER
               </div>
 
-              <h2 className="ceo-h2">
+              <p className="ceo-h2">
                 Dostin{" "}
                 <span className="gradient-text">Santana</span>
-              </h2>
+              </p>
 
               <p className="ceo-bio">
                 Hola, soy Dostin, tengo 25 años, desarrollador fullstack con
@@ -526,7 +271,7 @@ export default function CEOSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
-              <HoloCard />
+              <FounderCard />
             </motion.div>
           </div>
         </div>

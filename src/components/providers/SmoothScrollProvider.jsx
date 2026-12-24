@@ -8,6 +8,7 @@ export default function SmoothScrollProvider({ children }) {
       lerp: prefersReduced ? 1 : 0.12,
       syncTouch: false,
       smoothWheel: !prefersReduced,
+      anchors: true,
     })
     let rafId
     const raf = (time) => {

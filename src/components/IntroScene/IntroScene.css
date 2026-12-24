@@ -170,11 +170,19 @@
   .intro-skip { bottom: 1rem; right: 1rem; }
 }
 
-.site-wrapper {
-  animation: siteReveal 0.8s ease forwards;
+.site-wrapper > main,
+.site-wrapper > footer {
+  animation: siteReveal 0.8s ease both;
 }
 
 @keyframes siteReveal {
   from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-wrapper > main,
+  .site-wrapper > footer {
+    animation: none;
+  }
 }

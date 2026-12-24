@@ -1,5 +1,4 @@
-import { useRef, useEffect, useState, memo } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { memo } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { WHATSAPP_HELLO } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
@@ -49,99 +48,38 @@ function TimelineNode({ benefit, index, visible }) {
 
 export default function Benefits() {
   const [headerRef, headerVisible] = useScrollAnimation()
-  const tlRef = useRef(null)
-  const trackRef = useRef(null)
-  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' && window.innerWidth >= 768)
-  const [maxScroll, setMaxScroll] = useState(0)
-
-  useEffect(() => {
-    const updateSize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
-      if (trackRef.current && desktop) {
-        const trackWidth = trackRef.current.scrollWidth;
-        const containerWidth = trackRef.current.parentElement.clientWidth;
-        setMaxScroll(Math.max(0, trackWidth - containerWidth + 60)); // 60px padding
-      } else {
-        setMaxScroll(0);
-      }
-    }
-    updateSize();
-    window.addEventListener('resize', updateSize, { passive: true });
-    return () => window.removeEventListener('resize', updateSize);
-  }, [])
-
-  const { scrollYProgress } = useScroll({
-    target: tlRef,
-    offset: ["start 85%", "end 30%"]
-  })
-
-  // Smooth progress avoids stuttering
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
-  
-  // Parallax horizontal movement for the track
-  const trackX = useTransform(smoothProgress, [0, 1], [0, -maxScroll])
-  
-  // Fill line percentage
-  const lineFill = useTransform(smoothProgress, [0, 1], ["0%", "100%"])
 
   return (
     <section id="beneficios" className="section-spacing" style={{ padding: 'clamp(6rem, 10vw, 9rem) 0', position: 'relative', overflow: 'hidden' }}>
       <SectionBackdrop variant="benefits" />
       <style>{`
-        .tl-wrap { position: relative; overflow-x: auto; overflow-y: visible; padding: 2rem 0; }
-        /* Desktop: horizontal timeline */
-        @media (min-width: 768px) {
-          .tl-track { display: flex; gap: 0; position: relative; min-width: max-content; padding: 0 1rem; }
-          .tl-line {
-            position: absolute; top: 72px; left: 40px; right: 40px; height: 2px;
-            background: rgba(255,255,255,0.06); z-index: 0;
-          }
-          .tl-line-fill {
-            height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981);
-            border-radius: 2px; transition: width 0.1s linear;
-          }
-          .tl-node {
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-            width: 220px; position: relative; z-index: 1; flex-shrink: 0;
-          }
-          .tl-icon {
-            width: 60px; height: 60px; border-radius: 16px;
-            display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
-          }
-          .tl-dot {
-            width: 12px; height: 12px; border-radius: 50%; margin-bottom: 1.25rem;
-          }
-          .tl-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
-          .tl-desc { font-size: 0.875rem; line-height: 1.6; color: var(--text-muted); max-width: 190px; }
+        .tl-wrap { position: relative; overflow: visible; padding: 0.25rem 0 0; }
+        .tl-track { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+        .tl-node {
+          display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+          position: relative; z-index: 1; min-width: 0;
+          padding: 1rem 1rem 1.05rem;
+          border-radius: 1rem;
+          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(8, 16, 36, 0.55);
         }
-        /* Mobile: vertical timeline */
-        @media (max-width: 767px) {
-          .tl-wrap { overflow-x: visible; }
-          .tl-track { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 2.5rem; }
-          .tl-line {
-            position: absolute; top: 0; bottom: 0; left: 14px; width: 2px;
-            background: rgba(255,255,255,0.06); z-index: 0;
-          }
-          .tl-line-fill {
-            width: 100%; background: linear-gradient(180deg, #3b82f6, #10b981);
-            border-radius: 2px; transition: height 0.1s linear;
-          }
-          .tl-node {
-            display: flex; flex-direction: column; position: relative; z-index: 1;
-            padding-bottom: 2.5rem;
-          }
-          .tl-icon {
-            width: 48px; height: 48px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
-          }
-          .tl-dot {
-            position: absolute; left: -2.5rem; top: 12px;
-            width: 8px; height: 8px; border-radius: 50%;
-            transform: translateX(calc(-50% + 15px));
-          }
-          .tl-title { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
-          .tl-desc { font-size: 0.9375rem; line-height: 1.65; color: var(--text-muted); }
+        .tl-icon {
+          width: 48px; height: 48px; border-radius: 14px;
+          display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem;
+        }
+        .tl-dot { display: none; }
+        .tl-title {
+          font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700;
+          color: #fff; margin: 0 0 0.4rem; line-height: 1.3;
+        }
+        .tl-desc { font-size: 0.9rem; line-height: 1.55; color: var(--text-muted); margin: 0; }
+        @media (min-width: 640px) {
+          .tl-track { grid-template-columns: 1fr 1fr; gap: 1rem; }
+        }
+        @media (min-width: 1024px) {
+          .tl-node { padding: 1.1rem 1.05rem 1.15rem; }
+          .tl-title { font-size: 0.98rem; }
+          .tl-desc { font-size: 0.86rem; }
         }
       `}</style>
 
@@ -189,23 +127,11 @@ export default function Benefits() {
           </div>
 
           {/* Right — Timeline */}
-          <div ref={tlRef}>
-            <div className="tl-wrap">
-              <motion.div 
-                className="tl-track" 
-                ref={trackRef}
-                style={{ x: isDesktop ? trackX : 0 }}
-              >
-                <div className="tl-line">
-                  <motion.div className="tl-line-fill" style={{
-                    width: isDesktop ? lineFill : '100%',
-                    height: isDesktop ? '100%' : lineFill,
-                  }} />
-                </div>
-                {benefits.map((b, i) => (
-                  <TimelineNode key={b.title} benefit={b} index={i} visible={true} />
-                ))}
-              </motion.div>
+          <div className="tl-wrap">
+            <div className="tl-track">
+              {benefits.map((b, i) => (
+                <TimelineNode key={b.title} benefit={b} index={i} visible={true} />
+              ))}
             </div>
           </div>
         </div>

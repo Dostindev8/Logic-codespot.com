@@ -13,6 +13,7 @@ import SectionBackdrop from "../ui/SectionBackdrop";
 import ProjectMedia from "../ui/ProjectMedia";
 import VideoGrid from "../ui/VideoGrid";
 import { FACILITO_CONTENT } from "../../content/facilito";
+import { FACTP_URL } from "../../config/constants";
 import {
   FiSettings,
   FiBarChart2,
@@ -20,8 +21,10 @@ import {
   FiCreditCard,
   FiPlayCircle,
   FiArrowRight,
+  FiGlobe,
+  FiShoppingCart,
 } from "react-icons/fi";
-import { HiSquares2X2, HiOutlineBuildingStorefront } from "react-icons/hi2";
+import { HiSquares2X2 } from "react-icons/hi2";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { LuDumbbell } from "react-icons/lu";
 
@@ -36,17 +39,139 @@ const projects = [
     tall: true,
     href: FACILITO_CONTENT.ctas.primary.href,
     live: true,
+    fit: "cover",
+  },
+  {
+    id: "sweet-grace",
+    img: "/projects/nuevos/sweet-grace-01.webp",
+    cat: "E-commerce",
+    title: "Sweet Grace — Postres por encargo",
+    desc: "Tienda de postres en Santo Domingo: menú con precios en RD$, carrito, depósito del 50% y pedidos por WhatsApp.",
+    color: "#db2777",
+    tall: true,
+    href: "https://sweetgrace-rd.vercel.app/",
+    live: true,
+    fit: "cover",
   },
   {
     id: "vendelette",
     img: "/Vendelette2.webp",
     fallbackSrc: "/VendoraRD.webp",
-    cat: "Dashboard",
+    cat: "E-commerce",
     title: "Vendelette – E-commerce",
     desc: "Tu negocio en línea en minutos. Plataforma de tiendas virtuales con integración nativa a WhatsApp y pagos seguros.",
     color: "#7c5cff",
     tall: true,
     href: "https://vendelette.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "factp",
+    img: "/projects/nuevos/factp-live-01.webp",
+    fallbackSrc: "/newFactP.webp",
+    cat: "Sistemas",
+    title: "FactP — Facturación y operación",
+    desc: "Sistema de facturación y automatización para negocios en RD: ventas, inventario, reportes y operación en una sola plataforma.",
+    color: "#3b82f6",
+    tall: true,
+    href: FACTP_URL,
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "ultron",
+    img: "/projects/nuevos/ultron-01.webp",
+    cat: "Sistemas",
+    title: "ULTRON — Asistente personal",
+    desc: "Asistente de Logic Code Spot con agenda, gastos, memoria y comandos por voz. Los datos se quedan en el dispositivo.",
+    color: "#38bdf8",
+    tall: true,
+    href: "https://jarvis-personal-rho.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "antisismo",
+    img: "/projects/nuevos/antisismo-01.webp",
+    cat: "Sistemas",
+    title: "AntiSismo — Prevención y emergencias",
+    desc: "Información de emergencias 911 y preparación. El sitio indica que alertas en vivo, mapa y cuentas llegan en fases posteriores. No sustituye a los servicios oficiales.",
+    color: "#ef4444",
+    tall: true,
+    href: "https://sismoapp.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "buen-sabor",
+    img: "/projects/nuevos/buen-sabor-01.webp",
+    cat: "Páginas Web",
+    title: "Buen Sabor — Menú digital",
+    desc: "Menú digital de restaurante con especiales, carrito y pedido por WhatsApp. Publicado como modelo de oferta de Logic Code Spot.",
+    color: "#f59e0b",
+    tall: true,
+    href: "https://menu-digital-buen-sabor.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "christmas-by-you",
+    img: "/projects/nuevos/christmas-by-you-01.webp",
+    cat: "Páginas Web",
+    title: "ChristmasByYou — Cartas navideñas",
+    desc: "Crea una carta navideña personalizada y envíala por WhatsApp en pocos pasos, con fecha de entrega elegida.",
+    color: "#f59e0b",
+    tall: true,
+    href: "https://christmasbyyou.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "canela-coach",
+    img: "/projects/nuevos/canela-coach-ecosystem-01.webp",
+    cat: "Fitness",
+    title: "Canela Coach",
+    desc: "Plataforma de coaching profesional: clientes, planes, dietas, videos y agente IA. Dashboard web + app móvil para progreso real.",
+    color: "#22d3ee",
+    tall: true,
+    href: "https://canela-coach-frontend.vercel.app/",
+    live: true,
+  },
+  {
+    id: "a-training-center",
+    img: "/projects/nuevos/a-training-center-live-01.webp",
+    fallbackSrc: "/projects/nuevos/a-training-center-01.webp",
+    cat: "Fitness",
+    title: "A Training Center",
+    desc: "Sitio oficial del gimnasio: horarios, planes, servicios y contacto. Diseño dark-mode, navegación rápida y experiencia responsive.",
+    color: "#3b82f6",
+    tall: true,
+    href: "https://gym-vn.vercel.app/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "vaping-chiller",
+    img: "/projects/nuevos/vaping-chiller-inventario-01.webp",
+    cat: "E-commerce",
+    title: "Vaping Chiller — Tienda e inventario",
+    desc: "Tienda y panel de inventario: stock, precios, movimientos y filtros por marca, con atención por WhatsApp.",
+    color: "#ff4d6d",
+    tall: false,
+    href: "https://vapingchiller.com/",
+    live: true,
+    fit: "cover",
+  },
+  {
+    id: "cruza-rd",
+    img: "/projects/nuevos/cruza-rd-01.webp",
+    cat: "Juegos",
+    title: "Cruza RD",
+    desc: "Runner urbano 100% dominicano. Esquiva OMSA, motos y taxis, recolecta mangú y pica pollo, y conviértete en el mejor. Próximamente en iOS y Android.",
+    color: "#ce1126",
+    tall: true,
+    href: "https://cruza-rd.vercel.app/",
     live: true,
   },
   {
@@ -58,7 +183,7 @@ const projects = [
     desc: "Convierte la cobranza en resultados. Segmentación inteligente, seguimiento multicanal y recuperación automatizada 24/7.",
     color: "#10b981",
     tall: true,
-    live: true,
+    fit: "cover",
   },
   {
     id: "dashboard",
@@ -80,15 +205,6 @@ const projects = [
     tall: false,
     href: FACILITO_CONTENT.ctas.primary.href,
     live: true,
-  },
-  {
-    id: "vaping-chiller",
-    img: "/projects/nuevos/vaping-chiller-inventario-01.webp",
-    cat: "Dashboard",
-    title: "Vaping Chiller — Inventario",
-    desc: "Panel admin de inventario: stock, precios, movimientos y filtros por marca, con experiencia dark glass.",
-    color: "#ff4d6d",
-    tall: false,
   },
   {
     id: "facilito-facturacion",
@@ -125,19 +241,10 @@ const projects = [
     id: "robin",
     img: "/Robin.webp",
     fallbackSrc: "/Robin.jpeg",
-    cat: "Dashboard",
-    title: "Robin — Análisis y datos",
-    desc: "Sistema de análisis e innovación continua para tomar decisiones con información clara y en tiempo real.",
-    color: "#22d3ee",
-    tall: true,
-  },
-  {
-    id: "cruza-rd",
-    img: "/projects/nuevos/cruza-rd-01.webp",
-    cat: "Juegos",
-    title: "Cruza RD",
-    desc: "Runner urbano 100% dominicano. Esquiva OMSA, motos y taxis, recolecta mangú y pica pollo, y conviértete en el mejor. Próximamente en iOS y Android.",
-    color: "#ce1126",
+    cat: "Páginas Web",
+    title: "Robin Francisco — Sitio y agenda",
+    desc: "Sitio profesional para consulta psicológica: presentación, especialidades y agenda de citas en línea.",
+    color: "#3b82f6",
     tall: true,
   },
   {
@@ -145,26 +252,8 @@ const projects = [
     img: "/projects/nuevos/traded-01.webp",
     cat: "Fintech",
     title: "TRADED",
-    desc: "Análisis, señales y gestión de riesgo. Identidad visual y producto fintech para trading con claridad y control.",
+    desc: "Análisis, señales y gestión de riesgo. Identidad visual y producto fintech para trading con claridad y control. No es asesoría de inversión.",
     color: "#32cd32",
-    tall: true,
-  },
-  {
-    id: "canela-coach",
-    img: "/projects/nuevos/canela-coach-ecosystem-01.webp",
-    cat: "Fitness",
-    title: "Canela Coach",
-    desc: "Plataforma de coaching profesional: clientes, planes, dietas, videos y agente IA. Dashboard web + app móvil para progreso real.",
-    color: "#22d3ee",
-    tall: true,
-  },
-  {
-    id: "a-training-center",
-    img: "/projects/nuevos/a-training-center-01.webp",
-    cat: "Fitness",
-    title: "A Training Center",
-    desc: "Sitio oficial del gimnasio: horarios, planes, servicios y contacto. Diseño dark-mode, navegación rápida y experiencia responsive.",
-    color: "#3b82f6",
     tall: true,
   },
 ];
@@ -172,6 +261,8 @@ const projects = [
 const CATS = [
   { id: "Todos", Icon: HiSquares2X2 },
   { id: "Sistemas", Icon: FiSettings },
+  { id: "E-commerce", Icon: FiShoppingCart },
+  { id: "Páginas Web", Icon: FiGlobe },
   { id: "Dashboard", Icon: FiBarChart2 },
   { id: "Móvil", Icon: FiSmartphone },
   { id: "Juegos", Icon: IoGameControllerOutline },
@@ -181,7 +272,9 @@ const CATS = [
 ];
 
 const CAT_STYLE = {
-  Sistemas: { color: "#22c55e", Icon: HiOutlineBuildingStorefront },
+  Sistemas: { color: "#22c55e", Icon: FiSettings },
+  "E-commerce": { color: "#7c5cff", Icon: FiShoppingCart },
+  "Páginas Web": { color: "#38bdf8", Icon: FiGlobe },
   Dashboard: { color: "#3b82f6", Icon: FiBarChart2 },
   Fintech: { color: "#22c55e", Icon: FiCreditCard },
   Móvil: { color: "#38bdf8", Icon: FiSmartphone },
@@ -245,12 +338,31 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
         }
       >
       <div className="pf-img-wrap">
-        <ProjectMedia
-          poster={p.img}
-          alt={p.title}
-          priority={i === 0 && filter === "Todos"}
-          fallbackSrc={p.fallbackSrc}
-        />
+        {p.href ? (
+          <a
+            className="pf-media-link"
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visitar ${p.title} (se abre en una pestaña nueva)`}
+          >
+            <ProjectMedia
+              poster={p.img}
+              alt={p.title}
+              priority={i === 0 && filter === "Todos"}
+              fallbackSrc={p.fallbackSrc}
+              fit={p.fit || "contain"}
+            />
+          </a>
+        ) : (
+          <ProjectMedia
+            poster={p.img}
+            alt={p.title}
+            priority={i === 0 && filter === "Todos"}
+            fallbackSrc={p.fallbackSrc}
+            fit={p.fit || "contain"}
+          />
+        )}
         {p.live && (
           <span className="pf-live-badge">
             <span className="pf-live-dot" aria-hidden="true" />
@@ -284,6 +396,15 @@ function ProjectCard({ p, i, filter, reduceMotion }) {
           </a>
         </div>
         <p className="pf-desc">{p.desc}</p>
+        <a
+          href={p.href || WA.portfolio}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pf-visit"
+        >
+          {p.href ? "Visitar proyecto" : "Pedir algo similar"}
+          <FiArrowRight size={16} aria-hidden="true" />
+        </a>
       </div>
       </motion.div>
     </motion.article>
@@ -413,32 +534,54 @@ export default function Portfolio() {
             border-color: rgba(34, 211, 238, 0.7);
             box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 36px rgba(34, 211, 238, 0.28);
           }
-          .pf-card:hover .pf-media img { transform: scale(1.03); }
+          .pf-card:hover .pf-media-fg { transform: scale(1.03); }
         }
         @media (prefers-reduced-motion: reduce) {
           .pf-card, .pf-card-tilt { transform: none !important; }
-          .pf-card:hover .pf-media img { transform: none; }
+          .pf-card:hover .pf-media-fg { transform: none; }
         }
         .pf-img-wrap {
           position: relative; width: 100%;
-          aspect-ratio: 16 / 11;
+          aspect-ratio: 16 / 10;
           display: flex; align-items: center; justify-content: center;
           overflow: hidden; flex-shrink: 0;
           background:
             radial-gradient(70% 60% at 50% 100%, rgba(59,130,246,0.28), transparent 70%),
             linear-gradient(180deg, var(--lcs-navy-950), var(--lcs-navy-800));
           border-bottom: 1px solid rgba(59,130,246,0.25);
-          padding: 0.75rem;
+          padding: 0;
+        }
+        .pf-media-link {
+          display: block; width: 100%; height: 100%;
+          color: inherit; text-decoration: none;
+        }
+        .pf-media-link:focus-visible {
+          outline: 2px solid #22d3ee; outline-offset: -2px;
         }
         .pf-media {
           position: relative; width: 100%; height: 100%;
           display: flex; align-items: center; justify-content: center;
+          overflow: hidden;
         }
-        .pf-media img {
+        .pf-media-bg {
+          position: absolute; inset: -14%;
+          width: 128%; height: 128%;
+          object-fit: cover; object-position: center;
+          filter: blur(22px) saturate(1.08);
+          transform: scale(1.08);
+          opacity: 0.5;
+          pointer-events: none;
+        }
+        .pf-media-fg {
+          position: relative; z-index: 1;
           width: 100%; height: 100%;
           object-fit: contain; object-position: center;
           display: block; background: transparent;
           transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pf-media--cover .pf-media-fg {
+          object-fit: cover;
+          object-position: center top;
         }
         .pf-live-badge {
           position: absolute; top: 0.85rem; right: 0.85rem; z-index: 2;
@@ -491,7 +634,16 @@ export default function Portfolio() {
           color: #22d3ee; border-color: #22d3ee; transform: translateX(2px);
           box-shadow: 0 0 16px rgba(34,211,238,0.45); outline: none;
         }
-        .pf-desc { font-size: 0.9rem; line-height: 1.65; color: rgba(203, 213, 225, 0.82); margin: 0; }
+        .pf-desc { font-size: 0.9rem; line-height: 1.65; color: rgba(203, 213, 225, 0.82); margin: 0; flex: 1; }
+        .pf-visit {
+          display: inline-flex; align-items: center; gap: 0.4rem;
+          margin-top: auto; width: fit-content;
+          min-height: 44px; padding: 0.35rem 0;
+          color: #7dd3fc; font-size: 0.86rem; font-weight: 700;
+          font-family: var(--font-heading); text-decoration: none;
+        }
+        .pf-visit:hover, .pf-visit:focus-visible { color: #22d3ee; outline: none; }
+        .pf-visit:focus-visible { text-decoration: underline; }
         @media (max-width: 639px) {
           .pf-body { padding: 1.15rem 1.1rem 1.35rem; }
           .pf-title { font-size: 1.04rem; }
@@ -545,9 +697,8 @@ export default function Portfolio() {
             Lo que hemos <span className="pf-h2-accent">construido</span>
           </h2>
           <p className="pf-lead">
-            Cada proyecto refleja nuestra dedicación a la excelencia — desde
-            dashboards fiscales, fintech, fitness y juegos
-            con identidad dominicana.
+            Sistemas, tiendas, sitios web, fitness y juegos con enlace en vivo
+            para que veas el trabajo real antes de escribirnos.
           </p>
         </div>
 
