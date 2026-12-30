@@ -376,27 +376,42 @@ function SolarSystem() {
   );
 }
 
+const EARTH_TEXTURES = [
+  "/images/planets/earth_atmos_2048.jpg",
+  "/images/planets/earth_lights_2048.png",
+  "/images/planets/earth_clouds_1024.png",
+  "/images/planets/earth_normal_2048.jpg",
+  "/images/planets/earth_specular_2048.jpg",
+];
+
+function fitCameraScale(aspect) {
+  if (!Number.isFinite(aspect) || aspect >= 1) return 1;
+  const vHalf = THREE.MathUtils.degToRad(22.5);
+  const hHalf = Math.atan(Math.tan(vHalf) * Math.max(aspect, 0.4));
+  const needed = (5.6 * 1.18) / Math.tan(hHalf);
+  return Math.max(1, needed / 11);
+}
+
 function Earth({ onTexturesLoaded }) {
   const earthRef = useRef();
   const cloudsRef = useRef();
 
   useEffect(() => {
-    onTexturesLoaded();
-
     const loader = new THREE.TextureLoader();
-    const urls = [
-      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg",
-      // City lights / night side — distinct from day map for realistic terminator
-      "https://raw.githubusercontent.com/turban/webgl-earth/master/images/night.jpg",
-      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png",
-      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_normal_2048.jpg",
-      "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_specular_2048.jpg",
-    ];
-
     let cancelled = false;
+    let settled = 0;
     const textures = [];
 
-    urls.forEach((url, i) => {
+    const finishOne = () => {
+      settled += 1;
+      if (!cancelled && settled >= EARTH_TEXTURES.length) onTexturesLoaded();
+    };
+
+    const fallback = window.setTimeout(() => {
+      if (!cancelled) onTexturesLoaded();
+    }, 8000);
+
+    EARTH_TEXTURES.forEach((url, i) => {
       loader.load(
         url,
         (tex) => {
@@ -413,14 +428,16 @@ function Earth({ onTexturesLoaded }) {
           }
           if (i === 3) earthMaterial.uniforms.normalMap.value = tex;
           if (i === 4) earthMaterial.uniforms.specularMap.value = tex;
+          finishOne();
         },
         undefined,
-        () => {},
+        () => finishOne(),
       );
     });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(fallback);
       textures.forEach((t) => t?.dispose());
     };
   }, [onTexturesLoaded]);
@@ -458,11 +475,15 @@ function Earth({ onTexturesLoaded }) {
 
 // ─── CAMERA MANAGER ───
 function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const earthPos = useRef(new THREE.Vector3(0, 0, 0)).current;
-  const orbitState = useRef({ angle: 0, elevation: 0.1, radius: 25 });
+  const scale = fitCameraScale(size.width / Math.max(size.height, 1));
+  const orbitState = useRef({ angle: 0, elevation: 0.1, radius: 25 * scale });
 
   useEffect(() => {
+    const frame = fitCameraScale(size.width / Math.max(size.height, 1));
+    orbitState.current = { angle: 0, elevation: 0.1, radius: 25 * frame };
+    camera.position.set(0, 0, 50 * frame);
     camera.lookAt(earthPos);
 
     const masterTimeline = gsap.timeline({ paused: true });
@@ -470,9 +491,9 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
     masterTimeline.to(
       camera.position,
       {
-        z: 12,
-        x: 3,
-        y: 1,
+        z: 12 * frame,
+        x: 3 * frame,
+        y: 1 * frame,
         duration: 4,
         ease: "power2.inOut",
         onUpdate: () => camera.lookAt(earthPos),
@@ -484,7 +505,7 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
       orbitState.current,
       {
         angle: Math.PI * 0.15,
-        radius: 11,
+        radius: 11 * frame,
         duration: 4.5,
         ease: "power1.inOut",
         onUpdate: () => {
@@ -501,17 +522,18 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
     masterTimeline.play();
 
     return () => masterTimeline.kill();
-  }, [camera]);
+  }, [camera, earthPos, onShowUI, size.height, size.width]);
 
   useEffect(() => {
     if (onSetEntryCallback) {
       onSetEntryCallback((callback) => {
+        const frame = fitCameraScale(size.width / Math.max(size.height, 1));
         const entryTimeline = gsap.timeline({
           onComplete: callback || onEntryComplete,
         });
 
         entryTimeline.to(camera.position, {
-          z: 5.1,
+          z: 5.1 * frame,
           x: 0,
           y: 0,
           duration: 2,
@@ -523,7 +545,7 @@ function CameraManager({ onShowUI, onEntryComplete, onSetEntryCallback }) {
         return () => entryTimeline.kill();
       });
     }
-  }, [camera, onEntryComplete, onSetEntryCallback]);
+  }, [camera, onEntryComplete, onSetEntryCallback, size.height, size.width]);
 
   return null;
 }

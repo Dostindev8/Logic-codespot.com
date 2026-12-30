@@ -25,6 +25,9 @@ const refs = [
   '/robots.txt', '/sitemap.xml', '/site.webmanifest',
   '/images/facilito/facilito-mark.avif', '/images/facilito/facilito-mark.webp', '/images/facilito/facilito-mark.png',
   '/img/brand/founder-portrait.avif', '/img/brand/founder-portrait.webp', '/img/brand/founder-portrait.jpg',
+  '/images/planets/earth_atmos_2048.jpg', '/images/planets/earth_lights_2048.png',
+  '/images/planets/earth_clouds_1024.png', '/images/planets/earth_normal_2048.jpg',
+  '/images/planets/earth_specular_2048.jpg',
   '/LCS.png',
 ]
 const missing = refs.filter((r) => !existsSync(join(root, 'public', r.replace(/^\//, '').replace(/\//g, '\\'))))
