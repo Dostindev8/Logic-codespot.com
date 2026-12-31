@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { LINKEDIN_URL, WHATSAPP_HELLO } from "../../config/constants";
 import { FOUNDER } from "../../config/site";
@@ -13,6 +13,7 @@ const FOUNDER_STATS = [
 export default function CEOSection() {
   const [leftRef, leftVisible] = useScrollAnimation();
   const [rightRef, rightVisible] = useScrollAnimation({ threshold: 0.1 });
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
@@ -201,10 +202,11 @@ export default function CEOSection() {
             <motion.div
               ref={leftRef}
               className={`ceo-left sa ${leftVisible ? "in" : ""}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="ceo-tag">
                 <span className="ceo-tag-dot" aria-hidden="true" />
@@ -266,10 +268,11 @@ export default function CEOSection() {
             <motion.div
               ref={rightRef}
               className={`ceo-right sa ${rightVisible ? "in" : ""}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
               <FounderCard />
             </motion.div>

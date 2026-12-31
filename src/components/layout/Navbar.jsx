@@ -3,12 +3,13 @@ import { motion } from 'framer-motion'
 import { NAV_LINKS, FACILITO_CTA } from '../../config/site'
 import { useScrollAwareNav, HOTSPOT_PX } from '../../hooks/useScrollAwareNav'
 import MobileSidebar from './MobileSidebar'
+import ScrollProgress from '../motion/ScrollProgress'
 
 export default memo(function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('#inicio')
   const [reduceMotion, setReduceMotion] = useState(false)
-  const rafRef = useRef(null)
+  const [compact, setCompact] = useState(false)
   const navRootRef = useRef(null)
   const hamburgerRef = useRef(null)
   const pillRef = useRef(null)
@@ -23,27 +24,24 @@ export default memo(function Navbar() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  const handleScroll = useCallback(() => {
-    if (rafRef.current) return
-    rafRef.current = requestAnimationFrame(() => {
+  useEffect(() => {
+    const sync = () => {
       let current = '#inicio'
       for (const { href } of NAV_LINKS) {
         const el = document.getElementById(href.slice(1))
-        if (el && el.getBoundingClientRect().top <= 100) current = href
+        if (el && el.getBoundingClientRect().top <= 120) current = href
       }
       setActiveSection(current)
-      rafRef.current = null
-    })
-  }, [])
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      setCompact(window.scrollY > 24)
     }
-  }, [handleScroll])
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
+  }, [])
 
   useEffect(() => {
     const onMove = (e) => {
@@ -123,16 +121,20 @@ export default memo(function Navbar() {
       >
         <motion.div
           layout={!reduceMotion}
-          className="relative flex items-center justify-between gap-4 min-h-[4rem] lg:min-h-[4.25rem] rounded-[1.75rem]"
+          className={`relative flex items-center justify-between gap-4 rounded-[1.75rem] ${compact ? 'min-h-[3.35rem]' : 'min-h-[4rem] lg:min-h-[4.25rem]'}`}
           style={{
             paddingInline: 'clamp(0.85rem, 2vw, 1.25rem)',
-            background: 'rgba(6, 14, 30, 0.82)',
+            background: compact ? 'rgba(6, 14, 30, 0.94)' : 'rgba(6, 14, 30, 0.82)',
             backdropFilter: 'blur(20px) saturate(1.45)',
             WebkitBackdropFilter: 'blur(20px) saturate(1.45)',
             border: '1px solid rgba(59, 130, 246, 0.18)',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06)',
+            boxShadow: compact
+              ? '0 16px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255,255,255,0.06)'
+              : '0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06)',
+            transition: reduceMotion ? 'none' : 'min-height 200ms ease, background 200ms ease, box-shadow 200ms ease',
           }}
         >
+          <ScrollProgress />
           <a
             href="#inicio"
             className="flex items-center gap-3 shrink-0 group outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl no-underline"

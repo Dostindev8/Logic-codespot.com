@@ -126,6 +126,7 @@ export function useScrollAwareNav({ menuOpen = false, paused = false } = {}) {
       window.removeEventListener('keydown', onKey)
       clearIdle()
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
     }
   }, [armIdle, clearIdle, reveal, setState])
 

@@ -1,14 +1,17 @@
 import { useState, useEffect, memo, useCallback } from 'react'
 import { FiFileText, FiShoppingCart, FiGlobe, FiCpu } from 'react-icons/fi'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { WHATSAPP_HELLO } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import ShootingStars from '../ui/ShootingStars'
+import ServiceIllustration from './ServiceIllustration'
+import Stagger from '../motion/Stagger'
 
 const services = [
   {
     Icon: FiFileText,
+    kind: 'billing',
     title: 'Sistemas de Facturación',
     desc: 'Facturación electrónica conforme a la DGII. Reportes 606, 607 y 608 automáticos. Control total de tu negocio.',
     color: '#60a5fa',
@@ -17,6 +20,7 @@ const services = [
   },
   {
     Icon: FiShoppingCart,
+    kind: 'shop',
     title: 'Tiendas E-commerce',
     desc: 'Tiendas online profesionales con carrito, pagos, inventario y panel admin. Vende 24/7 sin límites.',
     color: '#38bdf8',
@@ -25,6 +29,7 @@ const services = [
   },
   {
     Icon: FiGlobe,
+    kind: 'web',
     title: 'Páginas Web',
     desc: 'Sitios web premium, rápidos y optimizados para SEO. Diseños que convierten visitantes en clientes.',
     color: '#34d399',
@@ -33,6 +38,7 @@ const services = [
   },
   {
     Icon: FiCpu,
+    kind: 'custom',
     title: 'Software a Medida',
     desc: 'Desarrollamos el sistema exacto que tu negocio necesita: CRM, ERP, dashboards y más.',
     color: '#fb923c',
@@ -140,17 +146,19 @@ const MeteorShower = memo(function MeteorShower({ trigger }) {
 });
 
 const DetailPanel = memo(function DetailPanel({ service }) {
+  const reduceMotion = useReducedMotion()
   return (
     <motion.div
       key={service.title}
-      initial={{ opacity: 0, x: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -12 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      exit={reduceMotion ? undefined : { opacity: 0, x: -12 }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="svc-detail-panel service-card active"
     >
-      <div style={{ marginBottom: '2rem', position: 'relative', zIndex: 10 }}>
-        <AnimatedIcon size={80} iconSize={56} gradient={service.gradient} />
+      <div className="svc-detail-visual">
+        <ServiceIllustration kind={service.kind} />
+        <AnimatedIcon size={64} iconSize={44} gradient={service.gradient} />
       </div>
       <h3 className="svc-detail-title">{service.title}</h3>
       <p className="svc-detail-desc">
@@ -193,6 +201,7 @@ function AccordionItem({ service, isOpen, onToggle }) {
             exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}
             style={{ overflow: 'hidden' }}>
             <div className="svc-accordion-body">
+              <ServiceIllustration kind={service.kind} />
               <p style={{ fontSize: '0.875rem', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '1.5rem' }}>{service.desc}</p>
               <div className="svc-detail-features">
                 {service.features.map(f => (
@@ -335,7 +344,13 @@ export default function Services() {
           .svc-mobile-accordion { display: none; }
         }
         @media (min-width: 1024px) {
-          .svc-showcase { grid-template-columns: 340px 1fr; gap: 2.5rem; }
+          .svc-showcase { grid-template-columns: 340px 1fr; gap: 2.5rem; align-items: start; }
+          .svc-detail-sticky { position: sticky; top: calc(var(--header-h, 5rem) + 1rem); }
+        }
+        .svc-detail-visual { display: grid; gap: 1rem; margin-bottom: 1.25rem; position: relative; z-index: 10; }
+        .svc-list-btn:focus-visible, .svc-accordion-trigger:focus-visible {
+          outline: 2px solid #22d3ee;
+          outline-offset: 3px;
         }
         @media (min-width: 1280px) {
           .svc-showcase { grid-template-columns: 380px 1fr; gap: 3rem; }
@@ -405,10 +420,25 @@ export default function Services() {
 
         {/* Desktop: Showcase */}
         <div className="svc-showcase">
-          <div className="svc-list">
+          <Stagger className="svc-list">
             {services.map((s, i) => (
-              <button key={s.title} onClick={() => setActive(i)}
-                className={`svc-list-btn service-card ${i === active ? 'active' : ''}`}>
+              <button
+                key={s.title}
+                type="button"
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    e.preventDefault()
+                    setActive((i + 1) % services.length)
+                  }
+                  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    e.preventDefault()
+                    setActive((i - 1 + services.length) % services.length)
+                  }
+                }}
+                aria-pressed={i === active}
+                className={`svc-list-btn service-card ${i === active ? 'active' : ''}`}
+              >
                 <ServiceIcon Icon={s.Icon} gradient={s.gradient} size={52} />
                 <div>
                   <p style={{ fontWeight: 700, color: '#fff', fontSize: '1rem', marginBottom: 4 }}>{s.title}</p>
@@ -416,11 +446,13 @@ export default function Services() {
                 </div>
               </button>
             ))}
-          </div>
+          </Stagger>
 
-          <AnimatePresence mode="wait">
-            <DetailPanel service={services[active]} />
-          </AnimatePresence>
+          <div className="svc-detail-sticky">
+            <AnimatePresence mode="wait">
+              <DetailPanel service={services[active]} />
+            </AnimatePresence>
+          </div>
         </div>
 
         {/* Mobile: Accordion */}

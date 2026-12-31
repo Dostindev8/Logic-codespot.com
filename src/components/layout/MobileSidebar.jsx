@@ -314,7 +314,7 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
               min-height: 46px; padding: 0 .6rem; border-radius: 14px;
               font-family: var(--font-heading); font-weight: 700; font-size: .88rem; text-decoration: none; text-align: center;
             }
-            .msb-btn--wa { color: #fff; background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 18px rgba(37,211,102,0.35); }
+            .msb-btn--wa { color: #fff; background: linear-gradient(135deg, #166534, #14532d); box-shadow: 0 4px 18px rgba(22,101,52,0.35); }
             .msb-btn--fac { color: #6ee7b7; border: 1.5px solid rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
             .msb-socials { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
             .msb-social {

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { WHATSAPP_HELLO } from '../../config/constants'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import Starfield from '../ui/Starfield'
 import HeroTypingBadge from '../ui/HeroTypingBadge'
 import HeroBackgroundVideos from '../ui/HeroBackgroundVideos'
+import Parallax from '../motion/Parallax'
 
 const EASE = [0.16, 1, 0.3, 1]
 const MOTION_FAST = 0.55
@@ -59,6 +60,7 @@ function MagneticBtn({ children, href, className, ...props }) {
  * Hero — copy + CTAs over sequential dual-video background (no image carousel).
  */
 export default function Hero() {
+  const reduceMotion = useReducedMotion()
   return (
     <>
       <style>{`
@@ -159,6 +161,15 @@ export default function Hero() {
           background: linear-gradient(135deg, #60a5fa 0%, #22c55e 60%, #4ade80 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
+        .hero-line { display: block; }
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-line { animation: heroLineIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both; }
+          .hero-line:nth-child(2) { animation-delay: 0.1s; }
+        }
+        @keyframes heroLineIn {
+          from { transform: translateY(14px); opacity: 0.2; }
+          to { transform: none; opacity: 1; }
+        }
         .hero-sub {
           font-size: clamp(.95rem, 1.5vw, 1.0625rem); line-height: 1.75;
           color: rgba(237,237,237,.82); max-width: 36rem; margin-bottom: 4rem;
@@ -225,7 +236,9 @@ export default function Hero() {
       `}</style>
 
       <section id="inicio" className="hero-section">
-        <HeroBackgroundVideos />
+        <Parallax className="hero-parallax" speed={0.08}>
+          <HeroBackgroundVideos />
+        </Parallax>
         <Starfield variant="hero" />
         <SectionBackdrop variant="hero" showGrid={false} showStars={false} orbsOnly />
         <div className="hero-bg-gradient" />
@@ -235,15 +248,15 @@ export default function Hero() {
         <div className="hero-inner">
           <motion.div
             className="hero-left"
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_FAST, ease: EASE }}
+            transition={{ duration: reduceMotion ? 0 : MOTION_FAST, ease: EASE }}
           >
             <HeroTypingBadge />
 
             <h1 className="hero-h1">
-              Ideas en <span className="grad">software</span><br />
-              que impulsan tu éxito.
+              <span className="hero-line">Ideas en <span className="grad">software</span></span>
+              <span className="hero-line">que impulsan tu éxito.</span>
             </h1>
 
             <p className="hero-sub">
@@ -269,9 +282,9 @@ export default function Hero() {
                 <motion.div
                   key={label}
                   className="trust-pill"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.55 + i * 0.07, ease: EASE }}
+                  transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.55 + i * 0.07, ease: EASE }}
                 >
                   <span style={{ fontSize: '.85rem', lineHeight: 1 }}>{emoji}</span>
                   {label}

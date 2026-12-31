@@ -92,7 +92,7 @@ export default function Facilito() {
               viewport: { once: true, margin: '-48px' },
               transition: { duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
             })}
-            className="facilito-visual"
+            className="facilito-visual facilito-visual--reveal"
           >
             <FacilitoShowcase />
             <ul className="facilito-floating-badges" aria-label="Funciones destacadas">
@@ -280,6 +280,13 @@ export default function Facilito() {
           min-width: 0;
         }
         .facilito-visual { width: 100%; }
+        @media (prefers-reduced-motion: no-preference) {
+          .facilito-visual--reveal { animation: facilitoMask 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        }
+        @keyframes facilitoMask {
+          from { transform: translateY(16px) scale(0.985); }
+          to { transform: none; }
+        }
         .facilito-floating-badges {
           display: flex;
           flex-wrap: wrap;
@@ -319,6 +326,7 @@ export default function Facilito() {
         @media (prefers-reduced-motion: reduce) {
           .facilito-button { transition: none; }
           .facilito-button:hover { transform: none; }
+          .facilito-visual--reveal { animation: none; }
         }
       `}</style>
     </section>

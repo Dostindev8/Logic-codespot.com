@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { FaInstagram } from 'react-icons/fa'
 import SectionBackdrop from '../ui/SectionBackdrop'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../config/constants'
@@ -65,6 +65,7 @@ function FollowCta({ compact = false }) {
 }
 
 export default function InstagramFeed() {
+  const reduceMotion = useReducedMotion()
   const [state, setState] = useState({ status: 'loading', posts: [], reason: null })
 
   useEffect(() => {
@@ -94,8 +95,9 @@ export default function InstagramFeed() {
       <SectionBackdrop variant="portfolio" />
       <div className="container-xl" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
           className="ig-header"

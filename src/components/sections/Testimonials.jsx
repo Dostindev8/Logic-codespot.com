@@ -211,7 +211,7 @@ export default function ContactForm() {
         .cf-submit {
           display: flex; align-items: center; justify-content: center; gap: 0.625rem;
           width: 100%; min-height: 54px;
-          background: linear-gradient(135deg,#25d366,#128c7e);
+          background: linear-gradient(135deg,#166534,#14532d);
           color: #fff; font-weight: 700; font-size: 1rem;
           font-family: var(--font-heading);
           border: none; border-radius: 14px; cursor: pointer;

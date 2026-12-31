@@ -43,8 +43,8 @@ export default function WhatsAppButton({ hideWhenTargetVisible }) {
       className="fixed z-50"
       style={{
         isolation: 'isolate',
-        bottom: 'max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem))',
-        right: 'max(1.5rem, calc(env(safe-area-inset-right, 0px) + 0.75rem))',
+        bottom: 'max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))',
+        right: 'max(1rem, calc(env(safe-area-inset-right, 0px) + 0.75rem))',
       }}
     >
       <AnimatePresence>
@@ -106,8 +106,8 @@ export default function WhatsAppButton({ hideWhenTargetVisible }) {
         whileTap={{ scale: 0.95 }}
         className="flex items-center justify-center w-14 h-14 rounded-full"
         style={{
-          background: 'linear-gradient(135deg,#25D366,#128C7E)',
-          boxShadow: '0 8px 32px rgba(37,211,102,0.40)',
+          background: 'linear-gradient(135deg,#166534,#14532d)',
+          boxShadow: '0 8px 32px rgba(22,101,52,0.40)',
           position: 'relative', zIndex: 1,
         }}
         aria-label="Escríbenos por WhatsApp"

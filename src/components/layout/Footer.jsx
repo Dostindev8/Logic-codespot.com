@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { FiChevronRight, FiMail, FiTrendingUp, FiShield } from 'react-icons/fi'
+import { useState, useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { FiChevronRight, FiMail, FiPhone, FiTrendingUp, FiShield } from 'react-icons/fi'
 import {
   SITE,
   EMAIL,
@@ -82,8 +82,27 @@ function DrFlag({ className }) {
 }
 
 function MapDR() {
+  const ref = useRef(null)
+  const [live, setLive] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || !('IntersectionObserver' in window)) {
+      setLive(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setLive(entry.isIntersecting),
+      { threshold: 0.28 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <svg viewBox="0 0 240 170" className="lcs-ft-map" role="img" aria-label="Mapa de República Dominicana con red de conexiones">
+    <svg ref={ref} viewBox="0 0 240 170" className={`lcs-ft-map${live ? ' is-live' : ''}`} role="img" aria-label="Mapa de República Dominicana con red de conexiones">
       <defs>
         <linearGradient id="ftLand" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#38bdf8" />
@@ -162,7 +181,7 @@ const STYLES = `
     0%, 100% { transform: scale(1); opacity: .6; }
     50% { transform: scale(2.4); opacity: 0; }
   }
-  .lcs-ft { padding-bottom: clamp(5.5rem, 10vw, 6.5rem); }
+  .lcs-ft { padding-bottom: calc(clamp(5.5rem, 10vw, 6.5rem) + env(safe-area-inset-bottom, 0px)); }
   .lcs-ft-panel {
     position: relative; z-index: 1;
     border-radius: clamp(20px, 3vw, 28px);
@@ -181,7 +200,7 @@ const STYLES = `
     .lcs-ft-grid { grid-template-columns: 1.15fr 1.05fr 0.75fr 1.2fr; gap: 0; align-items: stretch; }
     .lcs-ft-links a { font-size: .9rem; }
     .lcs-ft-brand, .lcs-ft-cta { grid-column: auto; }
-    .lcs-ft-col { padding: 0 clamp(1rem, 2vw, 2rem); border-left: 1px solid rgba(96, 165, 250, 0.2); }
+    .lcs-ft-col { padding: 0 clamp(1rem, 2vw, 2rem) 1.25rem; border-left: 1px solid rgba(96, 165, 250, 0.2); display: flex; flex-direction: column; }
     .lcs-ft-brand { padding-right: clamp(1rem, 2vw, 2rem); }
     .lcs-ft-cta { margin-left: clamp(.5rem, 1vw, 1rem); }
   }
@@ -197,15 +216,18 @@ const STYLES = `
   .lcs-ft-tag { margin: .15rem 0 0; font-family: var(--font-heading); font-weight: 700; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: #3b82f6; }
   .lcs-ft-welcome { min-height: 1.1em; margin-top: .2rem; font-size: .72rem; letter-spacing: .08em; color: #4ade80; }
   .lcs-ft-mission { margin: .75rem 0 1rem; max-width: 22rem; font-size: .9rem; line-height: 1.6; color: rgba(226,232,240,0.85); }
+  .lcs-ft-contacts { display: flex; flex-direction: column; align-items: center; gap: .55rem; width: min(100%, 17.5rem); }
   .lcs-ft-email {
-    display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.15rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: 0 1.15rem;
+    width: 100%;
     border-radius: 999px; text-decoration: none; color: #e2e8f0; font-size: .88rem; max-width: 100%;
     background: rgba(15, 30, 60, 0.6); border: 1px solid rgba(96,165,250,0.55);
     box-shadow: 0 0 14px rgba(59,130,246,0.25);
     overflow-wrap: anywhere;
   }
   .lcs-ft-email:hover, .lcs-ft-email:focus-visible { border-color: #22d3ee; color: #fff; }
-  .lcs-ft-socials { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
+  .lcs-ft-social-label { margin: 1rem 0 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(186,230,253,0.8); }
+  .lcs-ft-socials { display: grid; grid-template-columns: repeat(5, 44px); gap: .55rem; margin-top: .55rem; justify-content: center; }
   .lcs-ft-social {
     width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
     border-radius: 12px; color: #e2e8f0; text-decoration: none;
@@ -246,11 +268,14 @@ const STYLES = `
   .lcs-ft-demo {
     align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1.2rem;
     border-radius: 999px; font-family: var(--font-heading); font-weight: 700; font-size: .85rem; color: #fff; text-decoration: none;
-    background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 8px 24px rgba(37,211,102,0.28);
+    background: var(--grad-green); box-shadow: 0 8px 24px rgba(22,101,52,0.32);
   }
   .lcs-ft-demo:hover, .lcs-ft-demo:focus-visible { filter: brightness(1.07); }
   .lcs-ft-map { width: 100%; max-width: 300px; height: auto; margin: .5rem auto 0; display: block; overflow: visible; }
-  .lcs-ft-pulse { transform-box: fill-box; transform-origin: center; animation: lcsNodePulse 3.2s ease-in-out infinite; }
+  .lcs-ft-pulse { transform-box: fill-box; transform-origin: center; animation: lcsNodePulse 3.2s ease-in-out infinite; animation-play-state: paused; }
+  .lcs-ft-map.is-live .lcs-ft-pulse { animation-play-state: running; }
+  .lcs-ft-map line { stroke-dasharray: 18; stroke-dashoffset: 18; transition: stroke-dashoffset 0.55s ease; }
+  .lcs-ft-map.is-live line { stroke-dashoffset: 0; }
   .lcs-ft-bottom {
     margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem 0 1.25rem;
     border-top: 1px solid rgba(96,165,250,0.25);
@@ -268,10 +293,12 @@ const STYLES = `
   @media (min-width: 1280px) { .lcs-ft-links a { white-space: nowrap; font-size: .95rem; } }
   @media (prefers-reduced-motion: reduce) {
     .lcs-ft-pulse, .lcs-ft-logo.is-flipping img { animation: none; }
+    .lcs-ft-map line { stroke-dashoffset: 0; transition: none; }
   }
 `
 
 export default function Footer() {
+  const reduceMotion = useReducedMotion()
   const year = typeof SITE.year === 'function' ? SITE.year() : new Date().getFullYear()
   const [logoAnimating, setLogoAnimating] = useState(false)
   const [welcome, setWelcome] = useState(false)
@@ -310,8 +337,9 @@ export default function Footer() {
           <motion.div
             className="lcs-ft-grid"
             variants={containerV}
-            initial="hidden"
-            whileInView="visible"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion ? 'visible' : undefined}
+            whileInView={reduceMotion ? undefined : 'visible'}
             viewport={{ once: true, amount: 0.15 }}
           >
             <motion.div variants={itemV} className="lcs-ft-brand">
@@ -335,6 +363,7 @@ export default function Footer() {
               <p className="lcs-ft-tag">Software Solutions</p>
               <span className="lcs-ft-welcome" aria-live="polite">{welcome ? wText : ''}</span>
               <p className="lcs-ft-mission">{FOOTER_COPY.mission}</p>
+              <div className="lcs-ft-contacts">
               <a href={`mailto:${EMAIL}`} className="lcs-ft-email" aria-label={`Enviar email a ${EMAIL}`}>
                 <FiMail size={17} aria-hidden="true" />
                 {EMAIL}
@@ -345,8 +374,11 @@ export default function Footer() {
                 aria-label={`Llamar a Logic Code Spot al ${TELEFONO_VISIBLE}`}
                 data-analytics="click_telefono"
               >
+                <FiPhone size={17} aria-hidden="true" />
                 {TELEFONO_VISIBLE}
               </a>
+              </div>
+              <p className="lcs-ft-social-label">Redes</p>
               <nav className="lcs-ft-socials" aria-label="Redes sociales">
                 {SOCIALS.map(({ id, label, href, ariaLabel }) => {
                   if (!href) {
