@@ -22,7 +22,7 @@ El intro no forma parte de esta mejora. Archivos del intro que deben quedar sin 
 | Facilito | Conocer Facilito, Elige un plan, e-CF próximamente | `Facilito.jsx`, `content/facilito.js` | Enlaces externos intactos |
 | Portafolio | Filtros y proyectos | `Portfolio.jsx` | Filtros y enlaces de proyectos |
 | Cotizar | Formulario a WhatsApp | `Testimonials.jsx` | Validación local; no enviar a producción en esta tarea |
-| Instagram | Feed o fallback | `InstagramFeed.jsx` | La sección sigue montada |
+| Instagram | Icono y enlace al perfil, sin la sección de feed | `Footer.jsx`, `MobileSidebar.jsx` | El footer y el menú abren `instagram.com/logicodespot` |
 | Fundador | Bio, métricas, LinkedIn, WhatsApp | `CTA.jsx` | Ancla `#contacto` |
 | Footer | Correo, teléfono, redes, Agendar demo | `Footer.jsx` | `mailto:`, `tel:`, redes, demo |
 | WhatsApp flotante | Botón fijo | `WhatsAppButton.jsx` | Visible, `safe-area`, no tapa el menú |
