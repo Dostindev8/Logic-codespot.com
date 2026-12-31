@@ -33,13 +33,18 @@ No se tocaron datos de contacto, URLs, intro ni copy fiscal.
 - `npm test`: 15/15 pass.
 - `npm run build`: exit 0, Vite 8.4.0, 1032 módulos.
 - Lint y typecheck: no existen en `package.json`.
-- Navegador Chromium local: spy Servicios y Fundador; selector de servicios; menú móvil; validación del formulario vacío sin salir de la página; footer 1280 y 375; ilustraciones visibles.
-- Contraste: blanco sobre `#166534` calculado en 7.13:1. Blanco sobre `#25d366` era 1.98:1.
+- Navegador Chromium local: spy Servicios y Fundador; selector de los 4 servicios con ilustración propia; acordeón móvil; footer 1280 y 375; redes en una fila, YouTube incluido.
+- Contraste: blanco sobre `#166534` calculado en 7.13:1. Blanco sobre `#25d366` era 1.98:1. Enlaces inactivos del navbar, blanco al 55 % sobre el fondo compacto, calculado en 6.25:1.
 - Píldoras del footer: 260 px y 260 px a 1280; 280 px y 280 px a 375.
-- Redes: 1 fila a 375.
-- Overflow horizontal: no a 320, 375, 768 y 1774. 1024, 1280, 1536 y 1920 no se midieron uno por uno en esta pasada final.
+- Redes: 5 iconos de 44 px en una sola fila a 375 y a 1280.
+- Botón flotante a 375: 56×56, separado del CTA Consultar y de la barra legal.
+- Overflow horizontal: no a 320, 375, 768, 1024, 1280, 1536 y 1920. 1774 se midió en la pasada anterior.
 - `prefers-reduced-motion`: hero, fundador, Instagram y footer en opacity 1; parallax en `none`.
-- Lighthouse, axe, Playwright, Firefox y WebKit: NO VERIFICADO. Esas herramientas no están instaladas en el repo.
+- Lighthouse 12.8.2 sobre `http://127.0.0.1:4173/`, primera visita con intro:
+  - Móvil: rendimiento 63, accesibilidad 100, buenas prácticas 100, SEO 100. LCP 4.6 s, CLS 0, TBT 470 ms. El LCP es el logo de carga del intro (`IntroScene.jsx`), con 90 % del tiempo en render delay. El intro no se modificó.
+  - Escritorio: rendimiento 97, accesibilidad 100, buenas prácticas 100, SEO 100. LCP 1.0 s, CLS 0, TBT 20 ms.
+- `npm run verify`: assets presentes y build de producción OK.
+- axe independiente, Playwright, Firefox y WebKit: NO VERIFICADO. No están instalados en el repo. Lighthouse accesibilidad 100 no sustituye esa pasada.
 - Mobbin: el MCP respondió que requiere plan de pago. No se describió el sitio de Patch.
 
 ## 4. Intro
@@ -58,7 +63,9 @@ Las filas de `INVENTARIO.md` se recorrieron en el navegador local o en el códig
 4. YouTube sigue “por confirmar”.
 5. DGII, consulta 2026-12-31: no se publicó ninguna fecha límite nueva. Los plazos de pymes se anunciarán en el primer trimestre de 2027.
 
-Confianza: media-alta en lo ejecutado. Baja en métricas de Lighthouse y en navegadores distintos de Chromium.
+6. El rendimiento móvil de primera visita queda en 63 porque el LCP es el intro. Subirlo exige tocar el intro, que esta tarea deja intacto.
+
+Confianza: media-alta en lo ejecutado en Chromium. Baja en Firefox, WebKit y en una pasada axe independiente.
 
 ## 7. Cómo probar y revertir
 
@@ -82,4 +89,4 @@ El trabajo queda en `feat/ui-scroll-motion` hasta que se apruebe.
 
 1. Decidir el copy fiscal y las cifras comerciales.
 2. Entregar un emblema en SVG o alta resolución si el sello debe leerse en el navbar móvil.
-3. Correr Lighthouse, axe y Playwright cuando se instalen, y solo entonces decidir si se publica.
+3. Correr axe, Playwright, Firefox y WebKit, y decidir si el intro puede aligerarse, antes de publicar.
