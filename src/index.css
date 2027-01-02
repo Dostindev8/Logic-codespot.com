@@ -45,7 +45,18 @@
 
   /* ── Text ── */
   --text-muted: rgba(210, 218, 235, 0.8);
-  --text-dim: rgba(192, 200, 216, 0.55);
+  --text-dim: #B6C6DF;
+
+  /* ── Footer surfaces (navy, lighter than the old shell) ── */
+  --surface-page-footer: #101F3A;
+  --surface-card: #16294A;
+  --surface-raised: #1D3357;
+  --border-soft: rgba(148, 190, 255, 0.28);
+  --text-primary: #F8FAFC;
+  --text-body: #D5E0F0;
+  --text-muted-footer: #B6C6DF;
+  --accent-footer: #67E8F9;
+  --cta-demo: #15803D;
 
   /* ── Spacing ── */
   --section-py: clamp(140px, 15vw, 220px);
@@ -130,9 +141,9 @@
   --stage-gold: #E0B04A;
   --stage-muted: #A9B6D3;
   --founder-violet: #9B8CFF;
-  --fac-green: #00875A;
+  --fac-green: #047857;
   --fac-amber: #F5A800;
-  --fac-danger: #D92D20;
+  --fac-danger: #B42318;
   --fac-danger-bg: #FDE2E2;
   --fac-ink: #122033;
   --fac-screen: #F4F7FB;
@@ -357,7 +368,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--c-primary);
+  color: var(--accent-footer);
   margin-bottom: 1.75rem;
   font-family: var(--font-heading);
 }
@@ -1219,7 +1230,7 @@ section:not(#inicio) {
   width: clamp(64px, 12vw, 120px);
   height: clamp(64px, 12vw, 120px);
   border-radius: 50%;
-  border: 1px solid rgba(79, 179, 232, 0.35);
+  border: 1px solid rgba(148, 190, 255, 0.72);
   box-shadow:
     0 0 0 4px rgba(6, 14, 30, 0.5),
     0 0 0 5px rgba(126, 217, 87, 0.25),
@@ -1250,8 +1261,8 @@ section:not(#inicio) {
   width: 48%;
   height: 48%;
   object-fit: contain;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 8px rgba(79, 179, 232, 0.45));
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.55));
 }
 @keyframes brandRingSpin {
   to { transform: rotate(360deg); }
@@ -1297,7 +1308,7 @@ section:not(#inicio) {
   right: 12px;
   transform: translateY(-50%);
   animation: none;
-  opacity: 0.55;
+  opacity: 1;
 }
 .brand-glow--nav .brand-glow__ring::before,
 .brand-glow--nav .brand-glow__ring::after { display: none; }
@@ -1524,8 +1535,9 @@ section:not(#inicio) {
   position: relative;
   padding-top: clamp(70px, 10vw, 120px);
   padding-bottom: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-soft);
   overflow: hidden;
+  background: var(--surface-page-footer);
 }
 .footer-glow {
   position: absolute;
@@ -1775,6 +1787,15 @@ section:not(#inicio) {
   50% { transform: translateY(-6px); }
 }
 
+/* Keep copy clear of the fixed WhatsApp button. */
+@media (max-width: 1279px) {
+  .container-xl,
+  .ceo-section .container-xl,
+  .facilito-section .container-xl {
+    padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sa,
   html.js .sa:not(.in) {
@@ -1793,5 +1814,8 @@ section:not(#inicio) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .intro-root {
+    transition-duration: 300ms !important;
   }
 }

@@ -157,7 +157,7 @@ export default function ContactForm() {
           appearance: none;
           box-sizing: border-box;
         }
-        .cf-input::placeholder, .cf-textarea::placeholder { color: rgba(255,255,255,0.24); }
+        .cf-input::placeholder, .cf-textarea::placeholder { color: #B6C6DF; }
         .cf-select { cursor: pointer; }
         .cf-select option { background: var(--lcs-navy-900); color: #fff; }
         .cf-textarea { resize: vertical; min-height: 130px; line-height: 1.7; }
@@ -248,7 +248,7 @@ export default function ContactForm() {
         }
         .cf-trust-item {
           display: flex; align-items: center; gap: 0.5rem;
-          font-size: 0.8125rem; color: rgba(255,255,255,0.52); font-weight: 500;
+          font-size: 0.8125rem; color: #D5E0F0; font-weight: 500;
         }
       `}</style>
 

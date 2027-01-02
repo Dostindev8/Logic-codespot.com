@@ -315,11 +315,11 @@ export default function Facilito() {
           .facilito-visual { padding: 0.25rem; }
         }
         @media (max-width: 767px) {
-          .facilito-section .container-xl { padding-inline: 16px; }
+          .facilito-section .container-xl { padding-left: 16px; padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
           .facilito-floating-badges { display: none; }
         }
         @media (max-width: 360px) {
-          .facilito-section .container-xl { padding-inline: 16px; }
+          .facilito-section .container-xl { padding-left: 16px; padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
           .facilito-actions { display: grid; }
           .facilito-button { width: 100%; }
         }

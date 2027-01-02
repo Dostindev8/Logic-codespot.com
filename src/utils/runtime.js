@@ -1,9 +1,8 @@
-/** Skip cinematic intro only when already seen this tab, or user prefers reduced motion. */
+/** Skip the intro only when this tab already entered the site. Reduced motion still shows the intro, then a 300 ms fade. */
 
 export function shouldSkipIntro() {
   try {
     if (sessionStorage.getItem('lcs_intro_seen') === 'true') return true
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
   } catch {
     return false
   }

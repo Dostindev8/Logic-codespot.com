@@ -273,12 +273,12 @@ const CATS = [
 
 const CAT_STYLE = {
   Sistemas: { color: "#22c55e", Icon: FiSettings },
-  "E-commerce": { color: "#7c5cff", Icon: FiShoppingCart },
+  "E-commerce": { color: "#A78BFA", Icon: FiShoppingCart },
   "Páginas Web": { color: "#38bdf8", Icon: FiGlobe },
-  Dashboard: { color: "#3b82f6", Icon: FiBarChart2 },
+  Dashboard: { color: "#60a5fa", Icon: FiBarChart2 },
   Fintech: { color: "#22c55e", Icon: FiCreditCard },
   Móvil: { color: "#38bdf8", Icon: FiSmartphone },
-  Juegos: { color: "#f43f5e", Icon: IoGameControllerOutline },
+  Juegos: { color: "#fb7185", Icon: IoGameControllerOutline },
   Fitness: { color: "#22d3ee", Icon: LuDumbbell },
 };
 

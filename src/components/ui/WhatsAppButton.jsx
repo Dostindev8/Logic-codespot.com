@@ -59,7 +59,7 @@ export default function WhatsAppButton({ hideWhenTargetVisible }) {
             role="tooltip"
           >
             <p className="text-sm font-semibold text-white">¿Necesitas ayuda? 👋</p>
-            <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>
+            <p className="text-xs mt-1" style={{ color: '#D5E0F0' }}>
               Escríbenos y te respondemos al instante.
             </p>
           </motion.div>

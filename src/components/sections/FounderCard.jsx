@@ -274,7 +274,7 @@ export default function FounderCard() {
           .founder-stage__mark {
             display: block;
             position: absolute;
-            right: -1.6rem;
+            right: 0.75rem;
             bottom: 34%;
             z-index: 4;
             margin: 0;

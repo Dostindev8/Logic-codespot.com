@@ -182,7 +182,7 @@ export default memo(function Navbar() {
                   className="relative py-1 text-sm font-medium no-underline transition-colors duration-200"
                   style={{
                     fontFamily: 'var(--font-body)',
-                    color: isActive ? '#fff' : 'rgba(255,255,255,0.55)',
+                    color: isActive ? '#F8FAFC' : '#D5E0F0',
                   }}
                 >
                   {l.label}

@@ -69,7 +69,7 @@ export default function CEOSection() {
           width: 100%;
         }
         @media (max-width: 767px) {
-          .ceo-section .container-xl { padding-inline: 16px; }
+          .ceo-section .container-xl { padding-left: 16px; padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
         }
         @media (min-width: 1024px) {
           .ceo-left { order: 1; }

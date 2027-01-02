@@ -403,9 +403,12 @@ export default function Services() {
           padding: 1.5rem; background: none; border: none; cursor: pointer; color: inherit;
         }
         .svc-accordion-body { padding: 0 1.5rem 1.5rem; }
+        @media (max-width: 1279px) {
+          .svc-shell { padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
+        }
       `}</style>
 
-      <div className="w-full max-w-[1600px] px-6 lg:px-12 mx-auto relative z-10">
+      <div className="svc-shell w-full max-w-[1600px] px-6 lg:px-12 mx-auto relative z-10">
         {/* Header */}
         <div ref={headerRef} className={`text-center sa ${headerVisible ? 'in' : ''}`} style={{ marginBottom: 'clamp(2.5rem, 5vw, 5rem)' }}>
           <span className="section-eyebrow">NUESTROS SERVICIOS</span>

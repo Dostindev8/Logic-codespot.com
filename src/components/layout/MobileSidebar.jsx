@@ -263,7 +263,7 @@ export default function MobileSidebar({ open, onClose, activeSection, returnFocu
             .msb-label {
               display: flex; align-items: center; gap: .6rem; margin: 0 0 .75rem .35rem;
               font-family: var(--font-heading); font-size: .68rem; font-weight: 700;
-              letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,0.5);
+              letter-spacing: .2em; text-transform: uppercase; color: #D5E0F0;
             }
             .msb-dots { display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; }
             .msb-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.5); }

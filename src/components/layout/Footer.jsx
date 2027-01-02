@@ -13,6 +13,7 @@ import {
   COMPANY_LINKS,
 } from '../../config/site'
 import BrandGlowBackground from '../ui/BrandGlowBackground'
+import { DR_LAND_PATH, DR_LINKS, DR_NODES, DR_VIEWBOX } from './drOutline'
 
 function SocialIcon({ id }) {
   const common = { viewBox: '0 0 24 24', 'aria-hidden': true }
@@ -53,21 +54,6 @@ function SocialIcon({ id }) {
 const containerV = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }
 const itemV = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }
 
-/* Simplified RD silhouette in viewBox 0 0 240 200 */
-const DR_LAND_PATH = `
-  M 51,47 C 55,38 70,34 86,36 C 98,37 108,40 112,42 C 125,46 135,52 140,57
-  C 145,60 148,61 150,62 C 158,68 165,72 168,75 C 178,82 185,90 185,97
-  C 184,104 182,108 180,109 C 175,107 168,105 162,104 C 148,102 135,102 123,102
-  C 110,103 102,105 98,106 C 88,110 80,113 76,114 C 62,118 54,121 50,123
-  C 44,118 40,115 42,112 C 44,105 48,95 52,87 C 50,75 48,58 51,47 Z
-`
-
-const DR_NODES = [
-  { x: 123, y: 102 }, { x: 92, y: 53 }, { x: 86, y: 36 }, { x: 185, y: 97 },
-  { x: 50, y: 123 }, { x: 140, y: 60 }, { x: 70, y: 85 }, { x: 160, y: 85 },
-]
-const DR_LINKS = [[0, 1], [1, 2], [0, 3], [0, 4], [1, 5], [5, 3], [6, 0], [6, 1], [7, 0], [7, 5]]
-
 function DrFlag({ className }) {
   return (
     <svg viewBox="0 0 30 20" className={className} aria-hidden="true">
@@ -102,7 +88,7 @@ function MapDR() {
   }, [])
 
   return (
-    <svg ref={ref} viewBox="0 0 240 170" className={`lcs-ft-map${live ? ' is-live' : ''}`} role="img" aria-label="Mapa de República Dominicana con red de conexiones">
+    <svg ref={ref} viewBox={DR_VIEWBOX} className={`lcs-ft-map${live ? ' is-live' : ''}`} role="img" aria-label="Mapa de República Dominicana con red de conexiones">
       <defs>
         <linearGradient id="ftLand" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#38bdf8" />
@@ -181,26 +167,26 @@ const STYLES = `
     0%, 100% { transform: scale(1); opacity: .6; }
     50% { transform: scale(2.4); opacity: 0; }
   }
-  .lcs-ft { padding-bottom: calc(clamp(5.5rem, 10vw, 6.5rem) + env(safe-area-inset-bottom, 0px)); }
+  .lcs-ft {
+    padding-bottom: calc(clamp(6.25rem, 12vw, 7.25rem) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface-page-footer);
+  }
   .lcs-ft-panel {
     position: relative; z-index: 1;
     border-radius: clamp(20px, 3vw, 28px);
-    background: linear-gradient(180deg, rgba(10, 22, 48, 0.78), rgba(6, 14, 32, 0.88));
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    box-shadow: 0 0 0 1px rgba(59,130,246,0.08), 0 30px 80px rgba(0,0,0,0.45), 0 0 40px rgba(56,189,248,0.12);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: var(--surface-card);
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 18px 48px rgba(4, 10, 24, 0.35);
     padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.15rem, 3.5vw, 2.25rem) 0;
   }
-  .lcs-ft-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  .lcs-ft-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: stretch; }
   @media (min-width: 640px) {
-    .lcs-ft-grid { grid-template-columns: 1fr 1fr; }
-    .lcs-ft-brand, .lcs-ft-cta { grid-column: 1 / -1; }
+    .lcs-ft-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; }
   }
   @media (min-width: 1024px) {
     .lcs-ft-grid { grid-template-columns: 1.15fr 1.05fr 0.75fr 1.2fr; gap: 0; align-items: stretch; }
     .lcs-ft-links a { font-size: .9rem; }
-    .lcs-ft-brand, .lcs-ft-cta { grid-column: auto; }
-    .lcs-ft-col { padding: 0 clamp(1rem, 2vw, 2rem) 1.25rem; border-left: 1px solid rgba(96, 165, 250, 0.2); display: flex; flex-direction: column; }
+    .lcs-ft-col { padding: 0 clamp(1rem, 2vw, 2rem) 1.25rem; border-left: 1px solid var(--border-soft); display: flex; flex-direction: column; }
     .lcs-ft-brand { padding-right: clamp(1rem, 2vw, 2rem); }
     .lcs-ft-cta { margin-left: clamp(.5rem, 1vw, 1rem); }
   }
@@ -212,76 +198,79 @@ const STYLES = `
   }
   .lcs-ft-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .lcs-ft-logo.is-flipping img { animation: lcsLogoFlip 650ms cubic-bezier(0.34,1.56,0.64,1); }
-  .lcs-ft-name { margin: .6rem 0 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.55rem); color: #fff; letter-spacing: -0.02em; }
-  .lcs-ft-tag { margin: .15rem 0 0; font-family: var(--font-heading); font-weight: 700; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: #3b82f6; }
-  .lcs-ft-welcome { min-height: 1.1em; margin-top: .2rem; font-size: .72rem; letter-spacing: .08em; color: #4ade80; }
-  .lcs-ft-mission { margin: .75rem 0 1rem; max-width: 22rem; font-size: .9rem; line-height: 1.6; color: rgba(226,232,240,0.85); }
-  .lcs-ft-contacts { display: flex; flex-direction: column; align-items: center; gap: .55rem; width: min(100%, 17.5rem); }
+  .lcs-ft-name { margin: .6rem 0 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.55rem); color: var(--text-primary); letter-spacing: -0.02em; }
+  .lcs-ft-tag { margin: .15rem 0 0; font-family: var(--font-heading); font-weight: 700; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: #93C5FD; }
+  .lcs-ft-welcome { min-height: 1.1em; margin-top: .2rem; font-size: .72rem; letter-spacing: .08em; color: #86EFAC; }
+  .lcs-ft-mission { margin: .75rem 0 1rem; max-width: 22rem; font-size: .9rem; line-height: 1.6; color: var(--text-body); }
+  .lcs-ft-contacts { display: flex; flex-direction: column; align-items: center; gap: .55rem; width: min(100%, 22rem); }
   .lcs-ft-email {
-    display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: 0 1.15rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .45rem 1rem;
     width: 100%;
-    border-radius: 999px; text-decoration: none; color: #e2e8f0; font-size: .88rem; max-width: 100%;
-    background: rgba(15, 30, 60, 0.6); border: 1px solid rgba(96,165,250,0.55);
-    box-shadow: 0 0 14px rgba(59,130,246,0.25);
-    overflow-wrap: anywhere;
+    border-radius: 999px; text-decoration: none; color: var(--text-body); font-size: clamp(.78rem, 2.4vw, .88rem); max-width: 100%;
+    background: var(--surface-raised); border: 1px solid var(--border-soft);
+    overflow-wrap: anywhere; word-break: break-word; text-align: center;
   }
-  .lcs-ft-email:hover, .lcs-ft-email:focus-visible { border-color: #22d3ee; color: #fff; }
-  .lcs-ft-social-label { margin: 1rem 0 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(186,230,253,0.8); }
+  .lcs-ft-email:hover, .lcs-ft-email:focus-visible { border-color: var(--accent-footer); color: var(--text-primary); outline: 2px solid var(--accent-footer); outline-offset: 2px; }
+  .lcs-ft-social-label { margin: 1rem 0 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted-footer); }
   .lcs-ft-socials { display: grid; grid-template-columns: repeat(5, 44px); gap: .55rem; margin-top: .55rem; justify-content: center; }
   .lcs-ft-social {
     width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-    border-radius: 12px; color: #e2e8f0; text-decoration: none;
-    background: rgba(15, 30, 60, 0.6); border: 1px solid rgba(96,165,250,0.35);
+    border-radius: 12px; color: var(--text-body); text-decoration: none;
+    background: var(--surface-raised); border: 1px solid var(--border-soft);
     transition: border-color .2s, box-shadow .2s, color .2s;
   }
   .lcs-ft-social svg { width: 18px; height: 18px; }
-  .lcs-ft-social:hover, .lcs-ft-social:focus-visible { color: #22d3ee; border-color: #22d3ee; box-shadow: 0 0 14px rgba(34,211,238,0.4); }
-  .lcs-ft-social[aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+  .lcs-ft-social:hover, .lcs-ft-social:focus-visible { color: var(--accent-footer); border-color: var(--accent-footer); box-shadow: 0 0 0 2px rgba(103,232,249,0.35); }
+  .lcs-ft-social[aria-disabled="true"] { color: var(--text-muted-footer); cursor: not-allowed; border-style: dashed; }
   .lcs-ft-h4 {
     position: relative; display: inline-block; margin: 0 0 1.25rem; padding-bottom: .45rem;
     font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; letter-spacing: .02em;
-    text-transform: uppercase; color: #22d3ee;
+    text-transform: uppercase; color: var(--accent-footer);
   }
   .lcs-ft-h4::after {
     content: ""; position: absolute; left: 0; bottom: 0; width: 42px; height: 2px; border-radius: 2px;
-    background: #22d3ee; box-shadow: 0 0 8px rgba(34,211,238,0.8);
+    background: var(--accent-footer);
   }
   .lcs-ft-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
   .lcs-ft-links a {
     display: inline-flex; align-items: center; gap: .45rem; min-height: 40px;
-    color: rgba(241,245,249,0.9); text-decoration: none; font-size: .95rem;
+    color: var(--text-body); text-decoration: none; font-size: .95rem;
     transition: color .2s, transform .2s;
   }
-  .lcs-ft-links a svg { color: #22d3ee; flex-shrink: 0; }
-  .lcs-ft-links a:hover, .lcs-ft-links a:focus-visible { color: #22d3ee; transform: translateX(2px); }
+  .lcs-ft-links a svg { color: var(--accent-footer); flex-shrink: 0; }
+  .lcs-ft-links a:hover, .lcs-ft-links a:focus-visible { color: var(--accent-footer); transform: translateX(2px); }
   .lcs-ft-cta {
     position: relative; overflow: hidden; border-radius: 20px;
-    padding: 1.4rem 1.4rem 1rem;
-    background: linear-gradient(160deg, rgba(20, 45, 95, 0.75), rgba(8, 20, 46, 0.85));
-    border: 1px solid rgba(74, 222, 128, 0.45);
-    box-shadow: 0 0 24px rgba(34,197,94,0.15), inset 0 0 30px rgba(56,189,248,0.08);
-    display: flex; flex-direction: column;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-soft);
+    display: flex; flex-direction: column; min-height: 100%;
   }
-  .lcs-ft-cta-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: #fff; }
-  .lcs-ft-cta-title svg { color: #38bdf8; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(56,189,248,0.7)); }
-  .lcs-ft-cta p { margin: 0 0 1rem; font-size: .95rem; line-height: 1.55; color: rgba(226,232,240,0.88); }
+  .lcs-ft-cta-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: var(--text-primary); }
+  .lcs-ft-cta-title svg { color: var(--accent-footer); flex-shrink: 0; }
+  .lcs-ft-cta p { margin: 0 0 .85rem; font-size: .95rem; line-height: 1.55; color: var(--text-body); }
+  @media (max-width: 1023px) {
+    .lcs-ft-cta { padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
+  }
   .lcs-ft-demo {
     align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1.2rem;
     border-radius: 999px; font-family: var(--font-heading); font-weight: 700; font-size: .85rem; color: #fff; text-decoration: none;
-    background: var(--grad-green); box-shadow: 0 8px 24px rgba(22,101,52,0.32);
+    background: var(--cta-demo); box-shadow: 0 8px 20px rgba(21,128,61,0.28);
   }
-  .lcs-ft-demo:hover, .lcs-ft-demo:focus-visible { filter: brightness(1.07); }
-  .lcs-ft-map { width: 100%; max-width: 300px; height: auto; margin: .5rem auto 0; display: block; overflow: visible; }
+  .lcs-ft-demo:hover { background: #166534; }
+  .lcs-ft-demo:focus-visible { outline: 2px solid #fff; outline-offset: 3px; background: #166534; }
+  .lcs-ft-map { width: 100%; max-width: 280px; height: auto; margin: auto auto 0; display: block; overflow: visible; }
   .lcs-ft-pulse { transform-box: fill-box; transform-origin: center; animation: lcsNodePulse 3.2s ease-in-out infinite; animation-play-state: paused; }
   .lcs-ft-map.is-live .lcs-ft-pulse { animation-play-state: running; }
   .lcs-ft-map line { stroke-dasharray: 18; stroke-dashoffset: 18; transition: stroke-dashoffset 0.55s ease; }
   .lcs-ft-map.is-live line { stroke-dashoffset: 0; }
   .lcs-ft-bottom {
-    margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem 0 1.25rem;
-    border-top: 1px solid rgba(96,165,250,0.25);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem 4.75rem 1.25rem 0;
+    border-top: 1px solid var(--border-soft);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .85rem 1.5rem;
-    font-size: .82rem; color: rgba(226,232,240,0.85); text-align: center;
+    font-size: .82rem; color: var(--text-muted-footer); text-align: center;
   }
+  @media (min-width: 1024px) { .lcs-ft-bottom { padding-right: 5.5rem; } }
   @media (min-width: 1024px) { .lcs-ft-bottom { justify-content: space-between; flex-wrap: nowrap; } }
   .lcs-ft-meta { display: inline-flex; align-items: center; gap: .55rem; }
   .lcs-ft-meta--country { font-family: var(--font-heading); font-weight: 800; letter-spacing: .06em; font-size: .78rem; }
@@ -289,7 +278,8 @@ const STYLES = `
   .lcs-ft-shield { color: #38bdf8; filter: drop-shadow(0 0 6px rgba(56,189,248,0.6)); }
   .lcs-ft-sep { width: 1px; height: 26px; background: rgba(148,163,184,0.3); display: none; }
   @media (min-width: 1024px) { .lcs-ft-sep { display: block; } }
-  .lcs-ft-hl { color: #22d3ee; font-weight: 700; }
+  .lcs-ft-hl { color: var(--accent-footer); font-weight: 700; }
+  .lcs-ft-meta--country { color: var(--text-primary); }
   @media (min-width: 1280px) { .lcs-ft-links a { white-space: nowrap; font-size: .95rem; } }
   @media (prefers-reduced-motion: reduce) {
     .lcs-ft-pulse, .lcs-ft-logo.is-flipping img { animation: none; }
@@ -383,7 +373,7 @@ export default function Footer() {
                 {SOCIALS.map(({ id, label, href, ariaLabel }) => {
                   if (!href) {
                     return (
-                      <span key={id} role="link" aria-disabled="true" title="Por confirmar" aria-label={`${label} — por confirmar`} className="lcs-ft-social">
+                      <span key={id} role="link" aria-disabled="true" tabIndex={-1} title="Por confirmar" aria-label={`${label} — por confirmar`} className="lcs-ft-social">
                         <SocialIcon id={id} />
                       </span>
                     )

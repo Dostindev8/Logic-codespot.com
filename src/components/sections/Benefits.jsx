@@ -15,7 +15,7 @@ const benefits = [
 const clients = [
   { src: '/img/client-batallando.webp', alt: 'Batallando', bg: '#0a1a3a' },
   { src: '/img/client-goprize.webp', alt: 'GO PRIZE', bg: '#111111' },
-  { src: null, alt: 'Cliente', letter: 'LC', bg: 'linear-gradient(135deg, #3b82f6, #34d399)' },
+  { src: null, alt: 'Cliente', letter: 'LC', bg: 'linear-gradient(135deg, #1d4ed8, #047857)' },
 ]
 
 const ClientAvatar = memo(function ClientAvatar({ client, size = 36 }) {

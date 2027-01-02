@@ -113,6 +113,9 @@ export default function Hero() {
         @media (min-width: 1024px) {
           .hero-inner { padding: 12rem 2rem 8rem; }
         }
+        @media (max-width: 1279px) {
+          .hero-inner { padding-right: max(5rem, calc(env(safe-area-inset-right, 0px) + 4.5rem)); }
+        }
         .hero-left {
           display: flex; flex-direction: column; align-items: center; text-align: center;
           width: 100%; max-width: 100%; min-width: 0;
